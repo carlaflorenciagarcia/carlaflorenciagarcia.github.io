@@ -20,7 +20,12 @@ window.PORTFOLIO = {
   ui: {
     nav: { work: { es: 'Proyectos', en: 'Work' }, about: { es: 'Sobre mí', en: 'About' }, exp: { es: 'Experiencia', en: 'Experience' }, contact: { es: 'Contacto', en: 'Contact' } },
     skip: { es: 'Saltar al contenido', en: 'Skip to content' },
-    available: { es: 'Disponible · Remoto desde Mar del Plata', en: 'Available · Remote from Argentina' },
+    available: { es: 'Disponible · Remoto desde Mar del Plata, Argentina', en: 'Available · Remote from Mar del Plata, Argentina' },
+    backHome: { es: 'Volver a Home', en: 'Back to Home' },
+    cvLabel: { es: 'Descargá mi CV:', en: 'Download my CV:' },
+    profileTitle: { es: 'En este perfil', en: 'In this profile' },
+    profileProjects: { es: 'Proyectos destacados', en: 'Featured projects' },
+    toTop: { es: 'Volver arriba', en: 'Back to top' },
     lensLabel: { es: '¿Qué perfil estás buscando?', en: 'What are you hiring for?' },
     seeWork: { es: 'Ver proyectos', en: 'See my work' },
     cv: { es: 'Descargar CV', en: 'Download CV' },
@@ -32,10 +37,10 @@ window.PORTFOLIO = {
     projectsCount: { es: (n) => `${n} proyectos`, en: (n) => `${n} projects` },
     seeAll: { es: (n) => `Ver todos los proyectos (${n})`, en: (n) => `See all projects (${n})` },
     seeCase: { es: 'Ver caso', en: 'View case' },
-    processTitle: { es: 'Cómo <span class="hl">trabajo</span>', en: 'How I <span class="hl">work</span>' },
+    processTitle: { es: 'Mi <span class="hl">workflow</span> como diseñadora', en: 'My <span class="hl">workflow</span> as a designer' },
     processLede: {
-      es: 'Un proceso claro, adaptado a cada proyecto. Estos son los pasos que sigo casi siempre.',
-      en: 'A clear process, adapted to each project. These are the steps I almost always follow.'
+      es: 'Un proceso claro, adaptado a cada proyecto.',
+      en: 'A clear process, adapted to each project.'
     },
     aboutTitle: { es: 'Hola, soy <span class="hl">Carla</span>', en: 'Hi, I\'m <span class="hl">Carla</span>' },
     skills: { es: 'Lo que hago', en: 'What I do' },
@@ -43,8 +48,8 @@ window.PORTFOLIO = {
     languages: { es: 'Español nativo · Inglés profesional (B2)', en: 'Spanish (native) · English (professional, B2)' },
     expTitle: { es: 'Experiencia', en: 'Experience' },
     expLede: {
-      es: 'Más de 9 años entre agencias, empresas, docencia y proyectos propios. Resalto lo más relevante para este perfil.',
-      en: '9+ years across agencies, companies, teaching and my own projects. The most relevant roles for this profile are highlighted.'
+      es: 'Más de 9 años entre agencias, empresas, docencia y proyectos propios.',
+      en: '9+ years across agencies, companies, teaching and my own projects.'
     },
     eduTitle: { es: 'Formación', en: 'Education' },
     contactEyebrow: { es: 'Contacto', en: 'Contact' },
@@ -55,8 +60,8 @@ window.PORTFOLIO = {
     },
     writeMe: { es: 'Escribime', en: 'Email me' },
     copyEmail: { es: 'Copiar email', en: 'Copy email' },
-    cvEs: { es: 'CV en español', en: 'CV in Spanish' },
-    cvEn: { es: 'CV en inglés', en: 'CV in English' },
+    cvEs: { es: 'en español', en: 'in Spanish' },
+    cvEn: { es: 'en inglés', en: 'in English' },
     footer: {
       es: 'Diseñado y desarrollado por mí, con Claude Code.',
       en: 'Designed and built by me, with Claude Code.'
@@ -87,7 +92,7 @@ window.PORTFOLIO = {
   /* ---------- vistas por perfil ---------- */
   views: {
     all: {
-      label: { es: 'Todo', en: 'Everything' },
+      label: { es: 'Home', en: 'Home' },
       role: { es: 'Product Designer & Diseñadora gráfica', en: 'Product Designer & Graphic Designer' },
       h1: {
         es: 'Diseño productos <span class="hl">y los procesos detrás.</span>',
@@ -98,7 +103,7 @@ window.PORTFOLIO = {
         en: 'I\'m a Product Designer and graphic designer with 9+ years in design and a natural move into product and project management. I research, design and organize the work so users, business and engineering speak the same language.'
       },
       stats: [
-        { n: '9+', l: { es: 'años en diseño', en: 'years in design' } },
+        { n: '+9', l: { es: 'años de experiencia en diseño', en: 'years of design experience' } },
         { n: '709', l: { es: 'visitantes en la primera semana de Creativos Argentina, mi producto', en: 'visitors in the first week of Creativos Argentina, my own product' } },
         { n: '20%', l: { es: 'de los usuarios Premium de Bilog pasó al nuevo plan Lite', en: 'of Bilog\'s Premium users moved to the new Lite plan' } }
       ],
@@ -329,7 +334,6 @@ window.PORTFOLIO = {
       badge: 'live',
       views: ['product', 'pm', 'graphic'],
       cover: 'assets/ca-cover.webp',
-      hero: 'assets/ca-hero.webp',
       tint: '#D3F36B',
       summary: {
         es: 'Una bolsa de trabajo que junta en un solo lugar las búsquedas de diseño, copy, edición, animación e ilustración de Argentina. La pensé, la diseñé y la desarrollé sola, con IA.',
@@ -339,7 +343,7 @@ window.PORTFOLIO = {
       meta: {
         role: { es: 'Idea, estrategia, UX/UI, identidad visual, desarrollo con IA, lanzamiento y comunidad', en: 'Idea, strategy, UX/UI, visual identity, AI-assisted development, launch and community' },
         team: { es: 'Proyecto individual', en: 'Solo project' },
-        tools: { es: 'Claude Code · IA para la carga de vacantes · HTML, CSS y JavaScript · GitHub Pages', en: 'Claude Code · AI for job intake · HTML, CSS and JavaScript · GitHub Pages' }
+        tools: { es: 'Claude Code · HTML, CSS y JavaScript · GitHub Pages', en: 'Claude Code · HTML, CSS and JavaScript · GitHub Pages' }
       },
       numbers: [
         { i: 'users', n: '709', l: { es: 'visitantes únicos en la primera semana', en: 'unique visitors in the first week' } },
@@ -429,6 +433,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
+        { src: 'assets/ca-hero.webp', kind: 'shot', cap: { es: 'Inicio del sitio', en: 'Home page' } },
         { src: 'assets/ca-list.webp', kind: 'shot', cap: { es: 'Listado de vacantes con filtros por área y modalidad', en: 'Job list with field and work-mode filters' } },
         { src: 'assets/ca-mobile.webp', kind: 'phone', cap: { es: 'Versión mobile', en: 'Mobile version' } },
         { src: 'assets/ca-rest.webp', kind: 'shot', cap: { es: 'Sobre el proyecto y sección para empresas', en: 'About the project and section for companies' } }
@@ -548,7 +553,6 @@ window.PORTFOLIO = {
       year: '2026',
       views: ['product', 'pm'],
       cover: 'assets/lite-cover.webp',
-      hero: 'assets/lite-checkout.webp',
       tint: '#FFFFFF',
       summary: {
         es: 'Un plan nuevo para los consultorios que quedaban en el medio: demasiado grandes para Freemium, todavía chicos para Premium. El 20% de los usuarios Premium pasó a Lite y el abandono bajó un 10%.',
@@ -627,7 +631,9 @@ window.PORTFOLIO = {
           }
         }
       ],
-      gallery: [],
+      gallery: [
+        { src: 'assets/lite-checkout.webp', kind: 'shot', cap: { es: 'Contratación con el nuevo plan Lite', en: 'Sign-up flow with the new Lite plan' } }
+      ],
       links: [{ type: 'behance', href: 'https://www.behance.net/gallery/254799075/Nuevo-plan-para-consultorios-Lite' }]
     },
 

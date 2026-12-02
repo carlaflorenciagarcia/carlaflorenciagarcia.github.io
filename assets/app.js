@@ -100,6 +100,7 @@
     $('.js-prev').setAttribute('aria-label', t(D.ui.prev));
     $('.js-next').setAttribute('aria-label', t(D.ui.next));
     $('.js-close').setAttribute('aria-label', t(D.ui.close));
+    $('.js-top').setAttribute('aria-label', t(D.ui.toTop));
   }
 
   function renderHero() {
@@ -110,15 +111,18 @@
     $('.js-h1').innerHTML = t(v.h1);
     $('.js-lede').textContent = t(v.lede);
 
-    // pila de proyectos destacados de la vista
-    const top = v.order.slice(0, 3).reverse();
-    $('.js-stack').innerHTML = top.map((slug) => {
-      const p = bySlug[slug];
-      return `<button type="button" class="stack-card" data-slug="${slug}" tabindex="-1" style="view-transition-name: stack-${slug}">
-        <div class="stack-inner"><img src="${p.cover}" alt="" width="808" height="632"></div></button>`;
-    }).join('');
-    const s = v.stats[0];
-    $('.js-sticker').innerHTML = `<b>${esc(s.n)}</b><span>${esc(t(s.l))}</span>`;
+    const isHome = state.view === 'all';
+    document.body.classList.toggle('is-home', isHome);
+    // home: foto + años de experiencia
+    const st = D.views.all.stats[0];
+    $('.js-sticker').innerHTML = `<b>${esc(st.n)}</b><span>${esc(t(st.l))}</span>`;
+    // perfiles: tarjeta con proyectos y habilidades del perfil
+    $('.js-profile').innerHTML = isHome ? '' : `
+      <p class="profile-kicker">${esc(t(D.ui.profileTitle))}</p>
+      <p class="profile-role">${esc(t(v.label))}</p>
+      <p class="profile-sub">${esc(t(D.ui.profileProjects))}</p>
+      <ol class="profile-list">${v.order.slice(0, 4).map((slug) => `<li><a href="${viewURL(`#p/${slug}`)}" class="js-open" data-slug="${slug}"><span>${esc(t(bySlug[slug].title))}</span>${ICON_ARROW}</a></li>`).join('')}</ol>
+      <ul class="profile-skills">${t(v.skills).slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
     // selector de perfil
     $('.js-lens').innerHTML = VIEWS.map((k) => {
@@ -244,7 +248,7 @@
   function galleryHTML(g, i) {
     const cap = `<figcaption>${esc(t(g.cap))}</figcaption>`;
     const img = `<img src="${g.src}" alt="${esc(t(g.cap))}" loading="lazy">`;
-    if (g.kind === 'phone') return `<figure class="g g-phone"><div class="phone">${img}</div>${cap}</figure>`;
+    if (g.kind === 'phone') return `<figure class="g g-phone"><div class="phone-panel"><div class="phone">${img}</div></div>${cap}</figure>`;
     if (g.kind === 'page') {
       return `<figure class="g g-page is-wide"><div class="frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>${img}</div>${cap}</figure>`;
     }
@@ -272,19 +276,15 @@
 
     $('.js-case').innerHTML = `<div class="wrap">
       <header class="case-hero">
-        <div class="case-head">
-          ${badge ? `<div class="case-badges">${badge}</div>` : ''}
-          <p class="case-kind">${esc(kind)}</p>
-          <h1 class="case-title" id="case-title">${esc(t(p.title))}</h1>
-          <p class="case-sum">${esc(t(p.summary))}</p>
-          <dl class="case-meta" style="--cols:${metaItems.length}">${meta}</dl>
-        </div>
-        <figure class="case-cover" style="--tint:${p.tint || 'var(--cream)'}"><img class="js-case-cover" src="${p.hero || p.cover}" alt="${esc(t(p.title))}"></figure>
+        <p class="case-kind">${badge}<span>${esc(kind)}</span></p>
+        <h1 class="case-title" id="case-title">${esc(t(p.title))}</h1>
+        <p class="case-sum">${esc(t(p.summary))}</p>
+        <dl class="case-meta">${meta}</dl>
         ${nums ? `<ul class="case-numbers" style="--n:${p.numbers.length}">${nums}</ul>` : ''}
         ${p.note ? `<p class="case-note">${esc(t(p.note))}</p>` : ''}
       </header>
       <div class="case-sections">${p.sections.map(sectionHTML).join('')}</div>
-      ${p.gallery && p.gallery.length ? `<section class="case-gallery"><h2>${esc(t(D.ui.gallery))}</h2><div class="gal${p.galleryLayout === 'stack' ? ' is-stack' : ''}">${p.gallery.map(galleryHTML).join('')}</div></section>` : ''}
+      ${p.gallery && p.gallery.length ? `<section class="case-gallery"><h2>${esc(t(D.ui.gallery))}</h2><div class="gal is-stack">${p.gallery.map(galleryHTML).join('')}</div></section>` : ''}
       ${links ? `<div class="case-links">${links}</div>` : ''}
       <button type="button" class="next-card js-next-card" data-slug="${next}">
         <span><small>${esc(t(D.ui.nextProject))}</small><strong>${esc(t(np.title))}</strong></span>
@@ -315,13 +315,6 @@
     }
     if (instant) {
       show();
-    } else if (fromImg && canVT) {
-      fromImg.style.viewTransitionName = 'case-cover';
-      const vt = quiet(document.startViewTransition(() => {
-        show();
-        $('.js-case-cover').style.viewTransitionName = 'case-cover';
-      }));
-      vt.finished.finally(() => { const c = $('.js-case-cover'); if (c) c.style.viewTransitionName = ''; }).catch(() => {});
     } else {
       transition(show);
     }
@@ -433,8 +426,15 @@
         return;
       }
 
-      const stackCard = e.target.closest('.stack-card');
-      if (stackCard) { openCase(stackCard.dataset.slug, { fromImg: stackCard.querySelector('img') }); return; }
+      const openLink = e.target.closest('.js-open');
+      if (openLink) { e.preventDefault(); openCase(openLink.dataset.slug); return; }
+      if (e.target.closest('.js-home') || e.target.closest('.brand')) {
+        e.preventDefault();
+        if (state.view !== 'all') setView('all');
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        return;
+      }
+      if (e.target.closest('.js-top')) { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
 
       if (e.target.closest('.js-next-card')) {
         const slug = e.target.closest('.js-next-card').dataset.slug;
@@ -555,5 +555,9 @@
   observeReveal($$('.reveal'));
   setupScrollSpy();
   setupCursor();
-  setupParallax();
+  // botón flotante para volver arriba
+  const topBtn = $('.js-top');
+  const onScroll = () => { topBtn.hidden = window.scrollY < 700; };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
