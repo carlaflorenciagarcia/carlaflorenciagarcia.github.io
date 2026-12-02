@@ -30,10 +30,10 @@
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Carla Florencia García, inicio">
-        <span class="brand-name">Carla Florencia<br>García</span>
+        <span class="brand-name" style="white-space: nowrap">Carla Florencia García</span>
       </a>
 
-      <nav class="nav" aria-label="Secciones">
+      <nav class="nav" id="site-nav" aria-label="Secciones">
         <a href="#top" class="js-home" data-i18n="nav.home">Home</a>
         <a href="#work" data-i18n="nav.work">Proyectos</a>
         <a href="#about" data-i18n="nav.about">Sobre mí</a>
@@ -42,6 +42,7 @@
       </nav>
 
       <div class="bar-end">
+        <button type="button" class="menu-btn js-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menú"><span></span><span></span><span></span></button>
         <div class="lang" role="group" aria-label="Idioma / Language">
           <button type="button" data-lang="es" aria-pressed="true">ES</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -60,7 +61,7 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <button type="button" class="home-link js-home">← <span data-i18n="backHome">Volver a Home</span></button>
-          <p class="eyebrow"><span class="eyebrow-av" aria-hidden="true"><img src="assets/me-avatar.webp" alt="" width="80" height="80"><span class="dot"></span></span><span data-i18n="available">Disponible · Remoto desde Mar del Plata, Argentina</span></p>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="available">Disponible · Remoto desde Mar del Plata, Argentina</span></p>
           <p class="hero-role js-role">Product Designer & Diseñadora gráfica</p>
           <h1 class="js-h1"></h1>
           <p class="lede js-lede"></p>
