@@ -26,9 +26,31 @@
   const BADGES = {
     live: { cls: 'badge-live', label: { es: 'En vivo', en: 'Live' } },
     course: { cls: '', label: { es: 'Proyecto de formación · Coderhouse', en: 'Course project · Coderhouse' } },
-    bootcamp: { cls: 'badge-bootcamp', label: { es: 'Bootcamp · Proyecto de práctica', en: 'Bootcamp · Practice project' } },
+    bootcamp: { cls: 'badge-bootcamp', label: { es: 'Bootcamp', en: 'Bootcamp' } },
     concept: { cls: '', label: { es: 'Proyecto conceptual', en: 'Concept project' } }
   };
+  const ICONS = {
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/>',
+    eye: '<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    heart: '<path d="M19 14c1.490-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .500-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7z"/>',
+    file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+    swap: '<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+    down: '<path d="m3 7 6 6 4-4 8 8"/><path d="M21 10v7h-7"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.010M4 12h.010M4 18h.010"/>',
+    note: '<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.010"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    spark: '<path d="M12 3c.600 5.200 3.800 8.400 9 9-5.200.600-8.400 3.800-9 9-.600-5.200-3.800-8.400-9-9 5.200-.600 8.400-3.800 9-9z"/>'
+  };
+  const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.spark}</svg>`;
+  const EXP_COLORS = ['#A98AF0', '#FFB38F', '#D3F36B', '#171A36', '#C9D6F5'];
   const ICON_ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
   /* ---------------- URL ---------------- */
@@ -78,7 +100,6 @@
     $('.js-prev').setAttribute('aria-label', t(D.ui.prev));
     $('.js-next').setAttribute('aria-label', t(D.ui.next));
     $('.js-close').setAttribute('aria-label', t(D.ui.close));
-    $('.js-share').title = t(D.ui.copyLink);
   }
 
   function renderHero() {
@@ -105,7 +126,6 @@
       return `<button type="button" class="lens-btn" data-v="${k}" aria-pressed="${k === state.view}">${esc(t(D.views[k].label))}<span class="n">${n}</span></button>`;
     }).join('');
 
-    $('.js-stats').innerHTML = v.stats.map((s2) => `<li class="stat"><b>${esc(s2.n)}</b><span>${esc(t(s2.l))}</span></li>`).join('');
 
     // CV según vista e idioma
     const cv = D.cvs[v.cv];
@@ -143,8 +163,16 @@
     $('.js-process-title').innerHTML = t(D.ui.processTitle);
     $('.js-steps').innerHTML = v.process.map((s) => `<li class="step"><h3>${esc(t(s.t))}</h3><p>${esc(t(s.d))}</p></li>`).join('');
     const T = D.testimonial;
+    const L = T.letter;
+    const letter = L ? `<button type="button" class="letter-toggle js-letter" aria-expanded="false" aria-controls="letter-full">${esc(t(D.ui.readLetter))}</button>
+      <div class="letter" id="letter-full" hidden>
+        <p class="letter-date">${esc(t(L.date))}</p>
+        ${t(L.body).map((x) => `<p>${esc(x)}</p>`).join('')}
+        <p class="letter-sign">${esc(t(L.sign))}</p>
+        ${t(L.note) ? `<p class="letter-note">${esc(t(L.note))}</p>` : ''}
+      </div>` : '';
     $('.js-testimonial').innerHTML = `<blockquote>${esc(t(pick(T.quote)))}</blockquote>
-      <figcaption><b>${esc(T.author)}</b> · ${esc(t(T.role))}<span>${esc(t(T.note))}</span></figcaption>`;
+      <figcaption><b>${esc(T.author)}</b> · ${esc(t(T.role))}<span>${esc(t(T.note))}</span></figcaption>${letter}`;
   }
 
   function renderAbout() {
@@ -163,11 +191,11 @@
 
   function renderExperience() {
     const v = state.view;
-    $('.js-exp').innerHTML = D.experience.map((e) => {
+    $('.js-exp').innerHTML = D.experience.map((e, idx) => {
       const key = v !== 'all' && e.views.includes(v);
       const dim = v !== 'all' && !key;
       return `<li class="exp${key ? ' is-key' : ''}${dim ? ' is-dim' : ''}">
-        <span class="exp-av" aria-hidden="true">${esc(initials(e.company))}</span>
+        <span class="exp-av" aria-hidden="true" style="background:${EXP_COLORS[idx % EXP_COLORS.length]};color:${EXP_COLORS[idx % EXP_COLORS.length] === '#171A36' ? '#fff' : 'var(--ink)'}">${esc(initials(e.company))}</span>
         <div>
           <h3 class="exp-title">${esc(t(pick(e.title, v)))}</h3>
           <p class="exp-meta"><strong>${esc(e.company)}</strong><span>${esc(t(e.dates))}</span>${key ? `<span class="exp-key">${esc(t(D.ui.relevant))}</span>` : ''}</p>
@@ -177,7 +205,7 @@
     }).join('');
     $('.js-edu').innerHTML = D.education.map((e) => {
       const dim = v !== 'all' && !e.views.includes(v);
-      return `<li${dim ? ' class="is-dim"' : ''}><b>${esc(t(e.t))}</b><span>${esc(t(e.s))} · ${esc(e.y)}</span></li>`;
+      return `<li${dim ? ' class="is-dim"' : ''}><b>${esc(t(e.t))}</b><span>${esc(t(e.s))} · ${esc(e.y)}</span><em class="edu-status">${icon('check')}${esc(t(D.ui.finished))}</em></li>`;
     }).join('');
   }
 
@@ -218,15 +246,11 @@
     const img = `<img src="${g.src}" alt="${esc(t(g.cap))}" loading="lazy">`;
     if (g.kind === 'phone') return `<figure class="g g-phone"><div class="phone">${img}</div>${cap}</figure>`;
     if (g.kind === 'page') {
-      return `<figure class="g g-page"><div class="frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scroller" tabindex="0">${img}</div></div>
-        <figcaption>${esc(t(g.cap))} · <span class="scroll-hint">↕ ${esc(t(D.ui.scrollHint))}</span></figcaption></figure>`;
+      return `<figure class="g g-page is-wide"><div class="frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>${img}</div>${cap}</figure>`;
     }
-    if (g.kind === 'tall') {
-      return `<figure class="g g-tall"><div class="frame" tabindex="0">${img}</div>
-        <figcaption>${esc(t(g.cap))} · <span class="scroll-hint">↕ ${esc(t(D.ui.scrollHint))}</span></figcaption></figure>`;
-    }
-    const wide = g.kind === 'shot' && i === 0 ? ' is-wide' : '';
-    return `<figure class="g g-${g.kind}${wide}"><div class="frame">${img}</div>${cap}</figure>`;
+    const kind = g.kind === 'tall' ? 'shot' : g.kind;
+    const wide = g.wide || (kind === 'shot' && i === 0) ? ' is-wide' : '';
+    return `<figure class="g g-${kind}${wide}"><div class="frame">${img}</div>${cap}</figure>`;
   }
 
   function neighbors(slug) {
@@ -241,7 +265,7 @@
     const kind = [t(p.kind), p.client, t(p.year)].filter(Boolean).join(' · ');
     const metaItems = [['role', p.meta.role], ['team', p.meta.team], ['clients', p.meta.clients], ['toolsMeta', p.meta.tools]].filter((m) => m[1]);
     const meta = metaItems.map(([k, val]) => `<div><dt>${esc(t(D.ui[k]))}</dt><dd>${esc(t(val))}</dd></div>`).join('');
-    const nums = (p.numbers || []).map((n) => `<li><b>${esc(n.n)}</b><span>${esc(t(n.l))}</span></li>`).join('');
+    const nums = (p.numbers || []).map((n) => `<li><span class="metric-ic">${icon(n.i)}</span><span class="metric-txt"><b>${esc(n.n)}</b><span>${esc(t(n.l))}</span></span></li>`).join('');
     const links = (p.links || []).map((l) => `<a class="btn ${l.type === 'live' ? 'btn-lime' : 'btn-ghost'}" href="${l.href}" target="_blank" rel="noopener">${esc(t(D.ui[l.type]))} ↗</a>`).join('');
     const { next } = neighbors(p.slug);
     const np = bySlug[next];
@@ -260,7 +284,7 @@
         ${p.note ? `<p class="case-note">${esc(t(p.note))}</p>` : ''}
       </header>
       <div class="case-sections">${p.sections.map(sectionHTML).join('')}</div>
-      ${p.gallery && p.gallery.length ? `<section class="case-gallery"><h2>${esc(t(D.ui.gallery))}</h2><div class="gal">${p.gallery.map(galleryHTML).join('')}</div></section>` : ''}
+      ${p.gallery && p.gallery.length ? `<section class="case-gallery"><h2>${esc(t(D.ui.gallery))}</h2><div class="gal${p.galleryLayout === 'stack' ? ' is-stack' : ''}">${p.gallery.map(galleryHTML).join('')}</div></section>` : ''}
       ${links ? `<div class="case-links">${links}</div>` : ''}
       <button type="button" class="next-card js-next-card" data-slug="${next}">
         <span><small>${esc(t(D.ui.nextProject))}</small><strong>${esc(t(np.title))}</strong></span>
@@ -421,9 +445,13 @@
       if (e.target.closest('.js-prev')) { goTo(neighbors(state.open).prev); return; }
       if (e.target.closest('.js-next')) { goTo(neighbors(state.open).next); return; }
 
-      if (e.target.closest('.js-share')) {
-        const url = `${location.origin}${viewURL()}`;
-        copy(url, t(D.ui.copied));
+      const letterBtn = e.target.closest('.js-letter');
+      if (letterBtn) {
+        const box = document.getElementById('letter-full');
+        const open = box.hidden;
+        box.hidden = !open;
+        letterBtn.setAttribute('aria-expanded', String(open));
+        letterBtn.textContent = t(open ? D.ui.hideLetter : D.ui.readLetter);
         return;
       }
       if (e.target.closest('.js-copy-mail')) { copy(D.person.email, t(D.ui.emailCopied)); }
@@ -495,7 +523,7 @@
     let x = 0, y = 0, raf = 0;
     document.addEventListener('pointermove', (e) => {
       x = e.clientX; y = e.clientY;
-      const over = !state.open && e.target.closest('.card, .stack-card');
+      const over = !state.open && e.target.closest('.card');
       if (over) c.textContent = t(D.ui.seeCase);
       c.classList.toggle('on', !!over);
       if (!raf) raf = requestAnimationFrame(() => { c.style.transform = `translate(${x}px, ${y}px)`; raf = 0; });
