@@ -426,17 +426,6 @@
         return;
       }
 
-      const menuBtn = e.target.closest('.js-menu');
-      if (menuBtn) {
-        const open = !document.body.classList.contains('menu-open');
-        document.body.classList.toggle('menu-open', open);
-        menuBtn.setAttribute('aria-expanded', String(open));
-        return;
-      }
-      if (document.body.classList.contains('menu-open') && (e.target.closest('.nav a') || !e.target.closest('.site-header'))) {
-        document.body.classList.remove('menu-open');
-        $('.js-menu').setAttribute('aria-expanded', 'false');
-      }
       const openLink = e.target.closest('.js-open');
       if (openLink) { e.preventDefault(); openCase(openLink.dataset.slug); return; }
       if (e.target.closest('.js-home') || e.target.closest('.brand')) {
@@ -475,7 +464,6 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { document.body.classList.remove('menu-open'); $('.js-menu').setAttribute('aria-expanded', 'false'); $('.js-menu').focus(); }
       if (!state.open) return;
       if (e.key === 'Escape') closeCase();
       if (e.key === 'ArrowRight' && !e.target.closest('.scroller, .frame')) goTo(neighbors(state.open).next);
