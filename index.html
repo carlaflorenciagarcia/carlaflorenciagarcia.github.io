@@ -58,7 +58,8 @@
     <section class="hero" id="top">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-av" aria-hidden="true"><img src="assets/me-avatar.webp" alt="" width="80" height="80"><span class="dot"></span></span><span data-i18n="available">Disponible · Remoto desde Mar del Plata</span></p>
+          <button type="button" class="home-link js-home">← <span data-i18n="backHome">Volver a Home</span></button>
+          <p class="eyebrow"><span class="eyebrow-av" aria-hidden="true"><img src="assets/me-avatar.webp" alt="" width="80" height="80"><span class="dot"></span></span><span data-i18n="available">Disponible · Remoto desde Mar del Plata, Argentina</span></p>
           <p class="hero-role js-role">Product Designer & Diseñadora gráfica</p>
           <h1 class="js-h1"></h1>
           <p class="lede js-lede"></p>
@@ -71,12 +72,14 @@
           </div>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-blob"></div>
-          <svg class="art-star" viewBox="0 0 100 100"><path d="M50 2c3 26 22 45 48 48-26 3-45 22-48 48-3-26-22-45-48-48C28 47 47 28 50 2z" fill="#A98AF0" stroke="#171A36" stroke-width="3" stroke-linejoin="round"/></svg>
-          <div class="stack js-stack"></div>
+        <div class="hero-art">
+          <div class="art-blob" aria-hidden="true"></div>
+          <svg class="art-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2c3 26 22 45 48 48-26 3-45 22-48 48-3-26-22-45-48-48C28 47 47 28 50 2z" fill="#A98AF0" stroke="#171A36" stroke-width="3" stroke-linejoin="round"/></svg>
+          <img class="hero-photo" src="assets/me-portrait.webp" alt="Carla Florencia García" width="800" height="1000">
           <div class="sticker js-sticker"></div>
         </div>
+
+        <aside class="profile-card js-profile" aria-label="Resumen del perfil"></aside>
       </div>
 
       <div class="wrap">
@@ -108,6 +111,7 @@
           <svg class="photo-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2c3 26 22 45 48 48-26 3-45 22-48 48-3-26-22-45-48-48C28 47 47 28 50 2z" fill="#D3F36B" stroke="#171A36" stroke-width="3" stroke-linejoin="round"/></svg>
         </div>
         <div class="about-copy">
+          <p class="section-eyebrow" data-i18n="nav.about">Sobre mí</p>
           <h2 class="js-about-title"></h2>
           <div class="about-text js-about"></div>
           <h3 class="mini-title" data-i18n="skills">Lo que hago</h3>
@@ -161,9 +165,8 @@
             <div class="contact-links">
               <a class="pill-link js-linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
               <a class="pill-link js-behance" href="#" target="_blank" rel="noopener">Behance ↗</a>
-              <a class="pill-link js-cv-es" href="#" download data-i18n="cvEs">CV en español</a>
-              <a class="pill-link js-cv-en" href="#" download data-i18n="cvEn">CV en inglés</a>
             </div>
+            <p class="cv-links"><span data-i18n="cvLabel">Descargá mi CV:</span> <a class="js-cv-es" href="#" download data-i18n="cvEs">en español</a> · <a class="js-cv-en" href="#" download data-i18n="cvEn">en inglés</a></p>
           </div>
         </div>
       </div>
@@ -195,6 +198,8 @@
     </div>
     <article class="case-body js-case"></article>
   </div>
+
+  <button type="button" class="to-top js-top" aria-label="Volver arriba" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
   <p class="toast js-toast" role="status" aria-live="polite" hidden></p>
 
