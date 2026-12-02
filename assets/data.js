@@ -8,7 +8,7 @@
 window.PORTFOLIO = {
   person: {
     name: 'Carla Florencia García',
-    first: 'Carla',
+    first: 'Flor',
     email: 'carlaflorenciagarcia@gmail.com',
     linkedin: 'https://www.linkedin.com/in/carlaflorenciagarcia',
     behance: 'https://www.behance.net/carlaflore3cd4',
@@ -42,7 +42,7 @@ window.PORTFOLIO = {
       es: 'Un proceso claro, adaptado a cada proyecto.',
       en: 'A clear process, adapted to each project.'
     },
-    aboutTitle: { es: 'Hola, soy <span class="hl">Carla</span>', en: 'Hi, I\'m <span class="hl">Carla</span>' },
+    aboutTitle: { es: 'Hola, soy <span class="hl">Flor</span>', en: 'Hi, I\'m <span class="hl">Flor</span>' },
     skills: { es: 'Lo que hago', en: 'What I do' },
     tools: { es: 'Herramientas', en: 'Tools' },
     languages: { es: 'Español nativo · Inglés profesional (B2)', en: 'Spanish (native) · English (professional, B2)' },
