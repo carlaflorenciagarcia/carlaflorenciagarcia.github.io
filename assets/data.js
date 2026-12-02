@@ -18,7 +18,7 @@ window.PORTFOLIO = {
 
   /* ---------- textos de interfaz ---------- */
   ui: {
-    nav: { work: { es: 'Proyectos', en: 'Work' }, about: { es: 'Sobre mí', en: 'About' }, exp: { es: 'Experiencia', en: 'Experience' }, contact: { es: 'Contacto', en: 'Contact' } },
+    nav: { home: { es: 'Home', en: 'Home' }, work: { es: 'Proyectos', en: 'Work' }, about: { es: 'Sobre mí', en: 'About' }, exp: { es: 'Experiencia', en: 'Experience' }, contact: { es: 'Contacto', en: 'Contact' } },
     skip: { es: 'Saltar al contenido', en: 'Skip to content' },
     available: { es: 'Disponible · Remoto desde Mar del Plata, Argentina', en: 'Available · Remote from Mar del Plata, Argentina' },
     backHome: { es: 'Volver a Home', en: 'Back to Home' },
@@ -95,8 +95,8 @@ window.PORTFOLIO = {
       label: { es: 'Home', en: 'Home' },
       role: { es: 'Product Designer & Diseñadora gráfica', en: 'Product Designer & Graphic Designer' },
       h1: {
-        es: 'Diseño productos <span class="hl">y los procesos detrás.</span>',
-        en: 'I design products <span class="hl">and the processes behind them.</span>'
+        es: 'Diseño productos digitales <span class="hl">y los procesos detrás.</span>',
+        en: 'I design digital products <span class="hl">and the processes behind them.</span>'
       },
       lede: {
         es: 'Soy Product Designer y diseñadora gráfica, con más de 9 años en diseño y una evolución natural hacia la gestión de producto y proyectos. Investigo, diseño y ordeno el trabajo para que usuarios, negocio y desarrollo hablen el mismo idioma.',
@@ -161,14 +161,14 @@ window.PORTFOLIO = {
       ],
       about: {
         es: [
-          'Vengo del diseño gráfico y hace más de 4 años que diseño productos digitales. Lo que más me gusta es la parte de antes de la pantalla: entender cómo trabaja realmente la gente y encontrar dónde está el problema.',
+          'Vengo del diseño gráfico y hace más de 2 años que diseño productos digitales. Lo que más me gusta es la parte de antes de la pantalla: entender cómo trabaja realmente la gente y encontrar dónde está el problema.',
           'En Bilog Software Odontológico (SaaS para clínicas y consultorios) participé en la evolución del producto comercializado y diseñé un sistema interno: entrevistas, discovery, arquitectura de información, diseño de interacción y seguimiento del desarrollo en Agile/Scrum hasta la puesta en producción.',
-          'Además creé Creativos Argentina de punta a punta (709 visitantes en su primera semana), y uso IA (Claude Code, agentes y skills) para prototipar, investigar y automatizar.'
+          'Además creé Creativos Argentina de punta a punta, y uso IA (Claude Code, agentes y skills) para prototipar, investigar y automatizar.'
         ],
         en: [
-          'I come from graphic design and have been designing digital products for 4+ years. My favorite part happens before the screen: understanding how people really work and finding where the problem actually is.',
+          'I come from graphic design and have been designing digital products for 2+ years. My favorite part happens before the screen: understanding how people really work and finding where the problem actually is.',
           'At Bilog (SaaS for dental clinics) I contributed to the commercial product and designed an internal system: interviews, discovery, information architecture, interaction design and development follow-up in Agile/Scrum all the way to production.',
-          'I also built Creativos Argentina end to end (709 visitors in its first week), and I use AI (Claude Code, agents and skills) to prototype, research and automate.'
+          'I also built Creativos Argentina end to end, and I use AI (Claude Code, agents and skills) to prototype, research and automate.'
         ]
       },
       skills: {

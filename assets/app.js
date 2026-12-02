@@ -125,7 +125,7 @@
       <ul class="profile-skills">${t(v.skills).slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
     // selector de perfil
-    $('.js-lens').innerHTML = VIEWS.map((k) => {
+    $('.js-lens').innerHTML = VIEWS.filter((k) => k !== 'all').map((k) => {
       const n = D.views[k].order.length;
       return `<button type="button" class="lens-btn" data-v="${k}" aria-pressed="${k === state.view}">${esc(t(D.views[k].label))}<span class="n">${n}</span></button>`;
     }).join('');
@@ -426,6 +426,17 @@
         return;
       }
 
+      const menuBtn = e.target.closest('.js-menu');
+      if (menuBtn) {
+        const open = !document.body.classList.contains('menu-open');
+        document.body.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        return;
+      }
+      if (document.body.classList.contains('menu-open') && (e.target.closest('.nav a') || !e.target.closest('.site-header'))) {
+        document.body.classList.remove('menu-open');
+        $('.js-menu').setAttribute('aria-expanded', 'false');
+      }
       const openLink = e.target.closest('.js-open');
       if (openLink) { e.preventDefault(); openCase(openLink.dataset.slug); return; }
       if (e.target.closest('.js-home') || e.target.closest('.brand')) {
@@ -464,6 +475,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { document.body.classList.remove('menu-open'); $('.js-menu').setAttribute('aria-expanded', 'false'); $('.js-menu').focus(); }
       if (!state.open) return;
       if (e.key === 'Escape') closeCase();
       if (e.key === 'ArrowRight' && !e.target.closest('.scroller, .frame')) goTo(neighbors(state.open).next);
@@ -505,13 +517,14 @@
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {
+          if (en.target.id === 'top' && state.view !== 'all') return;
           links.forEach((a) => a.classList.remove('is-active'));
           const a = map.get(en.target.id);
           if (a) a.classList.add('is-active');
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'about', 'experience', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) obs.observe(s); });
+    ['top', 'work', 'about', 'experience', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) obs.observe(s); });
   }
 
   function setupCursor() {
