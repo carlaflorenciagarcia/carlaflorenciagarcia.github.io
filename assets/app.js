@@ -1,0 +1,531 @@
+/* ============================================================
+   Portfolio · lógica
+   - Vistas por perfil: ?view=product | graphic | pm (sin parámetro = todo)
+   - Idioma: ?lang=es | en (si falta, usa el del navegador)
+   - Caso de estudio: #p/<slug>
+   No hace falta tocar este archivo para cambiar textos: van en data.js
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const D = window.PORTFOLIO;
+  const VIEWS = ['all', 'product', 'graphic', 'pm'];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canVT = typeof document.startViewTransition === 'function' && !reduced;
+  const state = { view: 'all', lang: 'es', open: null, openedByPush: false };
+  const bySlug = Object.fromEntries(D.projects.map((p) => [p.slug, p]));
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const t = (o) => (o == null ? '' : typeof o === 'string' ? o : (o[state.lang] ?? o.es ?? ''));
+  const ui = (path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), D.ui);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const view = () => D.views[state.view];
+  const pick = (obj, v = state.view) => (obj ? (obj[v] ?? obj.all) : undefined); // valor por vista con respaldo en "all"
+
+  const BADGES = {
+    live: { cls: 'badge-live', label: { es: 'En vivo', en: 'Live' } },
+    course: { cls: '', label: { es: 'Proyecto de formación · Coderhouse', en: 'Course project · Coderhouse' } },
+    bootcamp: { cls: 'badge-bootcamp', label: { es: 'Bootcamp · Proyecto de práctica', en: 'Bootcamp · Practice project' } },
+    concept: { cls: '', label: { es: 'Proyecto conceptual', en: 'Concept project' } }
+  };
+  const ICON_ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+  /* ---------------- URL ---------------- */
+  function readURL() {
+    const q = new URLSearchParams(location.search);
+    const v = q.get('view');
+    state.view = VIEWS.includes(v) ? v : 'all';
+    const l = q.get('lang');
+    if (l === 'es' || l === 'en') state.lang = l;
+    else {
+      let saved = null;
+      try { saved = localStorage.getItem('cfg-lang'); } catch (e) { /* sin storage */ }
+      state.lang = saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+    }
+  }
+  function viewURL(withHash = '') {
+    const q = new URLSearchParams();
+    if (state.view !== 'all') q.set('view', state.view);
+    q.set('lang', state.lang);
+    return `${location.pathname}?${q.toString()}${withHash}`;
+  }
+  function syncURL() {
+    history.replaceState(history.state, '', viewURL(state.open ? `#p/${state.open}` : ''));
+  }
+
+  /* ---------------- transiciones ---------------- */
+  // si una transición se interrumpe por otra (clics rápidos), no es un error
+  function quiet(vt) {
+    if (vt) { vt.ready.catch(() => {}); vt.finished.catch(() => {}); }
+    return vt;
+  }
+  function transition(fn) {
+    if (canVT) return quiet(document.startViewTransition(fn));
+    fn();
+    return null;
+  }
+
+  /* ---------------- render ---------------- */
+  function renderI18n() {
+    document.documentElement.lang = state.lang === 'es' ? 'es-AR' : 'en';
+    $$('[data-i18n]').forEach((el) => {
+      const v = ui(el.dataset.i18n);
+      if (v && typeof v === 'object') el.innerHTML = t(v);
+    });
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+    $('.js-back-label').textContent = t(D.ui.back);
+    $('.js-prev').setAttribute('aria-label', t(D.ui.prev));
+    $('.js-next').setAttribute('aria-label', t(D.ui.next));
+    $('.js-close').setAttribute('aria-label', t(D.ui.close));
+    $('.js-share').title = t(D.ui.copyLink);
+  }
+
+  function renderHero() {
+    const v = view();
+    document.body.dataset.view = state.view;
+    document.title = `${D.person.name} · ${t(v.role)}`;
+    $('.js-role').textContent = t(v.role);
+    $('.js-h1').innerHTML = t(v.h1);
+    $('.js-lede').textContent = t(v.lede);
+
+    // pila de proyectos destacados de la vista
+    const top = v.order.slice(0, 3).reverse();
+    $('.js-stack').innerHTML = top.map((slug) => {
+      const p = bySlug[slug];
+      return `<button type="button" class="stack-card" data-slug="${slug}" tabindex="-1" style="view-transition-name: stack-${slug}">
+        <div class="stack-inner"><img src="${p.cover}" alt="" width="808" height="632"></div></button>`;
+    }).join('');
+    const s = v.stats[0];
+    $('.js-sticker').innerHTML = `<b>${esc(s.n)}</b><span>${esc(t(s.l))}</span>`;
+
+    // selector de perfil
+    $('.js-lens').innerHTML = VIEWS.map((k) => {
+      const n = D.views[k].order.length;
+      return `<button type="button" class="lens-btn" data-v="${k}" aria-pressed="${k === state.view}">${esc(t(D.views[k].label))}<span class="n">${n}</span></button>`;
+    }).join('');
+
+    $('.js-stats').innerHTML = v.stats.map((s2) => `<li class="stat"><b>${esc(s2.n)}</b><span>${esc(t(s2.l))}</span></li>`).join('');
+
+    // CV según vista e idioma
+    const cv = D.cvs[v.cv];
+    $$('.js-cv').forEach((a) => { a.href = cv[state.lang]; });
+    $('.js-cv-es').href = cv.es;
+    $('.js-cv-en').href = cv.en;
+  }
+
+  function cardHTML(p, featured) {
+    const badge = p.badge ? `<span class="badge ${BADGES[p.badge].cls}">${esc(t(BADGES[p.badge].label))}</span>` : '';
+    const kind = [t(p.kind), t(p.year)].filter(Boolean).join(' · ');
+    const tags = (t(p.tags) || []).slice(0, featured ? 4 : 3).map((x) => `<li>${esc(x)}</li>`).join('');
+    return `<a class="card${featured ? ' is-featured' : ''}" href="${viewURL(`#p/${p.slug}`)}" data-slug="${p.slug}" style="view-transition-name: card-${p.slug}">
+      <div class="card-media" style="--tint:${p.tint || 'var(--cream)'}">${badge}<img src="${p.cover}" alt="" width="808" height="632" loading="lazy"></div>
+      <div class="card-body">
+        <p class="card-kind">${esc(kind)}</p>
+        <h3 class="card-title">${esc(t(p.title))}</h3>
+        <p class="card-sum">${esc(t(p.summary))}</p>
+        <div class="card-foot"><ul class="tags">${tags}</ul><span class="go" aria-hidden="true">${ICON_ARROW}</span></div>
+      </div></a>`;
+  }
+
+  function renderGrid() {
+    const order = view().order;
+    const restOdd = (order.length - 1) % 2 === 1;
+    $('.js-grid').innerHTML = order.map((slug, i) => cardHTML(bySlug[slug], i === 0 || (restOdd && i === order.length - 1))).join('');
+    $('.js-count').textContent = ui('projectsCount')[state.lang](order.length);
+    const total = D.views.all.order.length;
+    $('.js-see-all').innerHTML = state.view === 'all' ? '' :
+      `<button type="button" class="btn btn-ghost js-all">${esc(ui('seeAll')[state.lang](total))}</button>`;
+  }
+
+  function renderProcess() {
+    const v = view();
+    $('.js-process-title').innerHTML = t(D.ui.processTitle);
+    $('.js-steps').innerHTML = v.process.map((s) => `<li class="step"><h3>${esc(t(s.t))}</h3><p>${esc(t(s.d))}</p></li>`).join('');
+    const T = D.testimonial;
+    $('.js-testimonial').innerHTML = `<blockquote>${esc(t(pick(T.quote)))}</blockquote>
+      <figcaption><b>${esc(T.author)}</b> · ${esc(t(T.role))}<span>${esc(t(T.note))}</span></figcaption>`;
+  }
+
+  function renderAbout() {
+    const v = view();
+    $('.js-about-title').innerHTML = t(D.ui.aboutTitle);
+    $('.js-about').innerHTML = t(v.about).map((p) => `<p>${esc(p)}</p>`).join('');
+    $('.js-skills').innerHTML = t(v.skills).map((s) => `<li>${esc(s)}</li>`).join('');
+    $('.js-langs').textContent = t(D.ui.languages);
+    const tools = D.tools.map((x) => `<span>${esc(x)}</span>`).join('');
+    $('.js-tools').innerHTML = tools + tools.replace(/<span>/g, '<span aria-hidden="true">');
+  }
+
+  function initials(name) {
+    return name.split(/\s+/).filter((w) => /^[\wÁÉÍÓÚÑ0-9]/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  }
+
+  function renderExperience() {
+    const v = state.view;
+    $('.js-exp').innerHTML = D.experience.map((e) => {
+      const key = v !== 'all' && e.views.includes(v);
+      const dim = v !== 'all' && !key;
+      return `<li class="exp${key ? ' is-key' : ''}${dim ? ' is-dim' : ''}">
+        <span class="exp-av" aria-hidden="true">${esc(initials(e.company))}</span>
+        <div>
+          <h3 class="exp-title">${esc(t(pick(e.title, v)))}</h3>
+          <p class="exp-meta"><strong>${esc(e.company)}</strong><span>${esc(t(e.dates))}</span>${key ? `<span class="exp-key">${esc(t(D.ui.relevant))}</span>` : ''}</p>
+        </div>
+        <p class="exp-text">${esc(t(pick(e.text, v)))}</p>
+      </li>`;
+    }).join('');
+    $('.js-edu').innerHTML = D.education.map((e) => {
+      const dim = v !== 'all' && !e.views.includes(v);
+      return `<li${dim ? ' class="is-dim"' : ''}><b>${esc(t(e.t))}</b><span>${esc(t(e.s))} · ${esc(e.y)}</span></li>`;
+    }).join('');
+  }
+
+  function renderContact() {
+    const P = D.person;
+    const subject = state.lang === 'es' ? 'Contacto desde tu portfolio' : 'Hello from your portfolio';
+    $('.js-mail').href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}`;
+    $('.js-linkedin').href = P.linkedin;
+    $('.js-behance').href = P.behance;
+  }
+
+  function renderAll() {
+    renderI18n();
+    renderHero();
+    renderGrid();
+    renderProcess();
+    renderAbout();
+    renderExperience();
+    renderContact();
+    if (state.open) renderCase(bySlug[state.open]);
+  }
+
+  /* ---------------- caso de estudio ---------------- */
+  const caseEl = $('#case');
+  let lastFocus = null;
+
+  function sectionHTML(s, i) {
+    let body = '';
+    if (s.p) body += t(s.p).map((x) => `<p>${x}</p>`).join('');
+    if (s.list) body += `<ul class="case-list">${t(s.list).map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    if (s.callout) body += `<p class="callout">${t(s.callout)}</p>`;
+    if (s.quote) body += `<p class="case-quote">${t(s.quote)}</p>`;
+    return `<section class="case-sec reveal"><h2><span class="num">${String(i + 1).padStart(2, '0')}</span>${esc(t(s.h))}</h2><div class="case-content">${body}</div></section>`;
+  }
+
+  function galleryHTML(g, i) {
+    const cap = `<figcaption>${esc(t(g.cap))}</figcaption>`;
+    const img = `<img src="${g.src}" alt="${esc(t(g.cap))}" loading="lazy">`;
+    if (g.kind === 'phone') return `<figure class="g g-phone"><div class="phone">${img}</div>${cap}</figure>`;
+    if (g.kind === 'page') {
+      return `<figure class="g g-page"><div class="frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="scroller" tabindex="0">${img}</div></div>
+        <figcaption>${esc(t(g.cap))} · <span class="scroll-hint">↕ ${esc(t(D.ui.scrollHint))}</span></figcaption></figure>`;
+    }
+    if (g.kind === 'tall') {
+      return `<figure class="g g-tall"><div class="frame" tabindex="0">${img}</div>
+        <figcaption>${esc(t(g.cap))} · <span class="scroll-hint">↕ ${esc(t(D.ui.scrollHint))}</span></figcaption></figure>`;
+    }
+    const wide = g.kind === 'shot' && i === 0 ? ' is-wide' : '';
+    return `<figure class="g g-${g.kind}${wide}"><div class="frame">${img}</div>${cap}</figure>`;
+  }
+
+  function neighbors(slug) {
+    let order = view().order;
+    if (!order.includes(slug)) order = D.views.all.order;
+    const i = order.indexOf(slug);
+    return { prev: order[(i - 1 + order.length) % order.length], next: order[(i + 1) % order.length] };
+  }
+
+  function renderCase(p) {
+    const badge = p.badge ? `<span class="badge ${BADGES[p.badge].cls}">${esc(t(BADGES[p.badge].label))}</span>` : '';
+    const kind = [t(p.kind), p.client, t(p.year)].filter(Boolean).join(' · ');
+    const metaItems = [['role', p.meta.role], ['team', p.meta.team], ['clients', p.meta.clients], ['toolsMeta', p.meta.tools]].filter((m) => m[1]);
+    const meta = metaItems.map(([k, val]) => `<div><dt>${esc(t(D.ui[k]))}</dt><dd>${esc(t(val))}</dd></div>`).join('');
+    const nums = (p.numbers || []).map((n) => `<li><b>${esc(n.n)}</b><span>${esc(t(n.l))}</span></li>`).join('');
+    const links = (p.links || []).map((l) => `<a class="btn ${l.type === 'live' ? 'btn-lime' : 'btn-ghost'}" href="${l.href}" target="_blank" rel="noopener">${esc(t(D.ui[l.type]))} ↗</a>`).join('');
+    const { next } = neighbors(p.slug);
+    const np = bySlug[next];
+
+    $('.js-case').innerHTML = `<div class="wrap">
+      <header class="case-hero">
+        <div class="case-head">
+          ${badge ? `<div class="case-badges">${badge}</div>` : ''}
+          <p class="case-kind">${esc(kind)}</p>
+          <h1 class="case-title" id="case-title">${esc(t(p.title))}</h1>
+          <p class="case-sum">${esc(t(p.summary))}</p>
+          <dl class="case-meta" style="--cols:${metaItems.length}">${meta}</dl>
+        </div>
+        <figure class="case-cover" style="--tint:${p.tint || 'var(--cream)'}"><img class="js-case-cover" src="${p.hero || p.cover}" alt="${esc(t(p.title))}"></figure>
+        ${nums ? `<ul class="case-numbers" style="--n:${p.numbers.length}">${nums}</ul>` : ''}
+        ${p.note ? `<p class="case-note">${esc(t(p.note))}</p>` : ''}
+      </header>
+      <div class="case-sections">${p.sections.map(sectionHTML).join('')}</div>
+      ${p.gallery && p.gallery.length ? `<section class="case-gallery"><h2>${esc(t(D.ui.gallery))}</h2><div class="gal">${p.gallery.map(galleryHTML).join('')}</div></section>` : ''}
+      ${links ? `<div class="case-links">${links}</div>` : ''}
+      <button type="button" class="next-card js-next-card" data-slug="${next}">
+        <span><small>${esc(t(D.ui.nextProject))}</small><strong>${esc(t(np.title))}</strong></span>
+        <span class="go" aria-hidden="true">${ICON_ARROW}</span>
+      </button>
+    </div>`;
+    $('.js-bar-title').textContent = t(p.title);
+    observeReveal($$('.reveal', caseEl));
+  }
+
+  function openCase(slug, { push = true, fromImg = null, instant = false } = {}) {
+    const p = bySlug[slug];
+    if (!p) return;
+    const wasOpen = !!state.open;
+    if (!wasOpen) lastFocus = document.activeElement;
+    const show = () => {
+      state.open = slug;
+      renderCase(p);
+      caseEl.hidden = false;
+      caseEl.scrollTop = 0;
+      document.body.classList.add('is-locked');
+      if (fromImg) fromImg.style.viewTransitionName = '';
+      updateProgress();
+    };
+    if (push) {
+      history.pushState({ case: slug }, '', viewURL(`#p/${slug}`));
+      if (!wasOpen) state.openedByPush = true;
+    }
+    if (instant) {
+      show();
+    } else if (fromImg && canVT) {
+      fromImg.style.viewTransitionName = 'case-cover';
+      const vt = quiet(document.startViewTransition(() => {
+        show();
+        $('.js-case-cover').style.viewTransitionName = 'case-cover';
+      }));
+      vt.finished.finally(() => { const c = $('.js-case-cover'); if (c) c.style.viewTransitionName = ''; }).catch(() => {});
+    } else {
+      transition(show);
+    }
+    setTimeout(() => $('.js-close').focus({ preventScroll: true }), 30);
+  }
+
+  function hideCase() {
+    const slug = state.open;
+    if (!slug) return;
+    const cardImg = $(`.card[data-slug="${slug}"] .card-media img`);
+    const cover = $('.js-case-cover');
+    const done = () => {
+      caseEl.hidden = true;
+      state.open = null;
+      state.openedByPush = false;
+      document.body.classList.remove('is-locked');
+      if (cover) cover.style.viewTransitionName = '';
+      if (cardImg) cardImg.style.viewTransitionName = 'case-cover';
+    };
+    if (canVT && cover && cardImg && isInViewport(cardImg)) {
+      cover.style.viewTransitionName = 'case-cover';
+      quiet(document.startViewTransition(done)).finished.finally(() => { cardImg.style.viewTransitionName = ''; }).catch(() => {});
+    } else {
+      transition(done);
+      if (cardImg) cardImg.style.viewTransitionName = '';
+    }
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+
+  function closeCase() {
+    if (!state.open) return;
+    if (state.openedByPush) { history.back(); return; } // popstate se encarga
+    history.replaceState(null, '', viewURL());
+    hideCase();
+  }
+
+  function isInViewport(el) {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  }
+
+  function slugFromHash() {
+    const m = location.hash.match(/^#p\/([\w-]+)/);
+    return m && bySlug[m[1]] ? m[1] : null;
+  }
+
+  function updateProgress() {
+    const max = caseEl.scrollHeight - caseEl.clientHeight;
+    const r = max > 0 ? caseEl.scrollTop / max : 0;
+    $('.js-progress').style.transform = `scaleX(${r})`;
+    caseEl.classList.toggle('is-scrolled', caseEl.scrollTop > 260);
+  }
+
+  /* ---------------- acciones ---------------- */
+  function setView(v) {
+    if (!VIEWS.includes(v) || v === state.view) return;
+    transition(() => {
+      state.view = v;
+      renderHero();
+      renderGrid();
+      renderProcess();
+      renderAbout();
+      renderExperience();
+      syncURL();
+    });
+  }
+
+  function setLang(l) {
+    if (l === state.lang) return;
+    try { localStorage.setItem('cfg-lang', l); } catch (e) { /* sin storage */ }
+    transition(() => { state.lang = l; renderAll(); syncURL(); });
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const el = $('.js-toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+  }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) { /* nada */ }
+      ta.remove();
+    }
+    toast(msg);
+  }
+
+  function bind() {
+    document.addEventListener('click', (e) => {
+      const lens = e.target.closest('.lens-btn');
+      if (lens) { setView(lens.dataset.v); return; }
+
+      const all = e.target.closest('.js-all');
+      if (all) { setView('all'); return; }
+
+      const langBtn = e.target.closest('.lang button');
+      if (langBtn) { setLang(langBtn.dataset.lang); return; }
+
+      const card = e.target.closest('.card');
+      if (card && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) {
+        e.preventDefault();
+        openCase(card.dataset.slug, { fromImg: card.querySelector('.card-media img') });
+        return;
+      }
+
+      const stackCard = e.target.closest('.stack-card');
+      if (stackCard) { openCase(stackCard.dataset.slug, { fromImg: stackCard.querySelector('img') }); return; }
+
+      if (e.target.closest('.js-next-card')) {
+        const slug = e.target.closest('.js-next-card').dataset.slug;
+        goTo(slug);
+        return;
+      }
+      if (e.target.closest('.js-close')) { closeCase(); return; }
+      if (e.target.closest('.js-prev')) { goTo(neighbors(state.open).prev); return; }
+      if (e.target.closest('.js-next')) { goTo(neighbors(state.open).next); return; }
+
+      if (e.target.closest('.js-share')) {
+        const url = `${location.origin}${viewURL()}`;
+        copy(url, t(D.ui.copied));
+        return;
+      }
+      if (e.target.closest('.js-copy-mail')) { copy(D.person.email, t(D.ui.emailCopied)); }
+    });
+
+    window.addEventListener('popstate', () => {
+      const slug = slugFromHash();
+      if (slug) openCase(slug, { push: false });
+      else hideCase();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.open) return;
+      if (e.key === 'Escape') closeCase();
+      if (e.key === 'ArrowRight' && !e.target.closest('.scroller, .frame')) goTo(neighbors(state.open).next);
+      if (e.key === 'ArrowLeft' && !e.target.closest('.scroller, .frame')) goTo(neighbors(state.open).prev);
+    });
+    // mantener el foco dentro del caso abierto
+    document.addEventListener('focusin', (e) => {
+      if (state.open && !caseEl.contains(e.target)) $('.js-close').focus();
+    });
+    caseEl.addEventListener('scroll', updateProgress, { passive: true });
+  }
+
+  function goTo(slug) {
+    if (!slug) return;
+    history.replaceState({ case: slug }, '', viewURL(`#p/${slug}`));
+    transition(() => {
+      state.open = slug;
+      renderCase(bySlug[slug]);
+      caseEl.scrollTop = 0;
+      updateProgress();
+    });
+  }
+
+  /* ---------------- detalles interactivos ---------------- */
+  let revealObs;
+  function observeReveal(els) {
+    if (reduced || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+    if (!revealObs) {
+      revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealObs.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }
+    els.forEach((el) => revealObs.observe(el));
+  }
+
+  function setupScrollSpy() {
+    const links = $$('.nav a');
+    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          links.forEach((a) => a.classList.remove('is-active'));
+          const a = map.get(en.target.id);
+          if (a) a.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['work', 'about', 'experience', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) obs.observe(s); });
+  }
+
+  function setupCursor() {
+    if (reduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const c = document.createElement('div');
+    c.className = 'cursor';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    let x = 0, y = 0, raf = 0;
+    document.addEventListener('pointermove', (e) => {
+      x = e.clientX; y = e.clientY;
+      const over = !state.open && e.target.closest('.card, .stack-card');
+      if (over) c.textContent = t(D.ui.seeCase);
+      c.classList.toggle('on', !!over);
+      if (!raf) raf = requestAnimationFrame(() => { c.style.transform = `translate(${x}px, ${y}px)`; raf = 0; });
+    });
+  }
+
+  function setupParallax() {
+    const art = $('.hero-art');
+    if (!art || reduced) return;
+    art.addEventListener('pointermove', (e) => {
+      const r = art.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      $$('.stack-inner', art).forEach((el, i) => {
+        const d = (i + 1) * 6;
+        el.style.transform = `translate(${dx * d}px, ${dy * d}px) scale(1.04)`;
+      });
+    });
+    art.addEventListener('pointerleave', () => $$('.stack-inner', art).forEach((el) => { el.style.transform = ''; }));
+  }
+
+  /* ---------------- inicio ---------------- */
+  readURL();
+  const initial = slugFromHash();
+  bind();
+  renderAll();
+  if (initial) openCase(initial, { push: false, instant: true });
+  syncURL();
+  observeReveal($$('.reveal'));
+  setupScrollSpy();
+  setupCursor();
+  setupParallax();
+})();

@@ -1,0 +1,1292 @@
+/* ============================================================
+   Contenido del portfolio (ES / EN)
+   Todo el texto de la web vive acá. Para editar un proyecto,
+   buscá su "slug". Cada texto tiene versión { es, en }.
+   Vistas: all (todo), product, graphic, pm.
+   ============================================================ */
+
+window.PORTFOLIO = {
+  person: {
+    name: 'Carla Florencia García',
+    first: 'Carla',
+    email: 'carlaflorenciagarcia@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/carlaflorenciagarcia',
+    behance: 'https://www.behance.net/carlaflore3cd4',
+    location: { es: 'Mar del Plata, Argentina', en: 'Mar del Plata, Argentina' },
+    photo: 'assets/me-portrait.webp'
+  },
+
+  /* ---------- textos de interfaz ---------- */
+  ui: {
+    nav: { work: { es: 'Proyectos', en: 'Work' }, about: { es: 'Sobre mí', en: 'About' }, exp: { es: 'Experiencia', en: 'Experience' }, contact: { es: 'Contacto', en: 'Contact' } },
+    skip: { es: 'Saltar al contenido', en: 'Skip to content' },
+    available: { es: 'Disponible · Remoto desde Mar del Plata', en: 'Available · Remote from Argentina' },
+    lensLabel: { es: '¿Qué perfil estás buscando?', en: 'What are you hiring for?' },
+    seeWork: { es: 'Ver proyectos', en: 'See my work' },
+    cv: { es: 'Descargar CV', en: 'Download CV' },
+    cvShort: { es: 'CV', en: 'CV' },
+    copyLink: { es: 'Copiar link de esta vista', en: 'Copy link to this view' },
+    copied: { es: 'Link copiado', en: 'Link copied' },
+    emailCopied: { es: 'Email copiado', en: 'Email copied' },
+    workTitle: { es: 'Proyectos', en: 'Selected work' },
+    projectsCount: { es: (n) => `${n} proyectos`, en: (n) => `${n} projects` },
+    seeAll: { es: (n) => `Ver todos los proyectos (${n})`, en: (n) => `See all projects (${n})` },
+    seeCase: { es: 'Ver caso', en: 'View case' },
+    processTitle: { es: 'Cómo <span class="hl">trabajo</span>', en: 'How I <span class="hl">work</span>' },
+    processLede: {
+      es: 'Un proceso claro, adaptado a cada proyecto. Estos son los pasos que sigo casi siempre.',
+      en: 'A clear process, adapted to each project. These are the steps I almost always follow.'
+    },
+    aboutTitle: { es: 'Hola, soy <span class="hl">Carla</span>', en: 'Hi, I\'m <span class="hl">Carla</span>' },
+    skills: { es: 'Lo que hago', en: 'What I do' },
+    tools: { es: 'Herramientas', en: 'Tools' },
+    languages: { es: 'Español nativo · Inglés profesional (B2)', en: 'Spanish (native) · English (professional, B2)' },
+    expTitle: { es: 'Experiencia', en: 'Experience' },
+    expLede: {
+      es: 'Más de 9 años entre agencias, empresas, docencia y proyectos propios. Resalto lo más relevante para este perfil.',
+      en: '9+ years across agencies, companies, teaching and my own projects. The most relevant roles for this profile are highlighted.'
+    },
+    eduTitle: { es: 'Formación', en: 'Education' },
+    contactEyebrow: { es: 'Contacto', en: 'Contact' },
+    contactTitle: { es: '¿Hablamos?', en: 'Let\'s talk' },
+    contactText: {
+      es: 'Estoy buscando mi próximo desafío, en remoto o en Mar del Plata. Escribime y te respondo en el día.',
+      en: 'I\'m looking for my next challenge, remote or in Mar del Plata, Argentina. Write to me and I\'ll get back to you within a day.'
+    },
+    writeMe: { es: 'Escribime', en: 'Email me' },
+    copyEmail: { es: 'Copiar email', en: 'Copy email' },
+    cvEs: { es: 'CV en español', en: 'CV in Spanish' },
+    cvEn: { es: 'CV en inglés', en: 'CV in English' },
+    footer: {
+      es: 'Diseñado y desarrollado por mí, con Claude Code.',
+      en: 'Designed and built by me, with Claude Code.'
+    },
+    alsoMade: { es: 'También hice', en: 'I also made' },
+    back: { es: 'Volver', en: 'Back' },
+    close: { es: 'Cerrar', en: 'Close' },
+    prev: { es: 'Anterior', en: 'Previous' },
+    next: { es: 'Siguiente', en: 'Next' },
+    nextProject: { es: 'Siguiente proyecto', en: 'Next project' },
+    role: { es: 'Rol', en: 'Role' },
+    team: { es: 'Equipo', en: 'Team' },
+    toolsMeta: { es: 'Herramientas', en: 'Tools' },
+    client: { es: 'Cliente', en: 'Client' },
+    year: { es: 'Año', en: 'Year' },
+    gallery: { es: 'Imágenes del proyecto', en: 'Project images' },
+    scrollHint: { es: 'Scrolleá dentro de la imagen', en: 'Scroll inside the image' },
+    behance: { es: 'Ver en Behance', en: 'View on Behance' },
+    partner: { es: 'Ver la versión mobile del caso, de Livist Lara', en: 'See the mobile side of this case, by Livist Lara' },
+    clients: { es: 'Marcas', en: 'Brands' },
+    live: { es: 'Ver el sitio en vivo', en: 'Visit the live site' },
+    relevant: { es: 'Clave para este perfil', en: 'Key for this role' },
+    langName: { es: 'Español', en: 'English' }
+  },
+
+  /* ---------- vistas por perfil ---------- */
+  views: {
+    all: {
+      label: { es: 'Todo', en: 'Everything' },
+      role: { es: 'Product Designer & Diseñadora gráfica', en: 'Product Designer & Graphic Designer' },
+      h1: {
+        es: 'Diseño productos, marcas <span class="hl">y los procesos detrás.</span>',
+        en: 'I design products, brands <span class="hl">and the processes behind them.</span>'
+      },
+      lede: {
+        es: 'Soy Product Designer y diseñadora gráfica, con más de 9 años en diseño y una evolución natural hacia la gestión de producto y proyectos. Investigo, diseño y ordeno el trabajo para que usuarios, negocio y desarrollo hablen el mismo idioma.',
+        en: 'I\'m a Product Designer and graphic designer with 9+ years in design and a natural move into product and project management. I research, design and organize the work so users, business and engineering speak the same language.'
+      },
+      stats: [
+        { n: '9+', l: { es: 'años en diseño', en: 'years in design' } },
+        { n: '709', l: { es: 'visitantes en la primera semana de Creativos Argentina, mi producto', en: 'visitors in the first week of Creativos Argentina, my own product' } },
+        { n: '20%', l: { es: 'de los usuarios Premium de Bilog pasó al nuevo plan Lite', en: 'of Bilog\'s Premium users moved to the new Lite plan' } }
+      ],
+      cv: 'product',
+      order: ['creativos-argentina', 'crm-interno', 'plan-lite', 'rhp-funnel', 'take-action', 'malu', 'global-ace', 'social-media', 'femitaxi', 'bds', 'florentina', 'monserrat', 'cielo-de-roma'],
+      process: [
+        { t: { es: 'Investigar', en: 'Research' }, d: { es: 'Entrevistas, benchmarking y datos para entender el problema real.', en: 'Interviews, benchmarking and data to understand the real problem.' } },
+        { t: { es: 'Definir', en: 'Define' }, d: { es: 'Insight, alcance y prioridades: qué resolvemos primero y por qué.', en: 'Insight, scope and priorities: what we solve first and why.' } },
+        { t: { es: 'Diseñar', en: 'Design' }, d: { es: 'Flujos, arquitectura de información, interfaces y sistemas visuales.', en: 'Flows, information architecture, interfaces and visual systems.' } },
+        { t: { es: 'Validar', en: 'Validate' }, d: { es: 'Pruebas con usuarios, evaluación heurística y QA antes de lanzar.', en: 'User testing, heuristic reviews and QA before launch.' } },
+        { t: { es: 'Documentar', en: 'Document' }, d: { es: 'Decisiones, criterios y procesos claros para que el equipo siga sin mí.', en: 'Clear decisions, criteria and processes so the team can keep going.' } }
+      ],
+      about: {
+        es: [
+          'Empecé como diseñadora gráfica en 2016 y en el camino me enamoré de los productos digitales: entender a las personas, ordenar información y convertir problemas confusos en soluciones simples.',
+          'En Bilog Software Odontológico diseñé un CRM interno y un nuevo plan comercial, y mi rol creció hacia la gestión: prioridades, plannings, criterios de aceptación y QA. En paralelo creé Creativos Argentina, una bolsa de trabajo para el sector creativo que en su primera semana tuvo 709 visitantes y sumó 560 seguidores en Instagram.',
+          'Uso IA todos los días (Claude Code, agentes y skills) para investigar más rápido y automatizar tareas. Fui docente de UX/UI y Design Thinking en Media Chicas y en la Universidad Nacional de Mar del Plata.'
+        ],
+        en: [
+          'I started as a graphic designer in 2016 and along the way fell in love with digital products: understanding people, organizing information and turning messy problems into simple solutions.',
+          'At Bilog (dental practice management SaaS) I designed an internal CRM and a new pricing plan, and my role grew into management: priorities, plannings, acceptance criteria and QA. On the side I built Creativos Argentina, a job board for creative roles that drew 709 visitors and 560 Instagram followers in its first week.',
+          'I use AI every day (Claude Code, agents and skills) to research faster and automate work. I also taught UX/UI and Design Thinking at Media Chicas and at Universidad Nacional de Mar del Plata.'
+        ]
+      },
+      skills: {
+        es: ['Product Design', 'UX Research', 'Product Discovery', 'UX/UI', 'Identidad visual', 'Diseño web', 'Priorización', 'Agile / Scrum', 'Diseño asistido por IA'],
+        en: ['Product Design', 'UX Research', 'Product Discovery', 'UX/UI', 'Visual identity', 'Web design', 'Prioritization', 'Agile / Scrum', 'AI-assisted design']
+      }
+    },
+
+    product: {
+      label: { es: 'Product Design', en: 'Product Design' },
+      role: { es: 'Product Designer', en: 'Product Designer' },
+      h1: {
+        es: 'Diseño productos digitales <span class="hl">que resuelven problemas reales.</span>',
+        en: 'I design digital products <span class="hl">that solve real problems.</span>'
+      },
+      lede: {
+        es: 'Product Designer con foco en UX Research y Product Discovery. Diseñé un CRM interno y un nuevo plan para un SaaS odontológico, y creé Creativos Argentina, mi propio producto, de la idea al lanzamiento.',
+        en: 'Product Designer focused on UX Research and Product Discovery. I designed an internal CRM and a new pricing plan for a dental SaaS, and built Creativos Argentina, my own product, from idea to launch.'
+      },
+      stats: [
+        { n: '20%', l: { es: 'de los usuarios Premium de Bilog pasó al nuevo plan Lite', en: 'of Bilog\'s Premium users moved to the new Lite plan' } },
+        { n: '−10%', l: { es: 'en la tasa de abandono después del lanzamiento de Lite', en: 'churn rate after the Lite plan launched' } },
+        { n: '709', l: { es: 'visitantes en la primera semana de Creativos Argentina', en: 'visitors in the first week of Creativos Argentina' } }
+      ],
+      cv: 'product',
+      order: ['creativos-argentina', 'crm-interno', 'plan-lite', 'femitaxi', 'bds', 'cielo-de-roma'],
+      process: [
+        { t: { es: 'Entender', en: 'Understand' }, d: { es: 'Entrevistas, benchmarking y análisis de lo que ya existe, antes de abrir Figma.', en: 'Interviews, benchmarking and a look at what exists, before opening Figma.' } },
+        { t: { es: 'Definir', en: 'Define' }, d: { es: 'Insight, personas y alcance del MVP: qué entra primero y por qué.', en: 'Insight, personas and MVP scope: what goes first and why.' } },
+        { t: { es: 'Diseñar', en: 'Design' }, d: { es: 'Flujos, arquitectura de información, wireframes y prototipos.', en: 'Flows, information architecture, wireframes and prototypes.' } },
+        { t: { es: 'Validar', en: 'Validate' }, d: { es: 'Pruebas de usabilidad, heurísticas, criterios de aceptación y QA.', en: 'Usability tests, heuristics, acceptance criteria and QA.' } },
+        { t: { es: 'Iterar', en: 'Iterate' }, d: { es: 'El producto evoluciona con nuevas necesidades: MVP, V1, V2.', en: 'The product evolves with new needs: MVP, V1, V2.' } }
+      ],
+      about: {
+        es: [
+          'Vengo del diseño gráfico y hace más de 4 años que diseño productos digitales. Lo que más me gusta es la parte de antes de la pantalla: entender cómo trabaja realmente la gente y encontrar dónde está el problema.',
+          'En Bilog Software Odontológico (SaaS para clínicas y consultorios) participé en la evolución del producto comercializado y diseñé un sistema interno: entrevistas, discovery, arquitectura de información, diseño de interacción y seguimiento del desarrollo en Agile/Scrum hasta la puesta en producción.',
+          'Además creé Creativos Argentina de punta a punta (709 visitantes en su primera semana), y uso IA (Claude Code, agentes y skills) para prototipar, investigar y automatizar.'
+        ],
+        en: [
+          'I come from graphic design and have been designing digital products for 4+ years. My favorite part happens before the screen: understanding how people really work and finding where the problem actually is.',
+          'At Bilog (SaaS for dental clinics) I contributed to the commercial product and designed an internal system: interviews, discovery, information architecture, interaction design and development follow-up in Agile/Scrum all the way to production.',
+          'I also built Creativos Argentina end to end (709 visitors in its first week), and I use AI (Claude Code, agents and skills) to prototype, research and automate.'
+        ]
+      },
+      skills: {
+        es: ['UX Research', 'Product Discovery', 'Arquitectura de información', 'Flujos de usuario', 'Wireframes y prototipos', 'Pruebas de usabilidad', 'Design systems', 'Criterios de aceptación', 'Agile / Scrum', 'Prototipado con IA'],
+        en: ['UX Research', 'Product Discovery', 'Information architecture', 'User flows', 'Wireframes & prototypes', 'Usability testing', 'Design systems', 'Acceptance criteria', 'Agile / Scrum', 'AI prototyping']
+      }
+    },
+
+    graphic: {
+      label: { es: 'Diseño gráfico', en: 'Graphic Design' },
+      role: { es: 'Diseñadora gráfica', en: 'Graphic Designer' },
+      h1: {
+        es: 'Marcas y piezas que <span class="hl">comunican a primera vista.</span>',
+        en: 'Brands and visuals that <span class="hl">communicate at first glance.</span>'
+      },
+      lede: {
+        es: 'Diseñadora gráfica con más de 9 años en identidad visual, redes, campañas, editorial y diseño web, en agencias, empresas y como cofundadora de Cherry Digital. Mi formación en UX suma criterio de usabilidad a cada pieza digital.',
+        en: 'Graphic designer with 9+ years in visual identity, social media, campaigns, editorial and web design, at agencies, companies and as co-founder of Cherry Digital. My UX background adds usability thinking to every digital piece.'
+      },
+      stats: [
+        { n: '9+', l: { es: 'años de diseño gráfico', en: 'years of graphic design' } },
+        { n: '120', l: { es: 'nominaciones en Take Action, la campaña que ideé: el doble que el año anterior', en: 'nominations for Take Action, the campaign I came up with: twice the year before' } },
+        { n: '2', l: { es: 'años como cofundadora de Cherry Digital', en: 'years as co-founder of Cherry Digital' } }
+      ],
+      cv: 'graphic',
+      order: ['take-action', 'malu', 'social-media', 'global-ace', 'florentina', 'monserrat', 'creativos-argentina'],
+      process: [
+        { t: { es: 'Brief', en: 'Brief' }, d: { es: 'Escuchar a la marca y a su público: qué tiene que comunicar y a quién.', en: 'Listen to the brand and its audience: what it must say, and to whom.' } },
+        { t: { es: 'Concepto', en: 'Concept' }, d: { es: 'Una idea simple y fuerte que ordene todas las decisiones visuales.', en: 'One simple, strong idea that drives every visual decision.' } },
+        { t: { es: 'Sistema', en: 'System' }, d: { es: 'Logo, color, tipografía y reglas para que la marca sea consistente.', en: 'Logo, color, type and rules so the brand stays consistent.' } },
+        { t: { es: 'Piezas', en: 'Assets' }, d: { es: 'Redes, campañas, web, editorial y presentaciones.', en: 'Social, campaigns, web, editorial and presentations.' } },
+        { t: { es: 'Entrega', en: 'Delivery' }, d: { es: 'Archivos ordenados, listos para digital e imprenta.', en: 'Organized files, ready for digital and print.' } }
+      ],
+      about: {
+        es: [
+          'Estudié Diseño Gráfico en la Escuela de Artes Visuales Martín A. Malharro y trabajo como diseñadora desde 2016: identidad corporativa, papelería, redes, editorial, presentaciones, cartelería y diseño web.',
+          'Trabajé para 3 Lopez Media, una agencia de marketing y publicidad de Estados Unidos con foco en diseño web, y cofundé Cherry Digital, donde diseñé identidades y gestioné proyectos creativos con clientes de punta a punta.',
+          'Mi formación en UX/UI me da algo extra: pienso cada pieza también desde cómo se usa. Y trabajo con IA para acelerar los procesos sin perder criterio.'
+        ],
+        en: [
+          'I studied Graphic Design at Escuela de Artes Visuales Martín A. Malharro and have worked as a designer since 2016: corporate identity, stationery, social media, editorial, presentations, signage and web design.',
+          'I worked for 3 Lopez Media, a US marketing and advertising agency focused on web design, and co-founded Cherry Digital, where I designed visual identities and managed creative projects with clients end to end.',
+          'My UX/UI training adds something extra: I think about how every piece is used, not just how it looks. And I work with AI to speed things up without losing judgment.'
+        ]
+      },
+      skills: {
+        es: ['Identidad visual', 'Branding', 'Redes sociales', 'Campañas', 'Diseño web', 'Editorial y ebooks', 'Presentaciones', 'Tipografía y color', 'Archivos para imprenta', 'Consistencia de marca'],
+        en: ['Visual identity', 'Branding', 'Social media', 'Campaigns', 'Web design', 'Editorial & ebooks', 'Presentations', 'Typography & color', 'Print-ready files', 'Brand consistency']
+      }
+    },
+
+    pm: {
+      label: { es: 'Project Management', en: 'Project Management' },
+      role: { es: 'Project Manager', en: 'Project Manager' },
+      h1: {
+        es: 'Ordeno proyectos para que <span class="hl">lleguen a buen puerto.</span>',
+        en: 'I organize projects so they <span class="hl">actually ship.</span>'
+      },
+      lede: {
+        es: 'Vengo del diseño de producto y evolucioné hacia la gestión: prioridades, planificación, QA y coordinación entre desarrollo, ventas y soporte. Tengo un posgrado en Gestión de Proyectos (UTN) y trabajo con Agile, Scrum y Kanban.',
+        en: 'I come from product design and grew into management: priorities, planning, QA and coordination across engineering, sales and support. I hold a postgraduate degree in Project Management (UTN) and work with Agile, Scrum and Kanban.'
+      },
+      stats: [
+        { n: '15', l: { es: 'entregables en un funnel completo, entregado un día antes', en: 'deliverables in a full funnel, shipped a day early' } },
+        { n: '56', l: { es: 'ítems planificados en ClickUp: hitos, tareas y subtareas', en: 'work items planned in ClickUp: milestones, tasks, subtasks' } },
+        { n: 'UTN', l: { es: 'Posgrado en Gestión de Proyectos (2026)', en: 'Postgraduate degree in Project Management (2026)' } }
+      ],
+      cv: 'pm',
+      order: ['rhp-funnel', 'creativos-argentina', 'crm-interno', 'plan-lite', 'cielo-de-roma'],
+      process: [
+        { t: { es: 'Alcance', en: 'Scope' }, d: { es: 'Objetivos, entregables y criterios de éxito, acordados con todos.', en: 'Goals, deliverables and success criteria everyone agrees on.' } },
+        { t: { es: 'Plan', en: 'Plan' }, d: { es: 'Fases, hitos, responsables y fechas: Gantt, ClickUp o Asana.', en: 'Phases, milestones, owners and dates: Gantt, ClickUp or Asana.' } },
+        { t: { es: 'Seguimiento', en: 'Track' }, d: { es: 'Avance visible, bloqueos, riesgos y próximos pasos.', en: 'Visible progress, blockers, risks and next steps.' } },
+        { t: { es: 'Calidad', en: 'Quality' }, d: { es: 'Criterios de aceptación y QA de cada camino antes de lanzar.', en: 'Acceptance criteria and QA of every path before launch.' } },
+        { t: { es: 'Cierre', en: 'Close' }, d: { es: 'Documentación, SOP y retrospectiva para mejorar la próxima vez.', en: 'Documentation, SOP and a retro to do better next time.' } }
+      ],
+      about: {
+        es: [
+          'Mi camino hacia la gestión fue natural. En Bilog Software Odontológico empecé como Product Designer y terminé coordinando iniciativas: plannings y Gantt, objetivos, entregables, fechas y responsables, estimaciones, bloqueos y riesgos, con visibilidad para todo el equipo.',
+          'También definía criterios de aceptación y coordinaba el QA antes de cada lanzamiento, articulando producto, desarrollo, ventas y soporte, y promovía retrospectivas para mejorar la dinámica del equipo. Antes gestioné proyectos creativos con clientes como cofundadora de Cherry Digital.',
+          'En 2026 terminé el Posgrado en Gestión de Proyectos de la UTN. Uso IA (Claude Code, agentes) para documentar, automatizar y ganar tiempo.'
+        ],
+        en: [
+          'My path into management was a natural one. At Bilog (dental SaaS) I started as a Product Designer and ended up coordinating initiatives: plannings and Gantt charts, goals, deliverables, dates and owners, estimates, blockers and risks, with visibility for the whole team.',
+          'I also defined acceptance criteria and coordinated QA before every release, aligning product, engineering, sales and support, and pushed for retrospectives to improve how the team worked. Before that I managed creative projects with clients as co-founder of Cherry Digital.',
+          'In 2026 I completed a Postgraduate Degree in Project Management at UTN. I use AI (Claude Code, agents) to document, automate and save time.'
+        ]
+      },
+      skills: {
+        es: ['Planificación y Gantt', 'Agile / Scrum / Kanban', 'Priorización', 'Estimaciones', 'Riesgos y bloqueos', 'Gestión de stakeholders', 'QA y criterios de aceptación', 'Documentación y SOP', 'Retrospectivas', 'Automatizaciones'],
+        en: ['Planning & Gantt', 'Agile / Scrum / Kanban', 'Prioritization', 'Estimates', 'Risks & blockers', 'Stakeholder management', 'QA & acceptance criteria', 'Documentation & SOPs', 'Retrospectives', 'Automations']
+      }
+    }
+  },
+
+  /* Cita de la carta de recomendación de Bilog (21/8/2026). En EN va traducida. */
+  testimonial: {
+    author: 'Celeste Fantini Ortiz',
+    role: { es: 'Gerente general, Bilog', en: 'General Manager, Bilog' },
+    note: { es: 'De su carta de recomendación', en: 'From her recommendation letter, translated from Spanish' },
+    quote: {
+      all: {
+        es: 'Florencia cuenta con una valiosa combinación de conocimientos de diseño, producto, coordinación y comunicación.',
+        en: 'Florencia brings a valuable combination of design, product, coordination and communication skills.'
+      },
+      pm: {
+        es: 'Se destacó por su capacidad de organización y seguimiento, manteniendo una visión clara sobre el avance de las iniciativas, sus responsables, estimaciones, posibles bloqueos, riesgos y próximos pasos.',
+        en: 'She stood out for her organization and follow-through, keeping a clear view of each initiative\'s progress, owners, estimates, potential blockers, risks and next steps.'
+      },
+      graphic: {
+        es: 'Además de sus responsabilidades vinculadas al producto, creó contenidos y piezas gráficas para redes sociales, entre ellos publicaciones, ebooks y otros materiales de comunicación, demostrando versatilidad.',
+        en: 'Beyond her product responsibilities, she created content and graphic pieces for social media, including posts, ebooks and other communication materials, showing real versatility.'
+      }
+    }
+  },
+
+  tools: ['Figma', 'Figma Make', 'Illustrator', 'Photoshop', 'Claude Code', 'ClickUp', 'Asana', 'GoHighLevel', 'Loom', 'diagrams.net', 'Google Docs'],
+
+  cvs: {
+    product: { es: 'assets/Carla_Florencia_Garcia_CV_Product_Designer_ES.pdf', en: 'assets/Carla_Florencia_Garcia_CV_Product_Designer_EN.pdf' },
+    graphic: { es: 'assets/Carla_Florencia_Garcia_CV_Disenadora_Grafica_ES.pdf', en: 'assets/Carla_Florencia_Garcia_CV_Graphic_Designer_EN.pdf' },
+    pm: { es: 'assets/Carla_Florencia_Garcia_CV_Project_Manager_ES.pdf', en: 'assets/Carla_Florencia_Garcia_CV_Project_Manager_EN.pdf' }
+  },
+
+  /* ---------- proyectos ---------- */
+  projects: [
+    /* ======================= CREATIVOS ARGENTINA ======================= */
+    {
+      slug: 'creativos-argentina',
+      title: { es: 'Creativos Argentina', en: 'Creativos Argentina' },
+      kind: { es: 'Producto propio · De la idea al lanzamiento', en: 'Own product · From idea to launch' },
+      year: { es: 'Nov 2026', en: 'Nov 2026' },
+      badge: 'live',
+      views: ['product', 'pm', 'graphic'],
+      cover: 'assets/ca-cover.webp',
+      hero: 'assets/ca-hero.webp',
+      tint: '#D3F36B',
+      summary: {
+        es: 'Una bolsa de trabajo que junta en un solo lugar las búsquedas de diseño, copy, edición, animación e ilustración de Argentina. La pensé, la diseñé y la desarrollé sola, con IA.',
+        en: 'A job board that gathers Argentina\'s design, copywriting, editing, animation and illustration openings in one place. I conceived, designed and built it on my own, with AI.'
+      },
+      tags: { es: ['Producto end to end', 'UX/UI', 'Identidad visual', 'Automatización con IA'], en: ['End-to-end product', 'UX/UI', 'Visual identity', 'AI automation'] },
+      meta: {
+        role: { es: 'Idea, estrategia, UX/UI, identidad visual, desarrollo con IA, lanzamiento y comunidad', en: 'Idea, strategy, UX/UI, visual identity, AI-assisted development, launch and community' },
+        team: { es: 'Proyecto individual', en: 'Solo project' },
+        tools: { es: 'Claude Code · IA para la carga de vacantes · HTML, CSS y JavaScript · GitHub Pages', en: 'Claude Code · AI for job intake · HTML, CSS and JavaScript · GitHub Pages' }
+      },
+      numbers: [
+        { n: '709', l: { es: 'visitantes únicos en la primera semana', en: 'unique visitors in the first week' } },
+        { n: '2.730', l: { es: 'páginas vistas en esa semana', en: 'page views that week' } },
+        { n: '3 min 33 s', l: { es: 'de visita promedio, con 28% de rebote', en: 'average visit, with a 28% bounce rate' } },
+        { n: '560', l: { es: 'seguidores en Instagram en menos de una semana', en: 'Instagram followers in under a week' } }
+      ],
+      sections: [
+        {
+          h: { es: 'El problema', en: 'The problem' },
+          p: {
+            es: ['Buscar laburo creativo es un caos. Hay plataformas con puestos de todos los rubros, y hasta en las especializadas en IT las áreas creativas quedan relegadas. Las búsquedas de diseño, copy o edición se pierden entre miles de avisos que no tienen nada que ver con el perfil, y las alertas se llenan de ruido.'],
+            en: ['Looking for creative work is chaos. Job platforms list every industry, and even on tech-focused boards creative roles get buried. Design, copy and editing openings get lost among thousands of unrelated posts, and alerts fill up with noise.']
+          }
+        },
+        {
+          h: { es: 'De dónde salió la idea', en: 'Where the idea came from' },
+          p: {
+            es: ['Nació en mi propia búsqueda laboral. Las oportunidades estaban dispersas en muchos portales diferentes, y encontrar las que eran para mí llevaba horas de revisar avisos que no tenían nada que ver.'],
+            en: ['It came out of my own job search. Openings were scattered across many different job boards, and finding the ones that fit me meant hours of scrolling through unrelated posts.']
+          },
+          callout: {
+            es: 'El problema no era la falta de vacantes: era el ruido. Faltaba un lugar pensado solo para el lado creativo, donde filtrar rápido y llegar directo a la postulación.',
+            en: 'The problem wasn\'t a lack of openings: it was the noise. There was no place built just for creative people, where you could filter fast and go straight to the application.'
+          }
+        },
+        {
+          h: { es: 'La solución', en: 'The solution' },
+          list: {
+            es: [
+              '<b>Todo en un lugar:</b> vacantes de diseño, copy, edición, animación e ilustración.',
+              '<b>Sin ruido:</b> filtros por área y por modalidad (remoto, híbrido o presencial), más un buscador.',
+              '<b>Link directo:</b> cada vacante tiene una breve descripción y lleva a la postulación original.',
+              '<b>Compartir una búsqueda:</b> el link abre esa vacante primera en la lista y resaltada.',
+              '<b>Más búsquedas:</b> la misma búsqueda, ya filtrada, en otros portales.',
+              '<b>Para empresas:</b> un canal para publicar búsquedas.'
+            ],
+            en: [
+              '<b>All in one place:</b> design, copy, editing, animation and illustration openings.',
+              '<b>No noise:</b> filters by field and work mode (remote, hybrid or on-site), plus search.',
+              '<b>Direct link:</b> every opening has a short description and goes to the original application.',
+              '<b>Share a job:</b> the link opens that opening first in the list, highlighted.',
+              '<b>More searches:</b> the same search, already filtered, on other job boards.',
+              '<b>For companies:</b> a channel to post openings.'
+            ]
+          }
+        },
+        {
+          h: { es: 'Decisiones de diseño', en: 'Design decisions' },
+          list: {
+            es: [
+              'Un sistema visual propio: gris claro, azul noche, lila y lima, con Lexend para títulos y DM Sans para texto.',
+              'Bordes oscuros y sombra dura solo en botones, navegación, hero y lista: carácter sin sobrecargar la pantalla.',
+              'El color del avatar indica la modalidad (lima remoto, lila presencial, azul noche híbrido): se entiende de un vistazo.',
+              'Mobile first: en el celular los filtros se deslizan en una sola fila.',
+              'Accesible: navegación por teclado, foco visible, textos para lectores de pantalla y respeto por la opción de reducir movimiento.'
+            ],
+            en: [
+              'A custom visual system: light gray, midnight blue, lilac and lime, with Lexend for headings and DM Sans for text.',
+              'Dark borders and hard shadows only on buttons, navigation, hero and the job list: personality without clutter.',
+              'Avatar color shows the work mode (lime remote, lilac on-site, midnight blue hybrid), readable at a glance.',
+              'Mobile first: on phones, filters scroll in a single row.',
+              'Accessible: keyboard navigation, visible focus, screen reader labels and support for reduced motion.'
+            ]
+          }
+        },
+        {
+          h: { es: 'Cómo lo construí', en: 'How I built it' },
+          p: {
+            es: ['Definí la propuesta, la experiencia, el sistema visual y los criterios de calidad, y usé Claude Code como copiloto para escribir, revisar y mejorar el código mucho más rápido. El sitio está publicado en GitHub Pages.', 'Las vacantes se cargan de forma automatizada con IA y pasan por mi revisión antes de publicarse: así el listado crece todos los días sin perder calidad.'],
+            en: ['I defined the proposition, the experience, the visual system and the quality bar, and used Claude Code as a copilot to write, review and improve the code much faster. The site is hosted on GitHub Pages.', 'Openings are collected automatically with AI and go through my review before they\'re published, so the list grows every day without losing quality.']
+          }
+        },
+        {
+          h: { es: 'Resultado', en: 'Outcome' },
+          p: {
+            es: ['Lo lancé en noviembre de 2026. En su primera semana tuvo 709 visitantes únicos y 2.730 páginas vistas, con visitas de 3 minutos y medio en promedio y un rebote de solo 28%: la gente entra y se queda buscando.', 'El 57% del tráfico llegó desde Instagram, donde la comunidad sumó 560 seguidores en menos de una semana, y el 33% desde LinkedIn. Es la prueba de cómo trabajo: detectar un problema real, diseñar una solución simple y llevarla a producción.'],
+            en: ['I launched it in November 2026. In its first week it had 709 unique visitors and 2,730 page views, with three-and-a-half-minute visits on average and just a 28% bounce rate: people come in and keep searching.', '57% of traffic came from Instagram, where the community grew to 560 followers in under a week, and 33% from LinkedIn. It sums up how I work: spot a real problem, design a simple solution and ship it.']
+          }
+        },
+        {
+          h: { es: 'Mi rol', en: 'My role' },
+          list: {
+            es: ['Detección del problema y definición de la propuesta de valor.', 'Arquitectura de información y flujos: buscar → filtrar → postularse → compartir.', 'Diseño de interfaz e identidad visual.', 'Desarrollo asistido con IA y publicación.', 'Automatización de la carga de vacantes con IA y revisión antes de publicar.', 'Lanzamiento y comunidad en Instagram y LinkedIn.'],
+            en: ['Problem discovery and value proposition.', 'Information architecture and flows: search → filter → apply → share.', 'Interface design and visual identity.', 'AI-assisted development and publishing.', 'AI-automated job intake, with review before publishing.', 'Launch and community on Instagram and LinkedIn.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/ca-list.webp', kind: 'shot', cap: { es: 'Listado de vacantes con filtros por área y modalidad', en: 'Job list with field and work-mode filters' } },
+        { src: 'assets/ca-mobile.webp', kind: 'phone', cap: { es: 'Versión mobile', en: 'Mobile version' } },
+        { src: 'assets/ca-rest.webp', kind: 'shot', cap: { es: 'Sobre el proyecto y sección para empresas', en: 'About the project and section for companies' } }
+      ],
+      links: [{ type: 'live', href: 'https://creativosargentina19-wq.github.io/creativosargentina/' }]
+    },
+
+    /* ======================= CRM INTERNO ======================= */
+    {
+      slug: 'crm-interno',
+      title: { es: 'CRM interno para Bilog', en: 'Internal CRM for Bilog' },
+      kind: { es: 'Product Design · SaaS B2B', en: 'Product Design · B2B SaaS' },
+      client: 'Bilog Software Odontológico',
+      year: '2025–2026',
+      views: ['product', 'pm'],
+      cover: 'assets/crm-cover.webp',
+      tint: '#C9D6F5',
+      summary: {
+        es: 'De información dispersa a una única fuente de verdad: un sistema interno que conecta clientes, ventas y administración en un solo lugar.',
+        en: 'From scattered data to a single source of truth: an internal system that connects clients, sales and admin in one place.'
+      },
+      tags: { es: ['UX Research', 'Product Discovery', 'Arquitectura de información', 'MVP', 'Agile'], en: ['UX Research', 'Product Discovery', 'Information architecture', 'MVP', 'Agile'] },
+      meta: {
+        role: { es: 'Product Designer: research, discovery, arquitectura de información y diseño de interacción', en: 'Product Designer: research, discovery, information architecture and interaction design' },
+        team: { es: 'Desarrollo y stakeholders de ventas, administración y capacitación', en: 'Engineering plus sales, admin and training stakeholders' },
+        tools: { es: 'Figma', en: 'Figma' }
+      },
+      numbers: [
+        { n: '3', l: { es: 'áreas conectadas: ventas, administración y capacitación', en: 'teams connected: sales, admin and training' } },
+        { n: '1', l: { es: 'ficha de cliente como fuente única de información', en: 'client record as the single source of truth' } },
+        { n: 'MVP → V1', l: { es: 'de base de datos a espacio de trabajo diario', en: 'from database to daily workspace' } }
+      ],
+      sections: [
+        {
+          h: { es: 'El desafío', en: 'The challenge' },
+          p: {
+            es: ['La gestión de clientes de Bilog estaba repartida entre varias plataformas. La herramienta interna había quedado obsoleta, la información estaba duplicada y una consulta simple de un cliente podía implicar revisar distintos sistemas, pedirle datos a otra persona o hacer cálculos a mano.', 'El objetivo no era reemplazar una herramienta vieja: era crear un sistema que centralizara los procesos clave de gestión de clientes y redujera el trabajo duplicado.'],
+            en: ['Bilog\'s client management was spread across several platforms. The internal tool was outdated, data was duplicated, and a simple client request could mean checking different systems, asking a colleague or doing math by hand.', 'The goal wasn\'t to replace an old tool. It was to build a system that centralized the key client processes and cut duplicated work.']
+          }
+        },
+        {
+          h: { es: 'Entender el problema', en: 'Understanding the problem' },
+          p: {
+            es: ['Antes de pensar en pantallas necesitaba entender cómo trabajaba realmente el equipo. Hice entrevistas con personas de distintas áreas para saber qué información consultaban a diario, qué herramientas usaban, dónde se duplicaba o perdía información y qué tareas eran innecesariamente manuales. También analicé el sistema existente e hice un benchmarking de herramientas de gestión y CRM.'],
+            en: ['Before thinking about screens, I needed to understand how the team actually worked. I interviewed people from different areas to learn what information they checked daily, which tools they used, where data got duplicated or lost and which tasks were needlessly manual. I also audited the existing system and benchmarked management and CRM tools.']
+          }
+        },
+        {
+          h: { es: 'Lo que encontré', en: 'What I found' },
+          list: {
+            es: ['La información estaba dispersa y organizada de una forma que hacía difícil encontrarla.', 'Los servicios de un mismo cliente aparecían separados, en lugar de entenderse como parte de una misma relación.', 'No había un catálogo centralizado de productos y precios: para saber un precio había que abrir un PDF externo.', 'Consultar la facturación o encontrar una factura podía volverse un proceso de varios pasos y varias personas.'],
+            en: ['Information was scattered and organized in a way that made it hard to find.', 'A client\'s services showed up separately instead of as one relationship.', 'There was no central catalog of products and prices: checking a price meant opening an external PDF.', 'Checking billing or finding an invoice could turn into a multi-step, multi-person process.']
+          }
+        },
+        {
+          h: { es: 'El insight', en: 'The insight' },
+          callout: {
+            es: 'El problema era más grande que un sistema desactualizado. El equipo necesitaba CRM y gestión comercial en un mismo lugar: encontrar un cliente → entender su situación → hacer una acción concreta, sin saltar entre plataformas.',
+            en: 'The problem was bigger than an outdated system. The team needed CRM and sales management in one place: find a client → understand their situation → take action, without jumping between platforms.'
+          }
+        },
+        {
+          h: { es: 'Definir el MVP', en: 'Defining the MVP' },
+          p: {
+            es: ['En lugar de reconstruir todos los procesos de una vez, priorizamos las áreas más críticas según la investigación: ventas y administración.'],
+            en: ['Instead of rebuilding every process at once, we prioritized the most critical areas from research: sales and admin.']
+          },
+          list: {
+            es: ['<b>Ficha de cliente:</b> datos personales y de facturación, versión contratada y packs, estado del servicio, historial de interacciones y notas, y monto mensual total.', '<b>Gestión comercial:</b> embudo de ventas, productos y precios, cálculo automático de totales, búsqueda y filtros, y resúmenes comerciales para enviar a clientes.', '<b>Configuración:</b> productos, beneficios, usuarios y formas de pago, que después impactan en la ficha del cliente.'],
+            en: ['<b>Client record:</b> personal and billing data, plan and add-ons, service status, interaction history and notes, and total monthly amount.', '<b>Sales management:</b> pipeline, products and prices, automatic totals, search and filters, and sales summaries to send to clients.', '<b>Settings:</b> products, benefits, users and payment methods, which then feed the client record.']
+          }
+        },
+        {
+          h: { es: 'Estructurar la experiencia', en: 'Structuring the experience' },
+          p: {
+            es: ['Entrevistas → personas → benchmarking → flujos de usuario → arquitectura de información → diseño de interacción → prototipado. El desafío no era diseñar cada funcionalidad por separado, sino una estructura donde la información se compartiera entre áreas sin perder contexto. El cliente pasó a ser el objeto central del sistema.'],
+            en: ['Interviews → personas → benchmarking → user flows → information architecture → interaction design → prototyping. The hard part wasn\'t designing each feature on its own, but a structure where information could flow between teams without losing context. The client became the central object of the system.']
+          }
+        },
+        {
+          h: { es: 'V1: de CRM a espacio de trabajo', en: 'V1: from CRM to daily workspace' },
+          p: {
+            es: ['Después del MVP sumamos tareas y actividades (llamadas, reuniones y seguimientos) con responsable, fecha, prioridad y estado, y tratos para seguir cada oportunidad de venta por etapas. Clientes, tareas, actividades y tratos convirtieron al CRM en parte del trabajo diario del equipo, no en una simple base de datos. Para una V2 quedó planificado sumar métricas y estadísticas para la toma de decisiones.'],
+            en: ['After the MVP we added tasks and activities (calls, meetings, follow-ups) with owner, date, priority and status, plus deals to track each sales opportunity by stage. Clients, tasks, activities and deals turned the CRM into part of the team\'s daily work, not just a database. A V2 was planned to add metrics and reporting for decision-making.']
+          }
+        },
+        {
+          h: { es: 'Mi rol', en: 'My role' },
+          list: {
+            es: ['Entrevistas con usuarios internos.', 'Identificación de problemas y oportunidades.', 'Benchmarking de herramientas de gestión y CRM.', 'Personas, flujos de usuario y arquitectura de información.', 'Definición del alcance del MVP.', 'Diseño de la experiencia y las interacciones.', 'Trabajo con desarrollo y stakeholders, e iteración del producto.'],
+            en: ['Interviews with internal users.', 'Identifying problems and opportunities.', 'Benchmarking management and CRM tools.', 'Personas, user flows and information architecture.', 'Defining the MVP scope.', 'Experience and interaction design.', 'Working with engineering and stakeholders, and iterating the product.']
+          }
+        },
+        {
+          h: { es: 'Lo que me llevo', en: 'What I learned' },
+          quote: {
+            es: 'La mayor oportunidad no estaba en una pantalla, sino en las conexiones entre personas, información, procesos y sistemas. El resultado no fue solo una interfaz nueva: fue una nueva forma de trabajar con la información que el equipo ya tenía.',
+            en: 'The biggest opportunity wasn\'t on any single screen, but in the connections between people, information, processes and systems. The result wasn\'t just a new interface: it was a new way of working with information the team already had.'
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/crm-ia.webp', kind: 'shot', cap: { es: 'Ficha de cliente en desktop y mobile', en: 'Client record on desktop and mobile' } },
+        { src: 'assets/crm-v1.webp', kind: 'shot', cap: { es: 'V1: listado de clientes y seguimiento comercial', en: 'V1: client list and sales tracking' } },
+        { src: 'assets/crm-research.webp', kind: 'shot', cap: { es: 'Síntesis de entrevistas', en: 'Interview synthesis' } },
+        { src: 'assets/crm-insight.webp', kind: 'shot', cap: { es: 'Funcionalidades mínimas y criterios de éxito del MVP', en: 'Minimum features and MVP success criteria' } },
+        { src: 'assets/crm-next.webp', kind: 'shot', cap: { es: 'Métricas planificadas para la V2', en: 'Metrics planned for V2' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/254738363/CRM-interno' }]
+    },
+
+    /* ======================= PLAN LITE ======================= */
+    {
+      slug: 'plan-lite',
+      title: { es: 'Plan Lite para Bilog', en: 'Lite plan for Bilog' },
+      kind: { es: 'Product Strategy · SaaS B2B', en: 'Product Strategy · B2B SaaS' },
+      client: 'Bilog Software Odontológico',
+      year: '2026',
+      views: ['product', 'pm'],
+      cover: 'assets/lite-cover.webp',
+      tint: '#C9D6F5',
+      summary: {
+        es: 'Un plan nuevo para los consultorios que quedaban en el medio: demasiado grandes para Freemium, todavía chicos para Premium. El 20% de los usuarios Premium pasó a Lite y el abandono bajó un 10%.',
+        en: 'A new plan for the clinics caught in the middle: too big for Freemium, not ready for Premium. 20% of Premium users moved to Lite and churn dropped 10%.'
+      },
+      tags: { es: ['Product Strategy', 'User Research', 'Segmentación', 'Priorización'], en: ['Product strategy', 'User research', 'Segmentation', 'Prioritization'] },
+      meta: {
+        role: { es: 'Product Designer: discovery, segmentación, priorización de funcionalidades y piezas de lanzamiento', en: 'Product Designer: discovery, segmentation, feature prioritization and launch assets' },
+        team: { es: '2 diseñadoras (yo en desktop y Livist Lara en mobile), 3 desarrolladores y 2 stakeholders, junto a ventas y soporte', en: '2 designers (me on desktop, Livist Lara on mobile), 3 developers and 2 stakeholders, with sales and support' },
+        tools: { es: 'Figma y Excel · Febrero a abril de 2026', en: 'Figma and Excel · February to April 2026' }
+      },
+      numbers: [
+        { n: '20%', l: { es: 'de los usuarios Premium migró al nuevo plan Lite', en: 'of Premium users moved to the new Lite plan' } },
+        { n: '−10%', l: { es: 'en la tasa de abandono', en: 'in churn rate' } },
+        { n: '3', l: { es: 'planes redefinidos: Freemium, Lite y Premium', en: 'plans redefined: Freemium, Lite and Premium' } }
+      ],
+      sections: [
+        {
+          h: { es: 'El problema no era el producto', en: 'The product wasn\'t the problem' },
+          p: {
+            es: ['Bilog tenía dos planes: Freemium, para profesionales que daban sus primeros pasos, y Premium, para clínicas grandes con más pacientes y necesidades complejas. Con el crecimiento del producto apareció un segmento que no encajaba en ninguno: consultorios pequeños que estaban creciendo. Freemium ya no les alcanzaba, y Premium implicaba pagar por funcionalidades que todavía no necesitaban.'],
+            en: ['Bilog had two plans: Freemium, for professionals just starting out, and Premium, for large clinics with more patients and complex needs. As the product grew, a segment appeared that fit neither: small, growing practices. Freemium was no longer enough, and Premium meant paying for features they didn\'t need yet.']
+          }
+        },
+        {
+          h: { es: 'Entender al usuario', en: 'Understanding the user' },
+          p: {
+            es: ['El desafío no era “crear un plan más barato”. La pregunta de fondo era: ¿qué necesita un consultorio pequeño en esta etapa de su evolución? ¿Qué problemas empezaba a tener? ¿Qué funcionalidades de Premium todavía no necesitaba? ¿Qué valor lo haría pasar de un plan gratuito a uno pago? Y, al mismo tiempo, ¿qué debía seguir siendo exclusivo de Premium?'],
+            en: ['The challenge wasn\'t “make a cheaper plan.” The real question was: what does a small practice need at this stage of its growth? What problems was it starting to have? Which Premium features did it not need yet? What value would make it move from free to paid? And, at the same time, what should stay exclusive to Premium?']
+          }
+        },
+        {
+          h: { es: 'Del perfil a la estrategia', en: 'From profile to strategy' },
+          p: {
+            es: ['Con datos de primera mano de los stakeholders y del equipo de soporte, perfilamos la base de usuarios en tres personas y armamos una matriz con cada funcionalidad y la experiencia que le daba a cada perfil. Después revisé cada funcionalidad con una sola pregunta: ¿quién necesita esto y en qué momento de su evolución? Así dejamos de pensar en listas de funciones y empezamos a pensar en etapas del usuario.'],
+            en: ['Using first-hand data from stakeholders and the support team, we profiled the user base into three personas and built a matrix of every feature and the experience it gave each profile. Then I reviewed each feature with one question: who needs this, and at what point in their growth? That moved us from feature lists to user stages.']
+          },
+          list: {
+            es: ['<b>Esenciales:</b> necesarias para prácticamente cualquier usuario.', '<b>Orientadas al crecimiento:</b> ganan valor cuando el consultorio se vuelve más complejo.', '<b>Avanzadas:</b> relevantes sobre todo para clínicas grandes.'],
+            en: ['<b>Essential:</b> needed by almost every user.', '<b>Growth-oriented:</b> gain value as the practice gets more complex.', '<b>Advanced:</b> mostly relevant for large clinics.']
+          }
+        },
+        {
+          h: { es: 'Los tres planes', en: 'The three plans' },
+          list: {
+            es: ['<b>Freemium:</b> más acotado y enfocado, una puerta de entrada útil al producto y un camino natural hacia los planes pagos.', '<b>Lite:</b> un plan nuevo con lo que los consultorios en crecimiento realmente necesitan. El nombre lo definimos junto al equipo comercial.', '<b>Premium:</b> se mantuvo para clínicas grandes, como el siguiente nivel en la evolución del producto.', '<b>Límites por etapa:</b> historias clínicas, profesionales y sucursales, con accesos acordes al tamaño de cada consultorio.'],
+            en: ['<b>Freemium:</b> narrower and more focused, a useful entry point and a natural path to paid plans.', '<b>Lite:</b> a brand-new plan with what growing practices actually need. We chose the name together with the sales team.', '<b>Premium:</b> kept for large clinics, as the next level in the product journey.', '<b>Limits by stage:</b> patient records, practitioners and branches, with access that matches each practice\'s size.']
+          }
+        },
+        {
+          h: { es: 'Resultado', en: 'Outcome' },
+          p: {
+            es: ['El 20% de los usuarios Premium pasó al plan Lite y la tasa de abandono bajó un 10%. ¿Por qué celebrar que alguien baje de plan? Porque el objetivo nunca fue venderles más, sino segmentar mejor: muchos de esos usuarios pagaban por funcionalidades que no usaban, y sin una opción intermedia probablemente se habrían ido a la competencia.'],
+            en: ['20% of Premium users moved to the Lite plan and churn dropped 10%. Why celebrate users moving down a plan? Because the goal was never to upsell, but to segment better: many of those users were paying for features they didn\'t use, and without a middle option they would likely have left for a competitor.']
+          }
+        },
+        {
+          h: { es: 'Comunicar el cambio', en: 'Communicating the change' },
+          p: {
+            es: ['Crear Lite también implicaba explicarlo. Participé en el diseño de las piezas para el lanzamiento y la comercialización, traduciendo las diferencias entre planes en mensajes simples. La idea central: Bilog tiene ahora un plan pensado para el lugar en el que estás hoy.'],
+            en: ['Launching Lite also meant explaining it. I helped design the launch and sales assets, turning the differences between plans into simple messages. The core idea: Bilog now has a plan built for where you are today.']
+          }
+        },
+        {
+          h: { es: 'Mi rol', en: 'My role' },
+          list: {
+            es: ['Investigación y discovery del nuevo segmento.', 'Definición del nuevo perfil de usuario y su nivel de madurez.', 'Revisión y priorización de funcionalidades en los tres planes.', 'Creación del plan Lite desde cero y redefinición de Freemium.', 'Decisiones de producto balanceando valor para el usuario y objetivos de negocio.', 'Piezas de comunicación para el lanzamiento.'],
+            en: ['Research and discovery of the new segment.', 'Defining the new user profile and maturity level.', 'Reviewing and prioritizing features across the three plans.', 'Creating the Lite plan from scratch and redefining Freemium.', 'Product decisions balancing user value and business goals.', 'Launch communication assets.']
+          }
+        },
+        {
+          h: { es: 'Lo que me llevo', en: 'What I learned' },
+          quote: {
+            es: 'Lo que parecía un problema de pricing era, en realidad, un problema de segmentación. Freemium ayuda a empezar, Lite acompaña el crecimiento y Premium acompaña la escala. Las decisiones más importantes pasaron antes de abrir Figma.',
+            en: 'What looked like a pricing problem was really a segmentation problem. Freemium helps you start, Lite supports growth and Premium supports scale. The most important decisions happened before opening Figma.'
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/lite-hero.webp', kind: 'shot', cap: { es: 'Contratación con el nuevo plan Lite', en: 'Sign-up flow with the new Lite plan' } },
+        { src: 'assets/lite-comms.webp', kind: 'shot', cap: { es: 'Comparativa de planes para el lanzamiento', en: 'Plan comparison for the launch' } }
+      ],
+      links: [
+        { type: 'behance', href: 'https://www.behance.net/gallery/254799075/Nuevo-plan-para-consultorios-Lite' },
+        { type: 'partner', href: 'https://www.livistlaradesigner.com/casos/esquema-de-negocio/' }
+      ]
+    },
+
+    /* ======================= RHP ======================= */
+    {
+      slug: 'rhp-funnel',
+      title: { es: 'Del brief a un funnel en vivo', en: 'From brief to a live funnel' },
+      kind: { es: 'Project Management · Generación de leads', en: 'Project Management · Lead generation' },
+      client: 'Pareto Talent Bootcamp',
+      year: '2026',
+      badge: 'bootcamp',
+      views: ['pm'],
+      cover: 'assets/rhp-cover.webp',
+      tint: '#0F1A14',
+      summary: {
+        es: 'Gestioné un proyecto de generación de leads con 15 entregables, como equipo de una persona más un asistente de IA y con fecha límite fija. Lo entregué un día antes.',
+        en: 'I managed a 15-deliverable lead generation project as a team of one plus an AI assistant, against a hard deadline. I delivered a day early.'
+      },
+      tags: { es: ['Planificación', 'ClickUp', 'Automatizaciones', 'QA', 'SOP'], en: ['Planning', 'ClickUp', 'Automations', 'QA', 'SOP'] },
+      meta: {
+        role: { es: 'Project manager y diseñadora, de punta a punta', en: 'Project manager and designer, end to end' },
+        team: { es: 'Yo, más un asistente de IA', en: 'Me, plus an AI assistant' },
+        tools: { es: 'GoHighLevel, ClickUp, Google Drive y Docs, diagrams.net, Figma, Loom, Claude', en: 'GoHighLevel, ClickUp, Google Drive and Docs, diagrams.net, Figma, Loom, Claude' }
+      },
+      numbers: [
+        { n: '15', l: { es: 'entregables, del research al Loom', en: 'deliverables, from research to a Loom' } },
+        { n: '56', l: { es: 'ítems planificados en ClickUp', en: 'work items planned in ClickUp' } },
+        { n: '18', l: { es: 'decisiones registradas con su porqué', en: 'logged decisions with reasons' } },
+        { n: '4 + 9', l: { es: 'workflows y emails probados', en: 'workflows and emails, tested' } }
+      ],
+      note: {
+        es: 'Proyecto de práctica del Pareto Talent Bootcamp (octubre de 2026). Las páginas, anuncios y emails son trabajo del bootcamp, no materiales oficiales de Pareto Talent. Resultado: 19/25 puntos y certificado obtenido.',
+        en: 'Practice project for the Pareto Talent Bootcamp (October 2026). Pages, ads and emails are bootcamp work, not official Pareto Talent materials. Result: 19/25 points, certificate earned.'
+      },
+      sections: [
+        {
+          h: { es: 'El brief', en: 'The brief' },
+          p: {
+            es: ['Un brief simulado: llevar a más fundadores calificados a una llamada de ventas. Había que crear un recurso gratuito y su landing, un formulario que califique a quien lo pide con dos caminos (llamada para calificados; página de gracias y secuencia de nurturing para el resto), un pipeline de CRM con cuatro workflows automatizados y nueve emails, cinco anuncios, un mapa del negocio, un plan de proyecto, un SOP y un video de dos minutos. Todo en un PDF donde cada uno de los 24 links tenía que abrir de forma pública.'],
+            en: ['A simulated brief: get more qualified founders onto a sales call. It required a free resource and its landing page, a form that qualifies leads into two paths (a call for qualified founders; a thank-you page and nurture sequence for everyone else), a CRM pipeline with four automated workflows and nine emails, five ads, a business map, a project plan, an SOP and a two-minute video. All delivered in one PDF where each of 24 links had to open publicly.']
+          }
+        },
+        {
+          h: { es: 'Enfoque: siete fases', en: 'Approach: seven phases' },
+          p: {
+            es: ['Dividí el proyecto en siete fases secuenciales: investigación, idea, recurso, funnel, automatización, validación y entrega. Cada una tenía un objetivo, un entregable visible y un chequeo de “terminado cuando”. Esas mismas fases se convirtieron en el SOP para el próximo lanzamiento.'],
+            en: ['I split the project into seven sequential phases: research, idea, resource, funnel, automation, validation and delivery. Each had a goal, a visible output and a “done when” check. The same seven phases became the SOP for the next launch.']
+          }
+        },
+        {
+          h: { es: 'Discovery', en: 'Discovery' },
+          p: {
+            es: ['Investigué como cliente: me suscribí a los lead magnets de tres competidores con una dirección de prueba y registré qué pasaba después. Ninguno daba un resultado personalizado ni calificaba: todos mandaban a todos a la misma llamada. Esa fue la oportunidad.', 'Armé un Second Brain con 35 archivos enlazados y un registro de fuentes, y definí un ICP y cinco personas con su nivel de evidencia. La persona con evidencia débil quedó fuera de cualquier promesa.'],
+            en: ['I researched like a customer: I opted in to three competitors\' lead magnets with a test address and recorded what happened next. None gave a personalized result or qualified leads; they all sent everyone to the same call. That was my opening.', 'I built a Second Brain with 35 linked files and a source log, and defined an ICP and five personas, each with an evidence rating. The weak-evidence persona was kept out of any promise.']
+          }
+        },
+        {
+          h: { es: 'Estrategia', en: 'Strategy' },
+          p: {
+            es: ['Con un deadline ajustado elegí el formato de menor riesgo: un scorecard en PDF, listo apenas alguien se suscribe, en lugar de un quiz o una calculadora que podían romperse frente a un desconocido. La calificación quedó en el formulario.'],
+            en: ['With a tight deadline I chose the lowest-risk format: a PDF scorecard, ready the moment someone opts in, instead of a quiz or calculator that could break for a stranger. Qualification stayed in the form.']
+          },
+          callout: {
+            es: 'Todos reciben el scorecard. Los calificados van a la llamada; el resto recibe una página de gracias y nurturing. Nadie se va con las manos vacías.',
+            en: 'Everyone gets the scorecard. Qualified founders go to a call; everyone else gets a thank-you page and nurturing. Nobody leaves empty-handed.'
+          }
+        },
+        {
+          h: { es: 'Planificación y documentación', en: 'Planning and documentation' },
+          list: {
+            es: ['10 hitos, 37 tareas y 9 subtareas en ClickUp, cada una con responsable, fechas, estado y prioridad.', 'Trabajo planificado hacia atrás desde la fecha de entrega.', 'Etiquetas y colores por parte del brief para leer el tablero de un vistazo.', 'Un SOP con las siete fases: objetivo, pasos numerados, evidencia a guardar, chequeo de terminado y los errores que realmente cometí.'],
+            en: ['10 milestones, 37 tasks and 9 subtasks in ClickUp, each with owner, dates, status and priority.', 'Work scheduled backwards from the delivery date.', 'Tags and colors per part of the brief, so the board reads at a glance.', 'An SOP with the seven phases: goal, numbered steps, evidence to keep, a done-when check and the mistakes I actually made.']
+          }
+        },
+        {
+          h: { es: 'Diseño y construcción', en: 'Design and build' },
+          p: {
+            es: ['Una plataforma, tres páginas (landing, reserva y gracias) y un filtro que le cueste lo mínimo al usuario: formulario corto (nombre, email y tres preguntas) y sin pedir teléfono hasta el calendario. En la página, solo números con fuente y un bloque honesto de “todavía no es para vos”.'],
+            en: ['One platform, three pages (landing, booking and thank-you) and a filter that costs the user as little as possible: a short form (name, email and three questions) and no phone field until the calendar. On the page, only sourced numbers and an honest “not yet, and that\'s okay” block.']
+          }
+        },
+        {
+          h: { es: 'Automatización y QA', en: 'Automation and QA' },
+          p: {
+            es: ['Pipeline de cinco etapas, cuatro workflows y nueve emails. Probé cada camino: envíos calificados y no calificados, una reserva de prueba y 5 de 5 tests de redirección, leyendo los logs de ejecución. Las secuencias corrieron con esperas de un minuto y después volvieron a los días reales. Guardé capturas de cada flujo como evidencia.'],
+            en: ['A five-stage pipeline, four workflows and nine emails. I tested every path: qualified and unqualified submissions, a test booking and 5 of 5 redirect tests, reading the execution logs. Sequences ran once with one-minute waits, then went back to real days. I saved screenshots of every flow as evidence.']
+          }
+        },
+        {
+          h: { es: 'Resultado', en: 'Outcome' },
+          p: {
+            es: ['Entregado un día antes de la fecha límite, con 19/25 puntos y certificado obtenido. Más allá de la nota, me quedó un sistema reutilizable: plan, SOP y mapa del negocio que otra persona puede ejecutar.'],
+            en: ['Delivered a day before the deadline, scoring 19/25 with a certificate earned. Beyond the score, it left a reusable system: a plan, an SOP and a business map someone else can run.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/rhp-02.webp', kind: 'slide', cap: { es: 'El proyecto de un vistazo', en: 'The project at a glance' } },
+        { src: 'assets/rhp-03.webp', kind: 'slide', cap: { es: 'Siete fases con chequeo de terminado', en: 'Seven phases with done-when checks' } },
+        { src: 'assets/rhp-04.webp', kind: 'slide', cap: { es: 'Discovery', en: 'Discovery' } },
+        { src: 'assets/rhp-05.webp', kind: 'slide', cap: { es: 'Estrategia y formato elegido', en: 'Strategy and chosen format' } },
+        { src: 'assets/rhp-06.webp', kind: 'slide', cap: { es: 'Plan en ClickUp y SOP', en: 'ClickUp plan and SOP' } },
+        { src: 'assets/rhp-07.webp', kind: 'slide', cap: { es: 'El funnel: landing, reserva y gracias', en: 'The funnel: landing, booking and thank-you' } },
+        { src: 'assets/rhp-08.webp', kind: 'slide', cap: { es: 'Automatización y QA', en: 'Automation and QA' } },
+        { src: 'assets/rhp-09.webp', kind: 'slide', cap: { es: 'Cinco anuncios, cinco personas', en: 'Five ads, five personas' } },
+        { src: 'assets/rhp-10.webp', kind: 'slide', cap: { es: 'Mapa del negocio en una página', en: 'The business map on one page' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/257002609/RHP-project-management-case-study' }]
+    },
+
+    /* ======================= TAKE ACTION ======================= */
+    {
+      slug: 'take-action',
+      title: { es: 'Take Action 2023', en: 'Take Action 2023' },
+      kind: { es: 'Campaña digital · Ganadora de un AVA Award', en: 'Digital campaign · AVA Award winner' },
+      client: '3 Lopez Media',
+      year: '2023',
+      views: ['graphic'],
+      cover: 'assets/takeaction-cover.webp',
+      tint: '#2B2D33',
+      summary: {
+        es: 'La campaña anual de 3 Lopez Media (EE.UU.) que regala a una ONG un video valuado en USD 8.000. Para la edición 2023 ideé el concepto y diseñé las piezas: duplicó las nominaciones y ganó un AVA Award.',
+        en: '3 Lopez Media\'s (US) yearly campaign that gives a nonprofit a video valued at USD 8,000. For the 2023 edition I came up with the concept and designed the assets: it doubled nominations and won an AVA Award.'
+      },
+      tags: { es: ['Concepto creativo', 'Campaña', 'Redes sociales', 'Email', 'Ads'], en: ['Creative concept', 'Campaign', 'Social media', 'Email', 'Ads'] },
+      meta: {
+        role: { es: 'Idea y concepto de la campaña, y diseño gráfico de todas las piezas', en: 'Campaign idea and concept, plus graphic design of every asset' },
+        team: { es: 'Equipo interdisciplinario de 3 Lopez Media', en: '3 Lopez Media interdisciplinary team' },
+        tools: { es: 'Instagram, Facebook, LinkedIn, email y anuncios', en: 'Instagram, Facebook, LinkedIn, email and ads' }
+      },
+      numbers: [
+        { n: '120', l: { es: 'nominaciones, +100% vs. el año anterior', en: 'nominations, +100% vs. the year before' } },
+        { n: '+34k', l: { es: 'impresiones en Google, Facebook y LinkedIn Ads', en: 'impressions on Google, Facebook and LinkedIn Ads' } },
+        { n: '53,6%', l: { es: 'CTR en el email a ONG preseleccionadas', en: 'CTR on the email to shortlisted nonprofits' } }
+      ],
+      sections: [
+        {
+          h: { es: 'La campaña', en: 'The campaign' },
+          p: {
+            es: ['Take Action nació en 2018 por el aniversario de 3 Lopez Media: cada año la agencia elige una organización sin fines de lucro y le produce un video profesional valuado en USD 8.000 para amplificar su misión.', 'Para la edición 2023 propuse el concepto que terminó guiando toda la campaña, simple y directo: no hace falta ser un superhéroe para ayudar a tu comunidad. Después lo bajé a un sistema visual y diseñé cada pieza.'],
+            en: ['Take Action was born in 2018 for 3 Lopez Media\'s anniversary: every year the agency picks a nonprofit and produces a professional video valued at USD 8,000 to amplify its mission.', 'For the 2023 edition I proposed the concept that ended up driving the whole campaign, simple and direct: you don\'t need to be a superhero to help your community. Then I turned it into a visual system and designed every asset.']
+          }
+        },
+        {
+          h: { es: 'Etapa 1 · Alcanzar y reclutar', en: 'Stage 1 · Reach and recruit' },
+          p: {
+            es: ['Tres stories, dos posts de intriga y un post de lanzamiento en LinkedIn, Instagram y Facebook, más tres emails y una campaña de anuncios, para que la gente nomine a una ONG. Resultado: 120 nominaciones, el doble que el año anterior.'],
+            en: ['Three stories, two teaser posts and a launch post on LinkedIn, Instagram and Facebook, plus three emails and an ad campaign, to get people to nominate a nonprofit. Result: 120 nominations, twice the year before.']
+          }
+        },
+        {
+          h: { es: 'Etapa 2 · Análisis y siguiente ronda', en: 'Stage 2 · Analysis and next round' },
+          p: {
+            es: ['De más de 100 ONG nominadas, 15 pasaron a la siguiente ronda según cinco criterios. Emails segmentados para preseleccionadas (53,64% de CTR) y no seleccionadas (13,79%), un recordatorio y un posteo de agradecimiento con más de 1.000 de alcance.'],
+            en: ['Out of 100+ nominated nonprofits, 15 moved to the next round based on five criteria. Segmented emails to shortlisted (53.64% CTR) and non-selected organizations (13.79%), a reminder, and a thank-you post with 1,000+ reach.']
+          }
+        },
+        {
+          h: { es: 'Etapa 3 · La ganadora', en: 'Stage 3 · The winner' },
+          p: {
+            es: ['Cinco finalistas analizadas en profundidad. Ganó ARTogether, una organización que acompaña a comunidades refugiadas e inmigrantes a través del arte. El anuncio se comunicó por redes y por email a toda la base.'],
+            en: ['Five finalists were reviewed in depth. The winner was ARTogether, a nonprofit that supports refugee and immigrant communities through art. The announcement went out on social media and by email to the whole database.']
+          }
+        },
+        {
+          h: { es: 'Sistema visual', en: 'Visual system' },
+          p: {
+            es: ['Superhéroes cotidianos: capas rojas, azul profundo, amarillo y tipografías de impacto, en un sistema que se adapta a stories, posts, emails y anuncios sin perder coherencia.'],
+            en: ['Everyday superheroes: red capes, deep blue, yellow and bold type, in a system that adapts to stories, posts, emails and ads while staying consistent.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/takeaction-08.webp', kind: 'slide', cap: { es: 'Piezas para redes', en: 'Social media assets' } },
+        { src: 'assets/takeaction-05.webp', kind: 'slide', cap: { es: 'Estrategia de campaña', en: 'Campaign strategy' } },
+        { src: 'assets/takeaction-06.webp', kind: 'slide', cap: { es: 'Etapa 1: alcanzar y reclutar', en: 'Stage 1: reach and recruit' } },
+        { src: 'assets/takeaction-07.webp', kind: 'slide', cap: { es: 'Resultados por canal', en: 'Results by channel' } },
+        { src: 'assets/takeaction-09.webp', kind: 'slide', cap: { es: 'Etapa 2: análisis y siguiente ronda', en: 'Stage 2: analysis and next round' } },
+        { src: 'assets/takeaction-11.webp', kind: 'slide', cap: { es: 'Anuncio de la ganadora', en: 'Winner announcement' } },
+        { src: 'assets/takeaction-13.webp', kind: 'slide', cap: { es: 'Métricas de emails', en: 'Email metrics' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/192658945/Take-Action-Campana-ganadora-de-un-AVA-AWARDS' }]
+    },
+
+    /* ======================= MALÚ ======================= */
+    {
+      slug: 'malu',
+      title: { es: 'Malú Kid\'s Boutique', en: 'Malú Kid\'s Boutique' },
+      kind: { es: 'Identidad visual', en: 'Visual identity' },
+      client: 'Cherry Digital',
+      year: '2024',
+      views: ['graphic'],
+      cover: 'assets/malu-cover.webp',
+      tint: '#FBE3D6',
+      summary: {
+        es: 'Identidad para una boutique de ropa infantil: un personaje que ilustré, formas orgánicas y una paleta pastel que vive en bolsas, etiquetas y redes.',
+        en: 'Identity for a kids\' clothing boutique: a character I illustrated, organic shapes and a pastel palette that lives on bags, tags and social media.'
+      },
+      tags: { es: ['Branding', 'Logo', 'Ilustración', 'Aplicaciones'], en: ['Branding', 'Logo', 'Illustration', 'Applications'] },
+      meta: {
+        role: { es: 'Identidad visual, ilustración del personaje y aplicaciones', en: 'Visual identity, character illustration and applications' },
+        team: { es: 'Proyecto de Cherry Digital para un cliente real', en: 'Cherry Digital project for a real client' },
+        tools: { es: 'Illustrator, Photoshop y Figma', en: 'Illustrator, Photoshop and Figma' }
+      },
+      sections: [
+        {
+          h: { es: 'El concepto', en: 'The concept' },
+          p: {
+            es: ['Una marca infantil le habla a dos públicos a la vez: a los chicos, que buscan algo divertido, y a las familias, que buscan confianza. Ilustré un personaje que funciona como la cara de la marca y, junto a la tipografía redondeada, aporta calidez; la paleta pastel (durazno, lila y menta) y las formas orgánicas arman un sistema flexible y reconocible.'],
+            en: ['A kids\' brand speaks to two audiences at once: children, who want something fun, and parents, who want to trust it. I illustrated a character that acts as the face of the brand and, together with the rounded type, brings warmth; the pastel palette (peach, lilac and mint) and organic shapes build a flexible, recognizable system.']
+          }
+        },
+        {
+          h: { es: 'Aplicaciones', en: 'Applications' },
+          p: {
+            es: ['Logo, bolsas, etiquetas colgantes y piezas digitales, todas con el mismo lenguaje de formas y color.'],
+            en: ['Logo, shopping bags, hang tags and digital assets, all sharing the same language of shapes and color.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/malu-full.webp', kind: 'tall', cap: { es: 'Sistema de identidad completo', en: 'Full identity system' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/199596313/Malu-Kids-Boutique-Branding' }]
+    },
+
+    /* ======================= GLOBAL ACE ======================= */
+    {
+      slug: 'global-ace',
+      title: { es: 'Global Ace Construction', en: 'Global Ace Construction' },
+      kind: { es: 'Diseño web · Cliente de EE.UU.', en: 'Web design · US client' },
+      client: '3 Lopez Media',
+      year: '2023',
+      views: ['graphic'],
+      cover: 'assets/globalace-cover.webp',
+      tint: '#E7ECF5',
+      summary: {
+        es: 'Sitio para una constructora de Washington DC especializada en gestión de obra y carpintería: confianza, servicios claros y proyectos a la vista.',
+        en: 'Website for a Washington DC construction firm specialized in construction management and carpentry: trust, clear services and projects front and center.'
+      },
+      tags: { es: ['Diseño web', 'UI', 'Landing'], en: ['Web design', 'UI', 'Landing page'] },
+      meta: {
+        role: { es: 'Diseño web', en: 'Web design' },
+        tools: { es: 'Figma', en: 'Figma' }
+      },
+      sections: [
+        {
+          h: { es: 'El objetivo', en: 'The goal' },
+          p: {
+            es: ['Una constructora que trabaja para contratistas públicos y privados necesita transmitir solidez antes que nada. El sitio pone en primer plano la propuesta de valor, los servicios, los proyectos realizados, los premios y certificaciones, y los clientes que la respaldan.'],
+            en: ['A contractor working for public and private clients needs to convey reliability above all. The site leads with the value proposition, services, completed projects, awards and certifications, and the clients that back it up.']
+          }
+        },
+        {
+          h: { es: 'Estructura', en: 'Structure' },
+          list: {
+            es: ['Hero con propuesta de valor y accesos rápidos.', 'Servicios en grilla con imagen y descripción.', 'Proyectos destacados y página de detalle por proyecto.', 'Premios, certificaciones y clientes.', 'Formulario de contacto con mapa.'],
+            en: ['Hero with value proposition and quick links.', 'Services grid with image and description.', 'Featured projects and a detail page per project.', 'Awards, certifications and clients.', 'Contact form with map.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/globalace-full.webp', kind: 'page', cap: { es: 'Home y página de proyecto', en: 'Home and project page' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/255212313/Global-Ace-construction-Web-Design' }]
+    },
+
+    /* ======================= SOCIAL ======================= */
+    {
+      slug: 'social-media',
+      title: { es: 'Redes sociales', en: 'Social media' },
+      kind: { es: 'Selección de piezas · 5 marcas', en: 'Selected work · 5 brands' },
+      year: '',
+      views: ['graphic'],
+      cover: 'assets/social-cover.webp',
+      tint: '#FCD9C4',
+      summary: {
+        es: 'Piezas para redes de Bueno y Bonito, Tobyco Construcciones, Don Juan Mex Grill, Mixturas Construcciones y Natubel: alimentos, construcción, gastronomía y moda.',
+        en: 'Social media assets for Bueno y Bonito, Tobyco Construcciones, Don Juan Mex Grill, Mixturas Construcciones and Natubel: food, construction, restaurants and fashion.'
+      },
+      tags: { es: ['Redes sociales', 'Publicidad', 'Contenido'], en: ['Social media', 'Advertising', 'Content'] },
+      meta: {
+        role: { es: 'Diseño de piezas para redes', en: 'Social media design' },
+        clients: { es: 'Bueno y Bonito · Tobyco Construcciones · Don Juan Mex Grill · Mixturas Construcciones · Natubel', en: 'Bueno y Bonito · Tobyco Construcciones · Don Juan Mex Grill · Mixturas Construcciones · Natubel' }
+      },
+      sections: [
+        {
+          h: { es: 'Una sola regla: que se entienda en un scroll', en: 'One rule: it has to land in one scroll' },
+          p: {
+            es: ['Cada marca tiene su voz, pero en redes todas compiten por el mismo segundo de atención. Por eso trabajo con jerarquías claras, poco texto y una identidad reconocible en cada posteo, story o anuncio.'],
+            en: ['Every brand has its own voice, but on social media they all compete for the same second of attention. So I work with clear hierarchy, little text and a recognizable identity in every post, story or ad.']
+          }
+        },
+        {
+          h: { es: 'Las marcas', en: 'The brands' },
+          list: {
+            es: ['<b>Bueno y Bonito:</b> productos importados (Pringles, Takis, Nutella B-ready y más), con piezas de producto y fechas especiales.', '<b>Tobyco Construcciones:</b> obras y refacciones, con reseñas de clientes, renders y el antes y después.', '<b>Don Juan Mex Grill:</b> gastronomía mexicana, con un sistema de color y patrones propios.', '<b>Mixturas Construcciones:</b> servicios de construcción, tips y obras realizadas.', '<b>Natubel:</b> lencería, con catálogo de productos y campaña para sumar revendedoras.'],
+            en: ['<b>Bueno y Bonito:</b> imported products (Pringles, Takis, Nutella B-ready and more), with product posts and seasonal pieces.', '<b>Tobyco Construcciones:</b> construction and renovations, with client reviews, renders and before-and-afters.', '<b>Don Juan Mex Grill:</b> Mexican food, with its own color system and patterns.', '<b>Mixturas Construcciones:</b> construction services, tips and completed projects.', '<b>Natubel:</b> lingerie, with a product catalog and a campaign to recruit resellers.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/social-full.webp', kind: 'tall', cap: { es: 'Selección de piezas', en: 'Selected assets' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/255214263/Social-Media-Varios-' }]
+    },
+
+    /* ======================= FEMITAXI ======================= */
+    {
+      slug: 'femitaxi',
+      title: { es: 'Femitaxi', en: 'Femitaxi' },
+      kind: { es: 'UX/UI · App mobile', en: 'UX/UI · Mobile app' },
+      year: '2021',
+      badge: 'course',
+      views: ['product'],
+      cover: 'assets/femitaxi-cover.webp',
+      tint: '#4E6E6A',
+      summary: {
+        es: 'Una app de traslados pensada para que las mujeres viajen seguras: saber de antemano quién maneja y en qué auto.',
+        en: 'A ride app designed so women can travel safely: know in advance who is driving and in which car.'
+      },
+      tags: { es: ['UX Research', 'Card sorting', 'Prototipo', 'Usabilidad'], en: ['UX Research', 'Card sorting', 'Prototype', 'Usability'] },
+      meta: {
+        role: { es: 'UX/UI: research, arquitectura, diseño y pruebas', en: 'UX/UI: research, architecture, design and testing' },
+        tools: { es: 'Figma, Illustrator y Photoshop', en: 'Figma, Illustrator and Photoshop' }
+      },
+      numbers: [
+        { n: '61%', l: { es: 'de las mujeres consultadas vivió acoso en un taxi o remis', en: 'of women surveyed had faced harassment in a taxi' } },
+        { n: '16', l: { es: 'participantes en el card sorting', en: 'card sorting participants' } },
+        { n: '100%', l: { es: 'completó las 3 tareas de la prueba de usabilidad', en: 'completed all 3 usability test tasks' } }
+      ],
+      sections: [
+        {
+          h: { es: 'El problema', en: 'The problem' },
+          p: {
+            es: ['Por los reiterados hechos de inseguridad, muchas mujeres no se sienten seguras al tomar un taxi o remis manejado por un hombre. El objetivo: un medio de transporte que inspire seguridad, tranquilidad y confianza, mostrando con antelación quién maneja y en qué vehículo.'],
+            en: ['After repeated safety incidents, many women don\'t feel safe taking a taxi driven by a man. The goal: a ride service that inspires safety, calm and trust, showing in advance who is driving and in which vehicle.']
+          }
+        },
+        {
+          h: { es: 'Investigación', en: 'Research' },
+          p: {
+            es: ['Encuesta, benchmarking de apps de traslado locales y de Uber, y arquetipos de personas. El benchmarking mostró fortalezas (precios estimados, tiempos de espera) y debilidades claras: diseños antiguos que no daban confianza y no poder ver quién era el chofer.'],
+            en: ['A survey, benchmarking of local ride apps and Uber, and persona archetypes. Benchmarking showed strengths (price estimates, wait times) and clear weaknesses: dated designs that didn\'t inspire trust and no way to see who the driver was.']
+          }
+        },
+        {
+          h: { es: 'Arquitectura y diseño', en: 'Architecture and design' },
+          p: {
+            es: ['Con un card sorting (16 participantes) armé la arquitectura de información y el user flow. Después, wireframes de baja, media y alta fidelidad, un UI kit propio y un prototipo navegable. La identidad buscó transmitir confianza, tranquilidad y feminidad.'],
+            en: ['A card sort (16 participants) shaped the information architecture and user flow. Then low, mid and high-fidelity wireframes, a custom UI kit and a clickable prototype. The visual identity aimed to convey trust, calm and femininity.']
+          }
+        },
+        {
+          h: { es: 'Validación', en: 'Validation' },
+          p: {
+            es: ['Pruebas de usabilidad con cinco participantes: el 100% completó las tres tareas (pedir un auto, encontrar y eliminar cupones, encontrar y eliminar el historial). Tres participantes buscaron el historial primero en el perfil porque no asociaban el ícono del auto con “historial”, así que iteré el diseño. También sumé mejoras a partir de una evaluación heurística.'],
+            en: ['Usability tests with five participants: 100% completed all three tasks (request a ride, find and delete coupons, find and delete history). Three looked for history in the profile first because they didn\'t associate the car icon with “history,” so I iterated the design. I also made improvements based on a heuristic evaluation.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/femitaxi-23.webp', kind: 'slide', cap: { es: 'Prototipo', en: 'Prototype' } },
+        { src: 'assets/femitaxi-02.webp', kind: 'slide', cap: { es: 'El dato que dio origen al proyecto', en: 'The data point that started it' } },
+        { src: 'assets/femitaxi-09.webp', kind: 'slide', cap: { es: 'Card sorting', en: 'Card sorting' } },
+        { src: 'assets/femitaxi-11.webp', kind: 'slide', cap: { es: 'Arquitectura de información', en: 'Information architecture' } },
+        { src: 'assets/femitaxi-14.webp', kind: 'slide', cap: { es: 'Evolución de wireframes', en: 'Wireframe evolution' } },
+        { src: 'assets/femitaxi-16.webp', kind: 'slide', cap: { es: 'Alta fidelidad', en: 'High fidelity' } },
+        { src: 'assets/femitaxi-18.webp', kind: 'slide', cap: { es: 'Pruebas de usabilidad', en: 'Usability testing' } },
+        { src: 'assets/femitaxi-22.webp', kind: 'slide', cap: { es: 'UI kit', en: 'UI kit' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/124835265/Femitaxi-MobileApp-Ux-UI-Design' }]
+    },
+
+    /* ======================= BDS ======================= */
+    {
+      slug: 'bds',
+      title: { es: 'BDS · Estudio contable', en: 'BDS · Accounting firm' },
+      kind: { es: 'UX/UI · Sitio web', en: 'UX/UI · Website' },
+      year: '2022',
+      badge: 'course',
+      views: ['product'],
+      cover: 'assets/bds-cover.webp',
+      tint: '#DCDDE3',
+      summary: {
+        es: 'Un sitio para un outsourcing contable que crecía solo por recomendación y necesitaba un canal digital para conseguir clientes nuevos.',
+        en: 'A website for an outsourced accounting firm that grew only through referrals and needed a digital channel to win new clients.'
+      },
+      tags: { es: ['Entrevistas', 'Benchmarking', 'Heurísticas', 'Usabilidad'], en: ['Interviews', 'Benchmarking', 'Heuristics', 'Usability'] },
+      meta: {
+        role: { es: 'UX/UI, en dupla con Ayelén Gonzalez', en: 'UX/UI, paired with Ayelén Gonzalez' },
+        tools: { es: 'Figma', en: 'Figma' }
+      },
+      numbers: [
+        { n: '80%', l: { es: 'quería acceder a información contable simple desde la web de su contador', en: 'wanted simple accounting info on their accountant\'s website' } },
+        { n: '20%', l: { es: 'confiaría más al ver antes la experiencia del equipo', en: 'would trust more after seeing the team\'s experience' } }
+      ],
+      sections: [
+        {
+          h: { es: 'Contexto', en: 'Context' },
+          p: {
+            es: ['BDS es un outsourcing contable fundado en 2018 que creció por el boca a boca, sin ningún canal digital para captar clientes. El desafío: un sitio de estructura sólida, interfaz limpia e intuitiva y diseño moderno, apoyado en research.'],
+            en: ['BDS is an outsourced accounting firm founded in 2018 that grew by word of mouth, with no digital channel to win clients. The challenge: a solid, clean, intuitive and modern website, grounded in research.']
+          }
+        },
+        {
+          h: { es: 'Research', en: 'Research' },
+          p: {
+            es: ['Entrevistas semiestructuradas, benchmarking de la competencia y personas. Queríamos saber qué esperan encontrar los usuarios en la web de un estudio contable, si conocer al contador en un medio digital aumentaría su confianza y cómo llegan hoy a contratarlo.'],
+            en: ['Semi-structured interviews, competitive benchmarking and personas. We wanted to know what people expect from an accounting firm\'s website, whether meeting the accountant online would build trust, and how they hire one today.']
+          }
+        },
+        {
+          h: { es: 'Insight', en: 'Insight' },
+          callout: {
+            es: 'Las recomendaciones siguen siendo la base de las contrataciones. La web no reemplaza el boca a boca: lo acompaña con información clara, útil y sin tecnicismos.',
+            en: 'Referrals are still how people hire. The website doesn\'t replace word of mouth: it supports it with clear, useful, jargon-free information.'
+          }
+        },
+        {
+          h: { es: 'Validación', en: 'Validation' },
+          p: {
+            es: ['Evaluación heurística y pruebas de usabilidad: todos los participantes navegaron el sitio y enviaron el formulario de contacto. Ajustes a partir de los hallazgos: tipografía más grande y alineación del footer.'],
+            en: ['Heuristic review and usability tests: every participant navigated the site and sent the contact form. Changes based on findings: larger type and footer alignment.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/bds-01.webp', kind: 'tall', cap: { es: 'Contexto y desafío', en: 'Context and challenge' } },
+        { src: 'assets/bds-02.webp', kind: 'tall', cap: { es: 'Research y personas', en: 'Research and personas' } },
+        { src: 'assets/bds-04.webp', kind: 'tall', cap: { es: 'Diseño del sitio', en: 'Site design' } },
+        { src: 'assets/bds-05.webp', kind: 'tall', cap: { es: 'Heurísticas y pruebas de usabilidad', en: 'Heuristics and usability testing' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/138617831/BDS-Ux-UI-Design' }]
+    },
+
+    /* ======================= FLORENTINA ======================= */
+    {
+      slug: 'florentina',
+      title: { es: 'Florentina', en: 'Florentina' },
+      kind: { es: 'E-commerce · Diseño web', en: 'E-commerce · Web design' },
+      year: '2022',
+      badge: 'concept',
+      views: ['graphic'],
+      cover: 'assets/florentina-cover.webp',
+      tint: '#EBD8CB',
+      summary: {
+        es: 'Tienda online para una marca de moda femenina, con estética cálida y editorial: home, colección, producto y checkout.',
+        en: 'Online store for a women\'s fashion brand with a warm, editorial look: home, collection, product and checkout.'
+      },
+      tags: { es: ['E-commerce', 'UI', 'Responsive'], en: ['E-commerce', 'UI', 'Responsive'] },
+      meta: {
+        role: { es: 'Diseño web y UI', en: 'Web and UI design' },
+        tools: { es: 'Figma', en: 'Figma' }
+      },
+      sections: [
+        {
+          h: { es: 'El recorrido completo de compra', en: 'The whole shopping journey' },
+          p: {
+            es: ['Diseñé el flujo de punta a punta: una home editorial con novedades y colecciones, la grilla de colección, la ficha de producto con talles y colores, y un checkout en pasos claros (carrito, datos, envío y pago).'],
+            en: ['I designed the full flow: an editorial home with new arrivals and collections, the collection grid, a product page with sizes and colors, and a checkout in clear steps (cart, information, shipping and payment).']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/florentina-full.webp', kind: 'page', cap: { es: 'Home, colección, producto y checkout', en: 'Home, collection, product and checkout' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/142573047/Florentina-Web-Design' }]
+    },
+
+    /* ======================= MONSERRAT ======================= */
+    {
+      slug: 'monserrat',
+      title: { es: 'Monserrat Furniture', en: 'Monserrat Furniture' },
+      kind: { es: 'E-commerce · Diseño web', en: 'E-commerce · Web design' },
+      year: '2022',
+      badge: 'concept',
+      views: ['graphic'],
+      cover: 'assets/monserrat-cover.webp',
+      tint: '#E4E0D8',
+      summary: {
+        es: 'Tienda online de muebles de diseño: colecciones, ficha de producto con variantes de color, reseñas y fotos de clientes.',
+        en: 'Online store for design furniture: collections, a product page with color variants, reviews and customer photos.'
+      },
+      tags: { es: ['E-commerce', 'UI', 'Diseño web'], en: ['E-commerce', 'UI', 'Web design'] },
+      meta: {
+        role: { es: 'Diseño web y UI', en: 'Web and UI design' },
+        tools: { es: 'Figma y Photoshop', en: 'Figma and Photoshop' }
+      },
+      sections: [
+        {
+          h: { es: 'Que el producto sea el protagonista', en: 'Let the product lead' },
+          p: {
+            es: ['Una paleta neutra y verde oliva, mucho aire y fotos grandes para que los muebles hablen por sí solos. La ficha de producto muestra variantes de color, materiales y cuidados, y la prueba social (reseñas y fotos de clientes) ayuda a decidir.'],
+            en: ['A neutral and olive palette, generous white space and big photos so the furniture speaks for itself. The product page shows color variants, materials and care, while social proof (reviews and customer photos) helps people decide.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/monserrat-full.webp', kind: 'page', cap: { es: 'Home, colección y producto', en: 'Home, collection and product' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/143583231/Monserrat-Furniture' }]
+    },
+
+    /* ======================= EL CIELO DE ROMA ======================= */
+    {
+      slug: 'cielo-de-roma',
+      title: { es: 'El cielo de Roma', en: 'El cielo de Roma' },
+      kind: { es: 'Product Management · Servicio y web', en: 'Product Management · Service and website' },
+      year: '2022',
+      badge: 'course',
+      views: ['product', 'pm'],
+      cover: 'assets/cieloroma-cover.webp',
+      tint: '#D9C5E6',
+      summary: {
+        es: 'Un servicio de cremación de mascotas para familias sin espacio para despedirlas: de la investigación y el modelo de negocio a la web.',
+        en: 'A pet cremation service for families with no space to say goodbye: from research and business model to the website.'
+      },
+      tags: { es: ['Encuesta', 'Journey map', 'FODA', 'Objetivos SMART'], en: ['Survey', 'Journey map', 'SWOT', 'SMART goals'] },
+      meta: {
+        role: { es: 'Product management, UX y diseño web', en: 'Product management, UX and web design' },
+        tools: { es: 'Figma, Illustrator y Photoshop', en: 'Figma, Illustrator and Photoshop' }
+      },
+      numbers: [
+        { n: '58,7%', l: { es: 'recomendaría la cremación a un amigo', en: 'would recommend cremation to a friend' } },
+        { n: '3', l: { es: 'etapas de servicio: retiro, cremación y entrega', en: 'service stages: pickup, cremation and delivery' } }
+      ],
+      sections: [
+        {
+          h: { es: 'El problema', en: 'The problem' },
+          p: {
+            es: ['En las ciudades donde predominan los departamentos sin patio, muchas familias no tienen espacio para darle a su mascota la despedida que merece, y eso hace el duelo más doloroso. La propuesta: un servicio de cremación que acompañe con respeto.'],
+            en: ['In cities full of apartments without yards, many families have no space to give their pet the goodbye it deserves, which makes grief harder. The proposal: a cremation service that supports them with respect.']
+          }
+        },
+        {
+          h: { es: 'Investigación', en: 'Research' },
+          p: {
+            es: ['Encuesta para validar si la cremación era una opción viable y conocer las alternativas actuales, personas (un tutor sin espacio y una veterinaria que quiere ofrecer el servicio) y un mapa de trayectoria para detectar los puntos débiles de la experiencia.'],
+            en: ['A survey to validate cremation as a viable option and learn current alternatives, personas (a pet owner without space and a vet who wants to offer the service) and a journey map to spot the experience\'s pain points.']
+          }
+        },
+        {
+          h: { es: 'Producto y negocio', en: 'Product and business' },
+          list: {
+            es: ['Servicio en tres etapas: retiro de los restos, cremación y entrega en urna.', 'Roadmap: cremación grupal y una opción individual con urna biodegradable y una semilla para plantar un árbol.', 'Análisis FODA, mapa perceptual de competidores y estimación del mercado en Mar del Plata.', 'Objetivos SMART para el lanzamiento y el crecimiento.'],
+            en: ['A three-stage service: pickup, cremation and delivery in an urn.', 'Roadmap: group cremation and an individual option with a biodegradable urn and a seed to plant a tree.', 'SWOT analysis, competitor perceptual map and market sizing for Mar del Plata.', 'SMART goals for launch and growth.']
+          }
+        },
+        {
+          h: { es: 'La web', en: 'The website' },
+          p: {
+            es: ['Un sitio responsive con la información clave y un contacto directo y simple, más una landing para veterinarios interesados en ofrecer el servicio.'],
+            en: ['A responsive website with key information and simple, direct contact, plus a landing page for vets interested in offering the service.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/cieloroma-01.webp', kind: 'tall', cap: { es: 'Problema e investigación', en: 'Problem and research' } },
+        { src: 'assets/cieloroma-02.webp', kind: 'tall', cap: { es: 'Personas y mapa de trayectoria', en: 'Personas and journey map' } },
+        { src: 'assets/cieloroma-04.webp', kind: 'tall', cap: { es: 'FODA y mercado', en: 'SWOT and market' } },
+        { src: 'assets/cieloroma-05.webp', kind: 'tall', cap: { es: 'Producto y web', en: 'Product and website' } }
+      ],
+      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/146605463/El-cielo-de-Roma-Product-Management' }]
+    }
+  ],
+
+  /* ---------- experiencia (orden cronológico inverso) ---------- */
+  experience: [
+    {
+      company: 'Bilog Software Odontológico',
+      dates: { es: 'Jun 2025 – Ago 2026', en: 'Jun 2025 – Aug 2026' },
+      views: ['product', 'pm', 'graphic'],
+      title: {
+        all: { es: 'Product Designer SSR', en: 'Product Designer (Mid-Senior)' },
+        graphic: { es: 'Product Designer y diseño gráfico', en: 'Graphic & Product Designer' },
+        pm: { es: 'Product Designer SSR, con evolución a Product / Project Management', en: 'Product Designer, evolving into Product / Project Management' }
+      },
+      text: {
+        all: {
+          es: 'SaaS que simplifica la gestión diaria de clínicas odontológicas (agenda, turnos online, liquidaciones, reportes). Diseñé un sistema interno y participé en la evolución del producto: research, discovery, diseño, criterios de aceptación y QA en Agile/Scrum. Detecté funcionalidades valiosas poco conocidas y propuse cómo comunicarlas para mejorar su adopción.',
+          en: 'SaaS that simplifies daily dental clinic management (scheduling, online booking, settlements, reports). Designed an internal system and contributed to the product: research, discovery, design, acceptance criteria and QA in Agile/Scrum. Spotted valuable but little-known features and proposed how to communicate them to drive adoption.'
+        },
+        graphic: {
+          es: 'Contenidos y piezas para redes, ebooks y la comunicación del lanzamiento del plan Lite, además del diseño de producto.',
+          en: 'Social media content, ebooks and launch communication for the Lite plan, alongside product design.'
+        },
+        pm: {
+          es: 'Plannings y Gantt, objetivos, entregables, fechas y responsables; estimaciones, bloqueos y riesgos; criterios de aceptación y QA articulando desarrollo, ventas y soporte.',
+          en: 'Plannings and Gantt charts, goals, deliverables, dates and owners; estimates, blockers and risks; acceptance criteria and QA across engineering, sales and support.'
+        }
+      }
+    },
+    {
+      company: 'Cherry Digital',
+      dates: { es: 'Feb 2024 – Ene 2026', en: 'Feb 2024 – Jan 2026' },
+      views: ['graphic', 'pm'],
+      title: { all: { es: 'Cofundadora y diseñadora gráfica', en: 'Co-founder & Graphic Designer' } },
+      text: {
+        all: {
+          es: 'Identidades visuales y soluciones de comunicación para marcas y proyectos digitales, con gestión de cada proyecto de punta a punta junto a los clientes.',
+          en: 'Visual identities and communication for brands and digital projects, managing each project end to end with clients.'
+        }
+      }
+    },
+    {
+      company: 'Media Chicas',
+      dates: { es: 'May 2022 – Ago 2025', en: 'May 2022 – Aug 2025' },
+      views: ['product'],
+      title: { all: { es: 'Tutora y docente de UX/UI y Diseño de Producto', en: 'UX/UI & Product Design Tutor and Instructor' } },
+      text: {
+        all: {
+          es: 'Tutora de cursos UX/UI (incluido Codear, para mujeres de Latinoamérica) y docente del módulo de Design Thinking y Diseño de Producto.',
+          en: 'Tutor for UX/UI courses (including Codear, for women in Latin America) and instructor of the Design Thinking and Product Design module.'
+        }
+      }
+    },
+    {
+      company: 'Universidad Nacional de Mar del Plata',
+      dates: { es: 'Oct 2024 – Jun 2025', en: 'Oct 2024 – Jun 2025' },
+      views: ['product', 'graphic'],
+      title: { all: { es: 'Docente de diseño', en: 'Design Instructor' } },
+      text: {
+        all: {
+          es: 'Creé y dicté los cursos de Design Thinking y de Diseño Gráfico Nivel I.',
+          en: 'Created and taught the Design Thinking and Graphic Design Level I courses.'
+        }
+      }
+    },
+    {
+      company: 'Taller de Inversiones',
+      dates: { es: 'Jun 2024 – Jun 2025', en: 'Jun 2024 – Jun 2025' },
+      views: ['graphic'],
+      title: { all: { es: 'Diseñadora gráfica', en: 'Graphic Designer' } },
+      text: {
+        all: {
+          es: 'Piezas para cursos de educación financiera y campañas de venta, soporte visual para clases en YouTube y contenido para redes.',
+          en: 'Assets for financial education courses and sales campaigns, visual support for YouTube classes and social content.'
+        }
+      }
+    },
+    {
+      company: '3 Lopez Media',
+      dates: { es: 'May 2022 – Mar 2024', en: 'May 2022 – Mar 2024' },
+      views: ['graphic'],
+      title: { all: { es: 'Diseñadora gráfica', en: 'Graphic Designer' } },
+      text: {
+        all: {
+          es: 'Agencia de marketing y publicidad de EE.UU. Diseño web, redes, branding y piezas para producciones audiovisuales.',
+          en: 'US marketing and advertising agency. Web design, social media, branding and assets for video productions.'
+        }
+      }
+    },
+    {
+      company: 'Agronomía Luro',
+      dates: { es: 'Dic 2016 – Ene 2022', en: 'Dec 2016 – Jan 2022' },
+      views: ['graphic'],
+      title: { all: { es: 'Diseñadora gráfica', en: 'Graphic Designer' } },
+      text: {
+        all: {
+          es: 'Identidad corporativa, papelería, presentaciones, web, redes, merchandising y eventos corporativos.',
+          en: 'Corporate identity, stationery, presentations, web, social media, merchandising and corporate events.'
+        }
+      }
+    },
+    {
+      company: 'Relieve',
+      dates: { es: 'Dic 2019 – Mar 2020', en: 'Dec 2019 – Mar 2020' },
+      views: ['graphic'],
+      title: { all: { es: 'Diseñadora gráfica', en: 'Graphic Designer' } },
+      text: {
+        all: {
+          es: 'Branding, editorial, cartelería, redes y folletería.',
+          en: 'Branding, editorial, signage, social media and printed collateral.'
+        }
+      }
+    }
+  ],
+
+  education: [
+    { t: { es: 'Posgrado en Gestión de Proyectos', en: 'Postgraduate Degree in Project Management' }, s: 'UTN', y: '2026', views: ['pm', 'product'] },
+    { t: { es: 'Diplomatura en Relaciones Públicas, Imagen Corporativa y Comunicación Institucional', en: 'Diploma in Public Relations, Corporate Image and Institutional Communication' }, s: 'UTN', y: '2024', views: ['graphic'] },
+    { t: { es: 'Product Manager', en: 'Product Manager' }, s: 'Coderhouse', y: '2022', views: ['pm', 'product'] },
+    { t: { es: 'UX Research', en: 'UX Research' }, s: 'Coderhouse', y: '2022', views: ['product'] },
+    { t: { es: 'Diseño UX/UI Avanzado', en: 'Advanced UX/UI Design' }, s: 'Coderhouse', y: '2021', views: ['product', 'graphic'] },
+    { t: { es: 'Diseño Gráfico', en: 'Graphic Design' }, s: { es: 'Escuela de Artes Visuales Martín A. Malharro', en: 'Martín A. Malharro School of Visual Arts' }, y: '2014–2019', views: ['graphic', 'product'] }
+  ]
+};
