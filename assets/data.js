@@ -20,7 +20,7 @@ window.PORTFOLIO = {
   ui: {
     nav: { home: { es: 'Home', en: 'Home' }, work: { es: 'Proyectos', en: 'Work' }, about: { es: 'Sobre mí', en: 'About' }, exp: { es: 'Experiencia', en: 'Experience' }, contact: { es: 'Contacto', en: 'Contact' } },
     skip: { es: 'Saltar al contenido', en: 'Skip to content' },
-    available: { es: 'Disponible · Remoto desde Mar del Plata, Argentina', en: 'Available · Remote from Mar del Plata, Argentina' },
+    available: { es: 'Disponible · Mar del Plata, Argentina', en: 'Available · Mar del Plata, Argentina' },
     backHome: { es: 'Volver a Home', en: 'Back to Home' },
     cvLabel: { es: 'Descargá mi CV:', en: 'Download my CV:' },
     profileTitle: { es: 'En este perfil', en: 'In this profile' },
@@ -99,8 +99,8 @@ window.PORTFOLIO = {
         en: 'I design digital products <span class="hl">and the processes behind them.</span>'
       },
       lede: {
-        es: 'Soy Product Designer y diseñadora gráfica, con más de 9 años en diseño y una evolución natural hacia la gestión de producto y proyectos. Investigo, diseño y ordeno el trabajo para que usuarios, negocio y desarrollo hablen el mismo idioma.',
-        en: 'I\'m a Product Designer and graphic designer with 9+ years in design and a natural move into product and project management. I research, design and organize the work so users, business and engineering speak the same language.'
+        es: 'Soy Product Designer y diseñadora gráfica, con más de 9 años en diseño y un rol que evolucionó hacia la gestión de producto y proyectos. Investigo, diseño y ordeno el trabajo para que usuarios, negocio y desarrollo hablen el mismo idioma.',
+        en: 'I\'m a Product Designer and graphic designer with 9+ years in design and a role that has grown into product and project management. I research, design and organize the work so users, business and engineering speak the same language.'
       },
       stats: [
         { n: '+9', l: { es: 'años de experiencia en diseño', en: 'years of design experience' } },
@@ -114,17 +114,17 @@ window.PORTFOLIO = {
         { t: { es: 'Definir', en: 'Define' }, d: { es: 'Insight, alcance y prioridades: qué resolvemos primero y por qué.', en: 'Insight, scope and priorities: what we solve first and why.' } },
         { t: { es: 'Diseñar', en: 'Design' }, d: { es: 'Flujos, arquitectura de información, interfaces y sistemas visuales.', en: 'Flows, information architecture, interfaces and visual systems.' } },
         { t: { es: 'Validar', en: 'Validate' }, d: { es: 'Pruebas con usuarios, evaluación heurística y QA antes de lanzar.', en: 'User testing, heuristic reviews and QA before launch.' } },
-        { t: { es: 'Documentar', en: 'Document' }, d: { es: 'Decisiones, criterios y procesos claros para que el equipo siga sin mí.', en: 'Clear decisions, criteria and processes so the team can keep going.' } }
+        { t: { es: 'Documentar', en: 'Document' }, d: { es: 'Decisiones, criterios y procesos claros para que los equipos trabajen de forma independiente.', en: 'Clear decisions, criteria and processes so teams can work independently.' } }
       ],
       about: {
         es: [
-          'Empecé como diseñadora gráfica en 2016 y en el camino me enamoré de los productos digitales: entender a las personas, ordenar información y convertir problemas confusos en soluciones simples.',
-          'En Bilog Software Odontológico diseñé un CRM interno y un nuevo plan comercial, y mi rol creció hacia la gestión: prioridades, plannings, criterios de aceptación y QA. En paralelo creé Creativos Argentina, una bolsa de trabajo para el sector creativo que en su primera semana tuvo 709 visitantes y sumó 560 seguidores en Instagram.',
+          'Empecé como diseñadora gráfica en 2016 y con el tiempo me especialicé en productos digitales: UX/UI, investigación con usuarios y organización de la información.',
+          'En Bilog Software Odontológico diseñé un CRM interno y un nuevo plan comercial, y mi rol creció hacia la gestión: prioridades, plannings, criterios de aceptación y QA. En paralelo creé Creativos Argentina, una bolsa de trabajo para el sector creativo.',
           'Uso IA todos los días (Claude Code, agentes y skills) para investigar más rápido y automatizar tareas. Fui docente de UX/UI y Design Thinking en Media Chicas y en la Universidad Nacional de Mar del Plata.'
         ],
         en: [
-          'I started as a graphic designer in 2016 and along the way fell in love with digital products: understanding people, organizing information and turning messy problems into simple solutions.',
-          'At Bilog (dental practice management SaaS) I designed an internal CRM and a new pricing plan, and my role grew into management: priorities, plannings, acceptance criteria and QA. On the side I built Creativos Argentina, a job board for creative roles that drew 709 visitors and 560 Instagram followers in its first week.',
+          'I started as a graphic designer in 2016 and over time specialized in digital products: UX/UI, user research and information architecture.',
+          'At Bilog (dental practice management SaaS) I designed an internal CRM and a new pricing plan, and my role grew into management: priorities, plannings, acceptance criteria and QA. On the side I built Creativos Argentina, a job board for creative roles.',
           'I use AI every day (Claude Code, agents and skills) to research faster and automate work. I also taught UX/UI and Design Thinking at Media Chicas and at Universidad Nacional de Mar del Plata.'
         ]
       },
@@ -190,7 +190,7 @@ window.PORTFOLIO = {
       },
       stats: [
         { n: '9+', l: { es: 'años de diseño gráfico', en: 'years of graphic design' } },
-        { n: '120', l: { es: 'nominaciones en Take Action, la campaña que ideé: el doble que el año anterior', en: 'nominations for Take Action, the campaign I came up with: twice the year before' } },
+        { n: '1', l: { es: 'AVA Award ganado con Take Action, la campaña cuyo concepto ideé', en: 'AVA Award won with Take Action, the campaign whose concept I came up with' } },
         { n: '2', l: { es: 'años como cofundadora de Cherry Digital', en: 'years as co-founder of Cherry Digital' } }
       ],
       cv: 'graphic',
@@ -232,7 +232,7 @@ window.PORTFOLIO = {
         en: 'I come from product design and grew into management: priorities, planning, QA and coordination across engineering, sales and support. I hold a postgraduate degree in Project Management (UTN) and work with Agile, Scrum and Kanban.'
       },
       stats: [
-        { n: '15', l: { es: 'entregables en un funnel completo, entregado un día antes', en: 'deliverables in a full funnel, shipped a day early' } },
+        { n: '15', l: { es: 'entregables en un funnel completo, de la investigación a la automatización', en: 'deliverables in a full funnel, from research to automation' } },
         { n: '56', l: { es: 'ítems planificados en ClickUp: hitos, tareas y subtareas', en: 'work items planned in ClickUp: milestones, tasks, subtasks' } },
         { n: 'UTN', l: { es: 'Posgrado en Gestión de Proyectos (2026)', en: 'Postgraduate degree in Project Management (2026)' } }
       ],
@@ -247,12 +247,12 @@ window.PORTFOLIO = {
       ],
       about: {
         es: [
-          'Mi camino hacia la gestión fue natural. En Bilog Software Odontológico empecé como Product Designer y terminé coordinando iniciativas: plannings y Gantt, objetivos, entregables, fechas y responsables, estimaciones, bloqueos y riesgos, con visibilidad para todo el equipo.',
+          'En Bilog Software Odontológico empecé como Product Designer y mi rol evolucionó hacia la gestión: pasé a coordinar iniciativas: plannings y Gantt, objetivos, entregables, fechas y responsables, estimaciones, bloqueos y riesgos, con visibilidad para todo el equipo.',
           'También definía criterios de aceptación y coordinaba el QA antes de cada lanzamiento, articulando producto, desarrollo, ventas y soporte, y promovía retrospectivas para mejorar la dinámica del equipo. Antes gestioné proyectos creativos con clientes como cofundadora de Cherry Digital.',
           'En 2026 terminé el Posgrado en Gestión de Proyectos de la UTN. Uso IA (Claude Code, agentes) para documentar, automatizar y ganar tiempo.'
         ],
         en: [
-          'My path into management was a natural one. At Bilog (dental SaaS) I started as a Product Designer and ended up coordinating initiatives: plannings and Gantt charts, goals, deliverables, dates and owners, estimates, blockers and risks, with visibility for the whole team.',
+          'At Bilog (dental SaaS) I started as a Product Designer and my role evolved into management: I moved on to coordinating initiatives: plannings and Gantt charts, goals, deliverables, dates and owners, estimates, blockers and risks, with visibility for the whole team.',
           'I also defined acceptance criteria and coordinated QA before every release, aligning product, engineering, sales and support, and pushed for retrospectives to improve how the team worked. Before that I managed creative projects with clients as co-founder of Cherry Digital.',
           'In 2026 I completed a Postgraduate Degree in Project Management at UTN. I use AI (Claude Code, agents) to document, automate and save time.'
         ]
@@ -336,8 +336,8 @@ window.PORTFOLIO = {
       cover: 'assets/ca-cover.webp',
       tint: '#D3F36B',
       summary: {
-        es: 'Una bolsa de trabajo que junta en un solo lugar las búsquedas de diseño, copy, edición, animación e ilustración de Argentina. La pensé, la diseñé y la desarrollé sola, con IA.',
-        en: 'A job board that gathers Argentina\'s design, copywriting, editing, animation and illustration openings in one place. I conceived, designed and built it on my own, with AI.'
+        es: 'Una bolsa de trabajo con vacantes de áreas creativas de Argentina, todas en un solo lugar. Ideada, diseñada y lanzada por cuenta propia.',
+        en: 'A job board with creative openings from Argentina, all in one place. Conceived, designed and launched on my own.'
       },
       tags: { es: ['Producto end to end', 'UX/UI', 'Identidad visual', 'Automatización con IA'], en: ['End-to-end product', 'UX/UI', 'Visual identity', 'AI automation'] },
       meta: {
@@ -349,14 +349,14 @@ window.PORTFOLIO = {
         { i: 'users', n: '709', l: { es: 'visitantes únicos en la primera semana', en: 'unique visitors in the first week' } },
         { i: 'eye', n: '2.730', l: { es: 'páginas vistas en esa semana', en: 'page views that week' } },
         { i: 'clock', n: '3 min 33 s', l: { es: 'de visita promedio, con 28% de rebote', en: 'average visit, with a 28% bounce rate' } },
-        { i: 'heart', n: '560', l: { es: 'seguidores en Instagram en menos de una semana', en: 'Instagram followers in under a week' } }
+        { i: 'heart', n: '+600', l: { es: 'seguidores en Instagram en menos de una semana', en: 'Instagram followers in under a week' } }
       ],
       sections: [
         {
           h: { es: 'El problema', en: 'The problem' },
           p: {
-            es: ['Buscar laburo creativo es un caos. Hay plataformas con puestos de todos los rubros, y hasta en las especializadas en IT las áreas creativas quedan relegadas. Las búsquedas de diseño, copy o edición se pierden entre miles de avisos que no tienen nada que ver con el perfil, y las alertas se llenan de ruido.'],
-            en: ['Looking for creative work is chaos. Job platforms list every industry, and even on tech-focused boards creative roles get buried. Design, copy and editing openings get lost among thousands of unrelated posts, and alerts fill up with noise.']
+            es: ['Buscar laburo creativo es un caos. Hay plataformas con puestos de todos los rubros, y hasta en las especializadas en IT las áreas creativas quedan relegadas. Las búsquedas creativas se pierden entre miles de avisos que no tienen nada que ver con el perfil, y las alertas se llenan de ruido.'],
+            en: ['Looking for creative work is chaos. Job platforms list every industry, and even on tech-focused boards creative roles get buried. Creative openings get lost among thousands of unrelated posts, and alerts fill up with noise.']
           }
         },
         {
@@ -374,7 +374,7 @@ window.PORTFOLIO = {
           h: { es: 'La solución', en: 'The solution' },
           list: {
             es: [
-              '<b>Todo en un lugar:</b> vacantes de diseño, copy, edición, animación e ilustración.',
+              '<b>Todo en un lugar:</b> vacantes de áreas creativas de todo el país.',
               '<b>Sin ruido:</b> filtros por área y por modalidad (remoto, híbrido o presencial), más un buscador.',
               '<b>Link directo:</b> cada vacante tiene una breve descripción y lleva a la postulación original.',
               '<b>Compartir una búsqueda:</b> el link abre esa vacante primera en la lista y resaltada.',
@@ -382,7 +382,7 @@ window.PORTFOLIO = {
               '<b>Para empresas:</b> un canal para publicar búsquedas.'
             ],
             en: [
-              '<b>All in one place:</b> design, copy, editing, animation and illustration openings.',
+              '<b>All in one place:</b> creative openings from across Argentina.',
               '<b>No noise:</b> filters by field and work mode (remote, hybrid or on-site), plus search.',
               '<b>Direct link:</b> every opening has a short description and goes to the original application.',
               '<b>Share a job:</b> the link opens that opening first in the list, highlighted.',
@@ -420,8 +420,8 @@ window.PORTFOLIO = {
         {
           h: { es: 'Resultado', en: 'Outcome' },
           p: {
-            es: ['Lo lancé en noviembre de 2026. En su primera semana tuvo <b>709 visitantes únicos y 2.730 páginas vistas</b>, con visitas de 3 minutos y medio en promedio y <b>un rebote de solo 28%</b>: la gente entra y se queda buscando.', 'El 57% del tráfico llegó desde Instagram, donde la comunidad <b>sumó 560 seguidores en menos de una semana</b>, y el 33% desde LinkedIn. Es la prueba de cómo trabajo: <b>detectar un problema real, diseñar una solución simple y llevarla a producción</b>.'],
-            en: ['I launched it in November 2026. In its first week it had <b>709 unique visitors and 2,730 page views</b>, with three-and-a-half-minute visits on average and <b>just a 28% bounce rate</b>: people come in and keep searching.', '57% of traffic came from Instagram, where the community <b>grew to 560 followers in under a week</b>, and 33% from LinkedIn. It sums up how I work: <b>spot a real problem, design a simple solution and ship it</b>.']
+            es: ['Lo lancé en noviembre de 2026. En su primera semana tuvo <b>709 visitantes únicos y 2.730 páginas vistas</b>, con visitas de 3 minutos y medio en promedio y <b>un rebote de solo 28%</b>: la gente entra y se queda buscando.', 'El 57% del tráfico llegó desde Instagram, donde la comunidad <b>sumó más de 600 seguidores en menos de una semana</b>, y el 33% desde LinkedIn. Es la prueba de cómo trabajo: <b>detectar un problema real, diseñar una solución simple y llevarla a producción</b>.'],
+            en: ['I launched it in November 2026. In its first week it had <b>709 unique visitors and 2,730 page views</b>, with three-and-a-half-minute visits on average and <b>just a 28% bounce rate</b>: people come in and keep searching.', '57% of traffic came from Instagram, where the community <b>grew past 600 followers in under a week</b>, and 33% from LinkedIn. It sums up how I work: <b>spot a real problem, design a simple solution and ship it</b>.']
           }
         },
         {
@@ -649,8 +649,8 @@ window.PORTFOLIO = {
       cover: 'assets/rhp-cover.webp',
       tint: '#0F1A14',
       summary: {
-        es: 'Gestioné un proyecto de generación de leads con 15 entregables, como equipo de una persona más un asistente de IA y con fecha límite fija. Lo entregué un día antes.',
-        en: 'I managed a 15-deliverable lead generation project as a team of one plus an AI assistant, against a hard deadline. I delivered a day early.'
+        es: 'Un funnel completo de generación de leads, de la investigación a la llamada de ventas: planificado en ClickUp, automatizado y documentado en un SOP que otra persona puede repetir.',
+        en: 'A full lead generation funnel, from research to sales call: planned in ClickUp, automated and documented in an SOP that anyone can pick up and repeat.'
       },
       tags: { es: ['Planificación', 'ClickUp', 'Automatizaciones', 'QA', 'SOP'], en: ['Planning', 'ClickUp', 'Automations', 'QA', 'SOP'] },
       meta: {
@@ -725,8 +725,8 @@ window.PORTFOLIO = {
         {
           h: { es: 'Resultado', en: 'Outcome' },
           p: {
-            es: ['<b>Entregado un día antes de la fecha límite, con 19/25 puntos y certificado obtenido</b>. Más allá de la nota, me quedó un sistema reutilizable: plan, SOP y mapa del negocio que otra persona puede ejecutar.'],
-            en: ['<b>Delivered a day before the deadline, scoring 19/25 with a certificate earned</b>. Beyond the score, it left a reusable system: a plan, an SOP and a business map someone else can run.']
+            es: ['<b>Aprobado con 19/25 puntos y certificado obtenido</b>. Más allá de la nota, me quedó un sistema reutilizable: plan, SOP y mapa del negocio que otra persona puede ejecutar.'],
+            en: ['<b>Passed with 19/25 points and a certificate earned</b>. Beyond the score, it left a reusable system: a plan, an SOP and a business map someone else can run.']
           }
         }
       ],
@@ -755,8 +755,8 @@ window.PORTFOLIO = {
       cover: 'assets/takeaction-cover.webp',
       tint: '#2B2D33',
       summary: {
-        es: 'La campaña anual de 3 Lopez Media (EE.UU.) que regala a una ONG un video valuado en USD 8.000. Para la edición 2023 ideé el concepto y diseñé las piezas: duplicó las nominaciones y ganó un AVA Award.',
-        en: '3 Lopez Media\'s (US) yearly campaign that gives a nonprofit a video valued at USD 8,000. For the 2023 edition I came up with the concept and designed the assets: it doubled nominations and won an AVA Award.'
+        es: 'La campaña anual de 3 Lopez Media (EE.UU.) que regala a una ONG un video valuado en USD 8.000. Para la edición 2023 ideé el concepto y diseñé las piezas: la campaña ganó un AVA Award.',
+        en: '3 Lopez Media\'s (US) yearly campaign that gives a nonprofit a video valued at USD 8,000. For the 2023 edition I came up with the concept and designed the assets: the campaign won an AVA Award.'
       },
       tags: { es: ['Concepto creativo', 'Campaña', 'Redes sociales', 'Email', 'Ads'], en: ['Creative concept', 'Campaign', 'Social media', 'Email', 'Ads'] },
       meta: {
