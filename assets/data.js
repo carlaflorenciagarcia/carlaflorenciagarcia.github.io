@@ -1194,8 +1194,8 @@ window.PORTFOLIO = {
       },
       text: {
         all: {
-          es: 'SaaS que simplifica la gestión diaria de clínicas odontológicas (agenda, turnos online, liquidaciones, reportes). Diseñé un sistema interno y participé en la evolución del producto: research, discovery, diseño, criterios de aceptación y QA en Agile/Scrum. Detecté funcionalidades valiosas poco conocidas y propuse cómo comunicarlas para mejorar su adopción.',
-          en: 'SaaS that simplifies daily dental clinic management (scheduling, online booking, settlements, reports). Designed an internal system and contributed to the product: research, discovery, design, acceptance criteria and QA in Agile/Scrum. Spotted valuable but little-known features and proposed how to communicate them to drive adoption.'
+          es: 'SaaS que simplifica la gestión diaria de clínicas odontológicas (agenda, turnos online, liquidaciones, reportes). Diseñé un sistema interno y participé en la evolución del producto: research, discovery, diseño, criterios de aceptación y QA en Agile/Scrum. Detecté funcionalidades valiosas poco conocidas e ideé una nueva estrategia de comunicación con usuarios y potenciales usuarios para mejorar su adopción.',
+          en: 'SaaS that simplifies daily dental clinic management (scheduling, online booking, settlements, reports). Designed an internal system and contributed to the product: research, discovery, design, acceptance criteria and QA in Agile/Scrum. Spotted valuable but little-known features and devised a new communication strategy for users and potential users to drive adoption.'
         },
         graphic: {
           es: 'Contenidos y piezas para redes, ebooks y la comunicación del lanzamiento del plan Lite, además del diseño de producto.',
