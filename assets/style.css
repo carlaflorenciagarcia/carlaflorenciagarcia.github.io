@@ -811,6 +811,5 @@ body.is-locked .to-top { display: none; }
 /* Mismo aire arriba y abajo del selector de perfil */
 .hero { padding-bottom: 0; }
 .pf-title { margin: clamp(44px, 6vw, 72px) 0 0; font: 500 clamp(1.2rem, 1.6vw + .8rem, 1.55rem)/1.2 var(--font-display); color: var(--ink); letter-spacing: -.005em; }
-.pf-title::before { content: ''; display: inline-block; width: .55em; height: .55em; margin-right: .5em; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); vertical-align: .02em; }
-.pf-cards { margin-top: 10px; }
+.pf-cards { margin-top: 18px; }
 .work { padding-top: clamp(44px, 6vw, 72px); }
