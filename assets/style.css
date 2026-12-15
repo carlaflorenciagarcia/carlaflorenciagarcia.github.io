@@ -776,3 +776,8 @@ body.is-locked .to-top { display: none; }
 .chip-btn[data-f="all"][aria-pressed="true"] { background: var(--lime); color: var(--ink); }
 
 .filter:empty { display: none; }
+
+/* Cambio de proyecto: el contenido nuevo aparece con un fundido corto */
+@keyframes swapIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.case > .wrap.swap-in { animation: swapIn .28s ease both; }
+.js-more .n { font: 600 .78rem var(--font-body); color: var(--ink-3); margin-left: 6px; }

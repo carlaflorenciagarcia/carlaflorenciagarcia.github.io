@@ -377,7 +377,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/dorka-full.webp', kind: 'shot', cap: { es: 'Brandboard completo', en: 'Full brandboard' } }
+        { src: 'assets/dorka-full.webp', w: 967, h: 1978, kind: 'shot', cap: { es: 'Brandboard completo', en: 'Full brandboard' } }
       ],
       links: []
     },
@@ -427,8 +427,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/donjuan-logo.webp', kind: 'shot', cap: { es: 'Logotipo', en: 'Logo' } },
-        { src: 'assets/donjuan-full.webp', kind: 'shot', cap: { es: 'Identidad completa', en: 'Full identity' } }
+        { src: 'assets/donjuan-full.webp', w: 1000, h: 2044, kind: 'shot', cap: { es: 'Identidad completa', en: 'Full identity' } }
       ],
       links: []
     },
@@ -538,8 +537,8 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/ca-full.webp', kind: 'page', cap: { es: 'Home completa del sitio', en: 'Full site home' } },
-        { src: 'assets/ca-mobile.webp', kind: 'phone', cap: { es: 'Versión mobile', en: 'Mobile version' } }
+        { src: 'assets/ca-full.webp', w: 1280, h: 3444, kind: 'page', cap: { es: 'Home completa del sitio', en: 'Full site home' } },
+        { src: 'assets/ca-mobile.webp', w: 780, h: 1688, kind: 'phone', cap: { es: 'Versión mobile', en: 'Mobile version' } }
       ],
       links: [{ type: 'live', href: 'https://creativosargentina19-wq.github.io/creativosargentina/' }]
     },
@@ -640,9 +639,9 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/crm-ficha.webp', kind: 'shot', cap: { es: 'Ficha de cliente: datos personales, facturación, productos, historial y conexión en un solo lugar', en: 'Client record: personal data, billing, products, history and connection in one place' } },
-        { src: 'assets/crm-agenda.webp', kind: 'shot', wide: true, cap: { es: 'Agenda semanal de actividades por responsable', en: 'Weekly activity schedule by owner' } },
-        { src: 'assets/crm-mobile.webp', kind: 'phone', cap: { es: 'Carga de productos desde el celular', en: 'Adding products from a phone' } }
+        { src: 'assets/crm-ficha.webp', w: 1280, h: 827, kind: 'shot', cap: { es: 'Ficha de cliente: datos personales, facturación, productos, historial y conexión en un solo lugar', en: 'Client record: personal data, billing, products, history and connection in one place' } },
+        { src: 'assets/crm-agenda.webp', w: 1280, h: 832, kind: 'shot', wide: true, cap: { es: 'Agenda semanal de actividades por responsable', en: 'Weekly activity schedule by owner' } },
+        { src: 'assets/crm-mobile.webp', w: 390, h: 844, kind: 'phone', cap: { es: 'Carga de productos desde el celular', en: 'Adding products from a phone' } }
       ],
       links: []
     },
@@ -735,7 +734,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/lite-checkout.webp', kind: 'shot', cap: { es: 'Contratación con el nuevo plan Lite', en: 'Sign-up flow with the new Lite plan' } }
+        { src: 'assets/lite-checkout.webp', w: 1537, h: 1154, kind: 'shot', cap: { es: 'Contratación con el nuevo plan Lite', en: 'Sign-up flow with the new Lite plan' } }
       ],
       links: []
     },
@@ -834,15 +833,15 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/rhp-02.webp', kind: 'slide', cap: { es: 'El proyecto de un vistazo', en: 'The project at a glance' } },
-        { src: 'assets/rhp-03.webp', kind: 'slide', cap: { es: 'Siete fases con chequeo de terminado', en: 'Seven phases with done-when checks' } },
-        { src: 'assets/rhp-04.webp', kind: 'slide', cap: { es: 'Discovery', en: 'Discovery' } },
-        { src: 'assets/rhp-05.webp', kind: 'slide', cap: { es: 'Estrategia y formato elegido', en: 'Strategy and chosen format' } },
-        { src: 'assets/rhp-06.webp', kind: 'slide', cap: { es: 'Plan en ClickUp y SOP', en: 'ClickUp plan and SOP' } },
-        { src: 'assets/rhp-07.webp', kind: 'slide', cap: { es: 'El funnel: landing, reserva y gracias', en: 'The funnel: landing, booking and thank-you' } },
-        { src: 'assets/rhp-08.webp', kind: 'slide', cap: { es: 'Automatización y QA', en: 'Automation and QA' } },
-        { src: 'assets/rhp-09.webp', kind: 'slide', cap: { es: 'Cinco anuncios, cinco personas', en: 'Five ads, five personas' } },
-        { src: 'assets/rhp-10.webp', kind: 'slide', cap: { es: 'Mapa del negocio en una página', en: 'The business map on one page' } }
+        { src: 'assets/rhp-02.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'El proyecto de un vistazo', en: 'The project at a glance' } },
+        { src: 'assets/rhp-03.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Siete fases con chequeo de terminado', en: 'Seven phases with done-when checks' } },
+        { src: 'assets/rhp-04.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Discovery', en: 'Discovery' } },
+        { src: 'assets/rhp-05.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Estrategia y formato elegido', en: 'Strategy and chosen format' } },
+        { src: 'assets/rhp-06.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Plan en ClickUp y SOP', en: 'ClickUp plan and SOP' } },
+        { src: 'assets/rhp-07.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'El funnel: landing, reserva y gracias', en: 'The funnel: landing, booking and thank-you' } },
+        { src: 'assets/rhp-08.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Automatización y QA', en: 'Automation and QA' } },
+        { src: 'assets/rhp-09.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Cinco anuncios, cinco personas', en: 'Five ads, five personas' } },
+        { src: 'assets/rhp-10.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Mapa del negocio en una página', en: 'The business map on one page' } }
       ],
       links: []
     },
@@ -910,13 +909,13 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/takeaction-08.webp', kind: 'slide', cap: { es: 'Piezas para redes', en: 'Social media assets' } },
-        { src: 'assets/takeaction-05.webp', kind: 'slide', cap: { es: 'Estrategia de campaña', en: 'Campaign strategy' } },
-        { src: 'assets/takeaction-06.webp', kind: 'slide', cap: { es: 'Etapa 1: alcanzar y reclutar', en: 'Stage 1: reach and recruit' } },
-        { src: 'assets/takeaction-07.webp', kind: 'slide', cap: { es: 'Resultados por canal', en: 'Results by channel' } },
-        { src: 'assets/takeaction-09.webp', kind: 'slide', cap: { es: 'Etapa 2: análisis y siguiente ronda', en: 'Stage 2: analysis and next round' } },
-        { src: 'assets/takeaction-11.webp', kind: 'slide', cap: { es: 'Anuncio de la ganadora', en: 'Winner announcement' } },
-        { src: 'assets/takeaction-13.webp', kind: 'slide', cap: { es: 'Métricas de emails', en: 'Email metrics' } }
+        { src: 'assets/takeaction-08.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Piezas para redes', en: 'Social media assets' } },
+        { src: 'assets/takeaction-05.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Estrategia de campaña', en: 'Campaign strategy' } },
+        { src: 'assets/takeaction-06.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Etapa 1: alcanzar y reclutar', en: 'Stage 1: reach and recruit' } },
+        { src: 'assets/takeaction-07.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Resultados por canal', en: 'Results by channel' } },
+        { src: 'assets/takeaction-09.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Etapa 2: análisis y siguiente ronda', en: 'Stage 2: analysis and next round' } },
+        { src: 'assets/takeaction-11.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Anuncio de la ganadora', en: 'Winner announcement' } },
+        { src: 'assets/takeaction-13.webp', w: 1400, h: 788, kind: 'slide', cap: { es: 'Métricas de emails', en: 'Email metrics' } }
       ],
       links: []
     },
@@ -958,7 +957,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/globalace-full.webp', kind: 'page', cap: { es: 'Sitio completo', en: 'Full site' } }
+        { src: 'assets/globalace-full.webp', w: 1100, h: 5005, kind: 'page', cap: { es: 'Sitio completo', en: 'Full site' } }
       ],
       links: []
     },
@@ -999,11 +998,11 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/social-1.webp', kind: 'shot', cap: { es: 'Bueno y Bonito', en: 'Bueno y Bonito' } },
-        { src: 'assets/social-2.webp', kind: 'shot', cap: { es: 'Tobyco Construcciones', en: 'Tobyco Construcciones' } },
-        { src: 'assets/social-3.webp', kind: 'shot', cap: { es: 'Don Juan Mex Grill', en: 'Don Juan Mex Grill' } },
-        { src: 'assets/social-4.webp', kind: 'shot', cap: { es: 'Mixturas Construcciones', en: 'Mixturas Construcciones' } },
-        { src: 'assets/social-5.webp', kind: 'shot', cap: { es: 'Natubel', en: 'Natubel' } }
+        { src: 'assets/social-1.webp', w: 1400, h: 860, kind: 'shot', cap: { es: 'Bueno y Bonito', en: 'Bueno y Bonito' } },
+        { src: 'assets/social-2.webp', w: 1400, h: 870, kind: 'shot', cap: { es: 'Tobyco Construcciones', en: 'Tobyco Construcciones' } },
+        { src: 'assets/social-3.webp', w: 1400, h: 1260, kind: 'shot', cap: { es: 'Don Juan Mex Grill', en: 'Don Juan Mex Grill' } },
+        { src: 'assets/social-4.webp', w: 1400, h: 880, kind: 'shot', cap: { es: 'Mixturas Construcciones', en: 'Mixturas Construcciones' } },
+        { src: 'assets/social-5.webp', w: 1400, h: 970, kind: 'shot', cap: { es: 'Natubel', en: 'Natubel' } }
       ],
       links: []
     },
@@ -1063,14 +1062,14 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/femitaxi-23.webp', kind: 'slide', cap: { es: 'Prototipo', en: 'Prototype' } },
-        { src: 'assets/femitaxi-02.webp', kind: 'slide', cap: { es: 'El dato que dio origen al proyecto', en: 'The data point that started it' } },
-        { src: 'assets/femitaxi-09.webp', kind: 'slide', cap: { es: 'Card sorting', en: 'Card sorting' } },
-        { src: 'assets/femitaxi-11.webp', kind: 'slide', cap: { es: 'Arquitectura de información', en: 'Information architecture' } },
-        { src: 'assets/femitaxi-14.webp', kind: 'slide', cap: { es: 'Evolución de wireframes', en: 'Wireframe evolution' } },
-        { src: 'assets/femitaxi-16.webp', kind: 'slide', cap: { es: 'Alta fidelidad', en: 'High fidelity' } },
-        { src: 'assets/femitaxi-18.webp', kind: 'slide', cap: { es: 'Pruebas de usabilidad', en: 'Usability testing' } },
-        { src: 'assets/femitaxi-22.webp', kind: 'slide', cap: { es: 'UI kit', en: 'UI kit' } }
+        { src: 'assets/femitaxi-23.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'Prototipo', en: 'Prototype' } },
+        { src: 'assets/femitaxi-02.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'El dato que dio origen al proyecto', en: 'The data point that started it' } },
+        { src: 'assets/femitaxi-09.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'Card sorting', en: 'Card sorting' } },
+        { src: 'assets/femitaxi-11.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'Arquitectura de información', en: 'Information architecture' } },
+        { src: 'assets/femitaxi-14.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'Evolución de wireframes', en: 'Wireframe evolution' } },
+        { src: 'assets/femitaxi-16.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'Alta fidelidad', en: 'High fidelity' } },
+        { src: 'assets/femitaxi-18.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'Pruebas de usabilidad', en: 'Usability testing' } },
+        { src: 'assets/femitaxi-22.webp', w: 1400, h: 640, kind: 'slide', cap: { es: 'UI kit', en: 'UI kit' } }
       ],
       links: []
     },
@@ -1129,10 +1128,10 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/bds-01.webp', kind: 'shot', cap: { es: 'Contexto y desafío', en: 'Context and challenge' } },
-        { src: 'assets/bds-02.webp', kind: 'shot', cap: { es: 'Research y personas', en: 'Research and personas' } },
-        { src: 'assets/bds-04.webp', kind: 'shot', cap: { es: 'Diseño del sitio', en: 'Site design' } },
-        { src: 'assets/bds-05.webp', kind: 'shot', cap: { es: 'Heurísticas y pruebas de usabilidad', en: 'Heuristics and usability testing' } }
+        { src: 'assets/bds-01.webp', w: 1100, h: 2592, kind: 'shot', cap: { es: 'Contexto y desafío', en: 'Context and challenge' } },
+        { src: 'assets/bds-02.webp', w: 1100, h: 3142, kind: 'shot', cap: { es: 'Research y personas', en: 'Research and personas' } },
+        { src: 'assets/bds-04.webp', w: 1100, h: 3142, kind: 'shot', cap: { es: 'Diseño del sitio', en: 'Site design' } },
+        { src: 'assets/bds-05.webp', w: 1100, h: 3142, kind: 'shot', cap: { es: 'Heurísticas y pruebas de usabilidad', en: 'Heuristics and usability testing' } }
       ],
       links: []
     },
@@ -1167,7 +1166,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/florentina-full.webp', kind: 'page', cap: { es: 'Sitio completo: home, colección y ficha de producto', en: 'Full site: home, collection and product page' } }
+        { src: 'assets/florentina-full.webp', w: 1100, h: 7387, kind: 'page', cap: { es: 'Sitio completo: home, colección y ficha de producto', en: 'Full site: home, collection and product page' } }
       ],
       links: []
     },
@@ -1202,7 +1201,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/monserrat-full.webp', kind: 'page', cap: { es: 'Sitio completo: home, colección y ficha de producto', en: 'Full site: home, collection and product page' } }
+        { src: 'assets/monserrat-full.webp', w: 1100, h: 7909, kind: 'page', cap: { es: 'Sitio completo: home, colección y ficha de producto', en: 'Full site: home, collection and product page' } }
       ],
       links: []
     },
@@ -1261,10 +1260,10 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/cieloroma-01.webp', kind: 'shot', cap: { es: 'Problema e investigación', en: 'Problem and research' } },
-        { src: 'assets/cieloroma-02.webp', kind: 'shot', cap: { es: 'Personas y mapa de trayectoria', en: 'Personas and journey map' } },
-        { src: 'assets/cieloroma-04.webp', kind: 'shot', cap: { es: 'FODA y mercado', en: 'SWOT and market' } },
-        { src: 'assets/cieloroma-05.webp', kind: 'shot', cap: { es: 'Producto y web', en: 'Product and website' } }
+        { src: 'assets/cieloroma-01.webp', w: 1100, h: 3692, kind: 'shot', cap: { es: 'Problema e investigación', en: 'Problem and research' } },
+        { src: 'assets/cieloroma-02.webp', w: 1100, h: 3142, kind: 'shot', cap: { es: 'Personas y mapa de trayectoria', en: 'Personas and journey map' } },
+        { src: 'assets/cieloroma-04.webp', w: 1100, h: 3142, kind: 'shot', cap: { es: 'FODA y mercado', en: 'SWOT and market' } },
+        { src: 'assets/cieloroma-05.webp', w: 1100, h: 4321, kind: 'shot', cap: { es: 'Producto y web', en: 'Product and website' } }
       ],
       links: []
     }

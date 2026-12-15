@@ -12,7 +12,7 @@
   const VIEWS = ['all', 'product', 'graphic', 'pm'];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canVT = typeof document.startViewTransition === 'function' && !reduced;
-  const state = { view: 'all', filter: 'all', lang: 'es', open: null, openedByPush: false };
+  const state = { view: 'all', filter: 'all', limit: 5, lang: 'es', open: null, openedByPush: false };
   const bySlug = Object.fromEntries(D.projects.map((p) => [p.slug, p]));
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -160,13 +160,18 @@
 
   function renderGrid() {
     renderFilter();
-    const order = state.filter === 'all' ? view().order : D.views[state.filter].order;
+    const full = state.filter === 'all' ? view().order : D.views[state.filter].order;
+    const onHome = state.view === 'all';
+    const order = onHome ? full.slice(0, state.limit) : full;
     const restOdd = (order.length - 1) % 2 === 1;
     $('.js-grid').innerHTML = order.map((slug, i) => cardHTML(bySlug[slug], i === 0 || (restOdd && i === order.length - 1))).join('');
-    $('.js-count').textContent = ui('projectsCount')[state.lang](order.length);
+    $('.js-count').textContent = ui('projectsCount')[state.lang](full.length);
     const total = D.views.all.order.length;
-    $('.js-see-all').innerHTML = (state.view === 'all' || state.filter !== 'all') ? '' :
-      `<button type="button" class="btn btn-ghost js-all">${esc(ui('seeAll')[state.lang](total))}</button>`;
+    const more = onHome && full.length > order.length;
+    const loadMore = { es: 'Cargar más', en: 'Load more' };
+    $('.js-see-all').innerHTML = more
+      ? `<button type="button" class="btn btn-ghost js-more">${esc(t(loadMore))} <span class="n">${full.length - order.length}</span></button>`
+      : (onHome ? '' : `<button type="button" class="btn btn-ghost js-all">${esc(ui('seeAll')[state.lang](total))}</button>`);
   }
 
   function renderProcess() {
@@ -254,7 +259,8 @@
 
   function galleryHTML(g, i) {
     const cap = `<figcaption>${esc(t(g.cap))}</figcaption>`;
-    const img = `<img src="${g.src}" alt="${esc(t(g.cap))}" loading="lazy">`;
+    const dim = g.w && g.h ? ` width="${g.w}" height="${g.h}"` : '';
+    const img = `<img src="${g.src}" alt="${esc(t(g.cap))}"${dim} loading="lazy" decoding="async">`;
     if (g.kind === 'phone') return `<figure class="g g-phone"><div class="phone-panel"><div class="phone">${img}</div></div>${cap}</figure>`;
     if (g.kind === 'page') {
       return `<figure class="g g-page is-wide"><div class="frame"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>${img}</div>${cap}</figure>`;
@@ -300,6 +306,8 @@
     </div>`;
     $('.js-bar-title').textContent = t(p.title);
     observeReveal($$('.reveal', caseEl));
+    // lo que ya está a la vista aparece de entrada (evita una pantalla vacía al cambiar de proyecto)
+    $$('.reveal', caseEl).forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
   }
 
   function openCase(slug, { push = true, fromImg = null, instant = false } = {}) {
@@ -322,6 +330,8 @@
     }
     if (instant) {
       show();
+    } else if (wasOpen) {
+      swapCase(slug);
     } else {
       transition(show);
     }
@@ -381,6 +391,7 @@
     transition(() => {
       state.view = v;
       state.filter = 'all';
+      state.limit = 5;
       renderHero();
       renderGrid();
       renderProcess();
@@ -419,7 +430,10 @@
   function bind() {
     document.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip-btn');
-      if (chip) { state.filter = chip.dataset.f; transition(() => renderGrid()); return; }
+      if (chip) { state.filter = chip.dataset.f; state.limit = 5; transition(() => renderGrid()); return; }
+
+      const more = e.target.closest('.js-more');
+      if (more) { state.limit += 5; renderGrid(); return; }
 
       const lens = e.target.closest('.lens-btn');
       if (lens) { setView(lens.dataset.v); return; }
@@ -499,15 +513,21 @@
     caseEl.addEventListener('scroll', updateProgress, { passive: true });
   }
 
+  // cambio de proyecto dentro del caso: sin transición de página (no deja ver la Home de fondo ni una pantalla vacía)
+  function swapCase(slug) {
+    state.open = slug;
+    caseEl.scrollTop = 0;
+    renderCase(bySlug[slug]);
+    caseEl.scrollTop = 0;
+    updateProgress();
+    const w = $('.js-case > .wrap');
+    if (w && !reduced) { w.classList.toggle('swap-in', false); void w.offsetWidth; w.classList.toggle('swap-in', true); }
+  }
+
   function goTo(slug) {
     if (!slug) return;
     history.replaceState({ case: slug }, '', viewURL(`#p/${slug}`));
-    transition(() => {
-      state.open = slug;
-      renderCase(bySlug[slug]);
-      caseEl.scrollTop = 0;
-      updateProgress();
-    });
+    swapCase(slug);
   }
 
   /* ---------------- detalles interactivos ---------------- */
