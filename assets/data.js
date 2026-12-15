@@ -136,6 +136,7 @@ window.PORTFOLIO = {
 
     product: {
       label: { es: 'Product Design', en: 'Product Design' },
+      blurb: { es: 'Research, UX y producto digital', en: 'Research, UX and digital product' },
       role: { es: 'Product Designer', en: 'Product Designer' },
       h1: {
         es: 'Diseño productos digitales <span class="hl">que resuelven problemas reales.</span>',
@@ -179,6 +180,7 @@ window.PORTFOLIO = {
 
     graphic: {
       label: { es: 'Diseño gráfico', en: 'Graphic Design' },
+      blurb: { es: 'Marcas, redes, campañas y web', en: 'Brands, social, campaigns and web' },
       role: { es: 'Diseñadora gráfica', en: 'Graphic Designer' },
       h1: {
         es: 'Marcas y piezas que <span class="hl">comunican a primera vista.</span>',
@@ -222,6 +224,7 @@ window.PORTFOLIO = {
 
     pm: {
       label: { es: 'Project Management', en: 'Project Management' },
+      blurb: { es: 'Coordinación y entrega de producto', en: 'Coordination and product delivery' },
       role: { es: 'Project Manager', en: 'Project Manager' },
       h1: {
         es: 'Ordeno proyectos para que <span class="hl">lleguen a buen puerto.</span>',

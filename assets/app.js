@@ -127,7 +127,13 @@
     // selector de perfil
     $('.js-lens').innerHTML = VIEWS.filter((k) => k !== 'all').map((k) => {
       const n = D.views[k].order.length;
-      return `<button type="button" class="lens-btn" data-v="${k}" aria-pressed="${k === state.view}">${esc(t(D.views[k].label))}<span class="n">${n}</span></button>`;
+      const on = k === state.view;
+      return `<button type="button" class="pf-card" data-v="${k}" aria-pressed="${on}">
+        <span class="pc-dot" aria-hidden="true"></span>
+        <b>${esc(t(D.views[k].label))}</b>
+        <span class="pc-blurb">${esc(t(D.views[k].blurb))}</span>
+        <span class="pc-foot"><span>${esc(ui('projectsCount')[state.lang](n))}</span><span aria-hidden="true">→</span></span>
+      </button>`;
     }).join('');
 
 
@@ -435,8 +441,8 @@
       const more = e.target.closest('.js-more');
       if (more) { state.limit += 5; renderGrid(); return; }
 
-      const lens = e.target.closest('.lens-btn');
-      if (lens) { setView(lens.dataset.v); return; }
+      const lens = e.target.closest('.lens-btn, .pf-card');
+      if (lens) { setView(lens.dataset.v === state.view ? 'all' : lens.dataset.v); return; }
 
       const all = e.target.closest('.js-all');
       if (all) { setView('all'); return; }
