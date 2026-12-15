@@ -12,7 +12,7 @@
   const VIEWS = ['all', 'product', 'graphic', 'pm'];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canVT = typeof document.startViewTransition === 'function' && !reduced;
-  const state = { view: 'all', filter: 'all', limit: 5, lang: 'es', open: null, openedByPush: false };
+  const state = { view: 'all', filter: 'all', limit: 3, lang: 'es', open: null, openedByPush: false };
   const bySlug = Object.fromEntries(D.projects.map((p) => [p.slug, p]));
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -397,7 +397,7 @@
     transition(() => {
       state.view = v;
       state.filter = 'all';
-      state.limit = 5;
+      state.limit = 3;
       renderHero();
       renderGrid();
       renderProcess();
@@ -436,10 +436,10 @@
   function bind() {
     document.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip-btn');
-      if (chip) { state.filter = chip.dataset.f; state.limit = 5; transition(() => renderGrid()); return; }
+      if (chip) { state.filter = chip.dataset.f; state.limit = 3; transition(() => renderGrid()); return; }
 
       const more = e.target.closest('.js-more');
-      if (more) { state.limit += 5; renderGrid(); return; }
+      if (more) { state.limit += 4; renderGrid(); return; }
 
       const lens = e.target.closest('.lens-btn, .pf-card');
       if (lens) { setView(lens.dataset.v === state.view ? 'all' : lens.dataset.v); return; }
