@@ -760,3 +760,17 @@ body.is-locked .to-top { display: none; }
 
 /* estrella del hero más chica */
 .art-star { width: 64px; height: 64px; top: 0; right: 2%; }
+
+
+/* Filtro de proyectos */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 22px; }
+.chip-btn {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; cursor: pointer;
+  background: var(--cream); border: 1.5px solid var(--outline); border-radius: 999px;
+  font: 500 .92rem var(--font-display); color: var(--ink); transition: background .2s ease, border-color .2s ease;
+}
+.chip-btn:hover { border-color: var(--ink); }
+.chip-btn[aria-pressed="true"] { border: 2px solid var(--ink); background: var(--ink); color: #fff; }
+.chip-btn[data-f="product"][aria-pressed="true"] { background: var(--purple); color: var(--ink); }
+.chip-btn[data-f="graphic"][aria-pressed="true"] { background: var(--peach); color: var(--ink); }
+.chip-btn[data-f="all"][aria-pressed="true"] { background: var(--lime); color: var(--ink); }

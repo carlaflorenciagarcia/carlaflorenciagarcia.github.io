@@ -431,11 +431,10 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/donjuan-1.webp', kind: 'shot', cap: { es: 'Logotipo, paleta y tipografías', en: 'Logo, palette and typefaces' } },
-        { src: 'assets/donjuan-2.webp', kind: 'shot', cap: { es: 'Íconos y patrones', en: 'Icons and patterns' } },
-        { src: 'assets/donjuan-3.webp', kind: 'shot', cap: { es: 'Aplicación de la marca', en: 'Brand in use' } },
-        { src: 'assets/donjuan-4.webp', kind: 'shot', cap: { es: 'Feed de Instagram', en: 'Instagram feed' } },
-        { src: 'assets/donjuan-5.webp', kind: 'shot', cap: { es: 'Destacados y publicación', en: 'Highlights and post' } }
+        { src: 'assets/donjuan-logo.webp', kind: 'shot', cap: { es: 'Logotipo', en: 'Logo' } },
+        { src: 'assets/donjuan-a.webp', kind: 'shot', cap: { es: 'Paleta, tipografías, íconos y patrones', en: 'Palette, typefaces, icons and patterns' } },
+        { src: 'assets/donjuan-b.webp', kind: 'shot', cap: { es: 'La marca en uso y feed de Instagram', en: 'The brand in use and Instagram feed' } },
+        { src: 'assets/donjuan-c.webp', kind: 'shot', cap: { es: 'Destacados y publicación', en: 'Highlights and post' } }
       ],
       links: []
     },

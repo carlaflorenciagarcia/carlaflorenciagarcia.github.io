@@ -12,7 +12,7 @@
   const VIEWS = ['all', 'product', 'graphic', 'pm'];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canVT = typeof document.startViewTransition === 'function' && !reduced;
-  const state = { view: 'all', lang: 'es', open: null, openedByPush: false };
+  const state = { view: 'all', filter: 'all', lang: 'es', open: null, openedByPush: false };
   const bySlug = Object.fromEntries(D.projects.map((p) => [p.slug, p]));
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -152,13 +152,19 @@
       </div></a>`;
   }
 
+  function renderFilter() {
+    const items = [['all', { es: 'Todos', en: 'All' }], ['product', D.views.product.label], ['graphic', D.views.graphic.label], ['pm', D.views.pm.label]];
+    $('.js-filter').innerHTML = items.map(([k, label]) => `<button type="button" class="chip-btn" data-f="${k}" aria-pressed="${k === state.filter}">${esc(t(label))}</button>`).join('');
+  }
+
   function renderGrid() {
-    const order = view().order;
+    const order = state.filter === 'all' ? view().order : D.views[state.filter].order;
+    renderFilter();
     const restOdd = (order.length - 1) % 2 === 1;
     $('.js-grid').innerHTML = order.map((slug, i) => cardHTML(bySlug[slug], i === 0 || (restOdd && i === order.length - 1))).join('');
     $('.js-count').textContent = ui('projectsCount')[state.lang](order.length);
     const total = D.views.all.order.length;
-    $('.js-see-all').innerHTML = state.view === 'all' ? '' :
+    $('.js-see-all').innerHTML = (state.view === 'all' || state.filter !== 'all') ? '' :
       `<button type="button" class="btn btn-ghost js-all">${esc(ui('seeAll')[state.lang](total))}</button>`;
   }
 
@@ -373,6 +379,7 @@
     if (!VIEWS.includes(v) || v === state.view) return;
     transition(() => {
       state.view = v;
+      state.filter = 'all';
       renderHero();
       renderGrid();
       renderProcess();
@@ -410,6 +417,9 @@
 
   function bind() {
     document.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip-btn');
+      if (chip) { state.filter = chip.dataset.f; transition(() => renderGrid()); return; }
+
       const lens = e.target.closest('.lens-btn');
       if (lens) { setView(lens.dataset.v); return; }
 
