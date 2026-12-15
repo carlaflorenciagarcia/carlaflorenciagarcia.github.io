@@ -774,3 +774,5 @@ body.is-locked .to-top { display: none; }
 .chip-btn[data-f="product"][aria-pressed="true"] { background: var(--purple); color: var(--ink); }
 .chip-btn[data-f="graphic"][aria-pressed="true"] { background: var(--peach); color: var(--ink); }
 .chip-btn[data-f="all"][aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+
+.filter:empty { display: none; }

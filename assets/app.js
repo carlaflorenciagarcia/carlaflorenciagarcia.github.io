@@ -153,13 +153,14 @@
   }
 
   function renderFilter() {
+    if (state.view !== 'all') { state.filter = 'all'; $('.js-filter').innerHTML = ''; return; }
     const items = [['all', { es: 'Todos', en: 'All' }], ['product', D.views.product.label], ['graphic', D.views.graphic.label], ['pm', D.views.pm.label]];
     $('.js-filter').innerHTML = items.map(([k, label]) => `<button type="button" class="chip-btn" data-f="${k}" aria-pressed="${k === state.filter}">${esc(t(label))}</button>`).join('');
   }
 
   function renderGrid() {
-    const order = state.filter === 'all' ? view().order : D.views[state.filter].order;
     renderFilter();
+    const order = state.filter === 'all' ? view().order : D.views[state.filter].order;
     const restOdd = (order.length - 1) % 2 === 1;
     $('.js-grid').innerHTML = order.map((slug, i) => cardHTML(bySlug[slug], i === 0 || (restOdd && i === order.length - 1))).join('');
     $('.js-count').textContent = ui('projectsCount')[state.lang](order.length);
