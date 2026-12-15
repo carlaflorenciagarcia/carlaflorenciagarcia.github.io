@@ -538,7 +538,7 @@ window.PORTFOLIO = {
         { src: 'assets/crm-agenda.webp', kind: 'shot', wide: true, cap: { es: 'Agenda semanal de actividades por responsable', en: 'Weekly activity schedule by owner' } },
         { src: 'assets/crm-mobile.webp', kind: 'phone', cap: { es: 'Carga de productos desde el celular', en: 'Adding products from a phone' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/254738363/CRM-interno' }]
+      links: []
     },
 
     /* ======================= PLAN LITE ======================= */
@@ -631,7 +631,7 @@ window.PORTFOLIO = {
       gallery: [
         { src: 'assets/lite-checkout.webp', kind: 'shot', cap: { es: 'Contratación con el nuevo plan Lite', en: 'Sign-up flow with the new Lite plan' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/254799075/Nuevo-plan-para-consultorios-Lite' }]
+      links: []
     },
 
     /* ======================= RHP ======================= */
@@ -738,7 +738,7 @@ window.PORTFOLIO = {
         { src: 'assets/rhp-09.webp', kind: 'slide', cap: { es: 'Cinco anuncios, cinco personas', en: 'Five ads, five personas' } },
         { src: 'assets/rhp-10.webp', kind: 'slide', cap: { es: 'Mapa del negocio en una página', en: 'The business map on one page' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/257002609/RHP-project-management-case-study' }]
+      links: []
     },
 
     /* ======================= TAKE ACTION ======================= */
@@ -812,7 +812,7 @@ window.PORTFOLIO = {
         { src: 'assets/takeaction-11.webp', kind: 'slide', cap: { es: 'Anuncio de la ganadora', en: 'Winner announcement' } },
         { src: 'assets/takeaction-13.webp', kind: 'slide', cap: { es: 'Métricas de emails', en: 'Email metrics' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/192658945/Take-Action-Campana-ganadora-de-un-AVA-AWARDS' }]
+      links: []
     },
 
     /* ======================= GLOBAL ACE ======================= */
@@ -858,7 +858,7 @@ window.PORTFOLIO = {
         { src: 'assets/globalace-4.webp', kind: 'shot', cap: { es: 'Premios, certificaciones, clientes y contacto', en: 'Awards, certifications, clients and contact' } },
         { src: 'assets/globalace-5.webp', kind: 'shot', cap: { es: 'Página de proyecto en desktop y mobile', en: 'Project page on desktop and mobile' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/255212313/Global-Ace-construction-Web-Design' }]
+      links: []
     },
 
     /* ======================= SOCIAL ======================= */
@@ -903,7 +903,7 @@ window.PORTFOLIO = {
         { src: 'assets/social-4.webp', kind: 'shot', cap: { es: 'Mixturas Construcciones', en: 'Mixturas Construcciones' } },
         { src: 'assets/social-5.webp', kind: 'shot', cap: { es: 'Natubel', en: 'Natubel' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/255214263/Social-Media-Varios-' }]
+      links: []
     },
 
     /* ======================= FEMITAXI ======================= */
@@ -970,7 +970,7 @@ window.PORTFOLIO = {
         { src: 'assets/femitaxi-18.webp', kind: 'slide', cap: { es: 'Pruebas de usabilidad', en: 'Usability testing' } },
         { src: 'assets/femitaxi-22.webp', kind: 'slide', cap: { es: 'UI kit', en: 'UI kit' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/124835265/Femitaxi-MobileApp-Ux-UI-Design' }]
+      links: []
     },
 
     /* ======================= BDS ======================= */
@@ -1032,7 +1032,7 @@ window.PORTFOLIO = {
         { src: 'assets/bds-04.webp', kind: 'shot', cap: { es: 'Diseño del sitio', en: 'Site design' } },
         { src: 'assets/bds-05.webp', kind: 'shot', cap: { es: 'Heurísticas y pruebas de usabilidad', en: 'Heuristics and usability testing' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/138617831/BDS-Ux-UI-Design' }]
+      links: []
     },
 
     /* ======================= FLORENTINA ======================= */
@@ -1072,7 +1072,7 @@ window.PORTFOLIO = {
         { src: 'assets/florentina-5.webp', kind: 'shot', cap: { es: 'Ficha de producto', en: 'Product page' } },
         { src: 'assets/florentina-6.webp', kind: 'shot', cap: { es: 'Checkout', en: 'Checkout' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/142573047/Florentina-Web-Design' }]
+      links: []
     },
 
     /* ======================= MONSERRAT ======================= */
@@ -1112,7 +1112,7 @@ window.PORTFOLIO = {
         { src: 'assets/monserrat-5.webp', kind: 'shot', cap: { es: 'Página de colección', en: 'Collection page' } },
         { src: 'assets/monserrat-6.webp', kind: 'shot', cap: { es: 'Ficha de producto con variantes', en: 'Product page with variants' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/143583231/Monserrat-Furniture' }]
+      links: []
     },
 
     /* ======================= EL CIELO DE ROMA ======================= */
@@ -1174,7 +1174,7 @@ window.PORTFOLIO = {
         { src: 'assets/cieloroma-04.webp', kind: 'shot', cap: { es: 'FODA y mercado', en: 'SWOT and market' } },
         { src: 'assets/cieloroma-05.webp', kind: 'shot', cap: { es: 'Producto y web', en: 'Product and website' } }
       ],
-      links: [{ type: 'behance', href: 'https://www.behance.net/gallery/146605463/El-cielo-de-Roma-Product-Management' }]
+      links: []
     }
   ],
 
