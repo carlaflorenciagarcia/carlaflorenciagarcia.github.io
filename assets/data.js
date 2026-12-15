@@ -377,11 +377,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/dorka-1.webp', kind: 'shot', cap: { es: 'Logotipos, submarca e isotipo', en: 'Logotypes, sub-brand and symbol' } },
-        { src: 'assets/dorka-2.webp', kind: 'shot', cap: { es: 'Paleta de colores y activos de marca', en: 'Color palette and brand assets' } },
-        { src: 'assets/dorka-3.webp', kind: 'shot', cap: { es: 'Tipografías', en: 'Typography' } },
-        { src: 'assets/dorka-4.webp', kind: 'shot', cap: { es: 'Aplicaciones: cartelería y papelería', en: 'Applications: signage and stationery' } },
-        { src: 'assets/dorka-5.webp', kind: 'shot', cap: { es: 'Aplicaciones: credenciales y tote bag', en: 'Applications: badges and tote bag' } }
+        { src: 'assets/dorka-full.webp', kind: 'shot', cap: { es: 'Brandboard completo', en: 'Full brandboard' } }
       ],
       links: []
     },
@@ -432,9 +428,7 @@ window.PORTFOLIO = {
       ],
       gallery: [
         { src: 'assets/donjuan-logo.webp', kind: 'shot', cap: { es: 'Logotipo', en: 'Logo' } },
-        { src: 'assets/donjuan-a.webp', kind: 'shot', cap: { es: 'Paleta, tipografías, íconos y patrones', en: 'Palette, typefaces, icons and patterns' } },
-        { src: 'assets/donjuan-b.webp', kind: 'shot', cap: { es: 'La marca en uso y feed de Instagram', en: 'The brand in use and Instagram feed' } },
-        { src: 'assets/donjuan-c.webp', kind: 'shot', cap: { es: 'Destacados y publicación', en: 'Highlights and post' } }
+        { src: 'assets/donjuan-full.webp', kind: 'shot', cap: { es: 'Identidad completa', en: 'Full identity' } }
       ],
       links: []
     },
@@ -544,10 +538,8 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/ca-hero.webp', kind: 'shot', cap: { es: 'Inicio del sitio', en: 'Home page' } },
-        { src: 'assets/ca-list.webp', kind: 'shot', cap: { es: 'Listado de vacantes con filtros por área y modalidad', en: 'Job list with field and work-mode filters' } },
-        { src: 'assets/ca-mobile.webp', kind: 'phone', cap: { es: 'Versión mobile', en: 'Mobile version' } },
-        { src: 'assets/ca-rest.webp', kind: 'shot', cap: { es: 'Sobre el proyecto y sección para empresas', en: 'About the project and section for companies' } }
+        { src: 'assets/ca-full.webp', kind: 'page', cap: { es: 'Home completa del sitio', en: 'Full site home' } },
+        { src: 'assets/ca-mobile.webp', kind: 'phone', cap: { es: 'Versión mobile', en: 'Mobile version' } }
       ],
       links: [{ type: 'live', href: 'https://creativosargentina19-wq.github.io/creativosargentina/' }]
     },
@@ -966,11 +958,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/globalace-1.webp', kind: 'shot', cap: { es: 'Home: propuesta de valor y accesos rápidos', en: 'Home: value proposition and quick links' } },
-        { src: 'assets/globalace-2.webp', kind: 'shot', cap: { es: 'Quiénes somos y servicios', en: 'About and services' } },
-        { src: 'assets/globalace-3.webp', kind: 'shot', cap: { es: 'Proyectos destacados', en: 'Featured projects' } },
-        { src: 'assets/globalace-4.webp', kind: 'shot', cap: { es: 'Premios, certificaciones, clientes y contacto', en: 'Awards, certifications, clients and contact' } },
-        { src: 'assets/globalace-5.webp', kind: 'shot', cap: { es: 'Página de proyecto en desktop y mobile', en: 'Project page on desktop and mobile' } }
+        { src: 'assets/globalace-full.webp', kind: 'page', cap: { es: 'Sitio completo', en: 'Full site' } }
       ],
       links: []
     },
@@ -1179,12 +1167,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/florentina-1.webp', kind: 'shot', cap: { es: 'Home: portada y novedades', en: 'Home: hero and new arrivals' } },
-        { src: 'assets/florentina-2.webp', kind: 'shot', cap: { es: 'Home: carteras, newsletter y footer', en: 'Home: bags, newsletter and footer' } },
-        { src: 'assets/florentina-3.webp', kind: 'shot', cap: { es: 'Versión mobile', en: 'Mobile version' } },
-        { src: 'assets/florentina-4.webp', kind: 'shot', cap: { es: 'Colección', en: 'Collection' } },
-        { src: 'assets/florentina-5.webp', kind: 'shot', cap: { es: 'Ficha de producto', en: 'Product page' } },
-        { src: 'assets/florentina-6.webp', kind: 'shot', cap: { es: 'Checkout', en: 'Checkout' } }
+        { src: 'assets/florentina-full.webp', kind: 'page', cap: { es: 'Sitio completo: home, colección y ficha de producto', en: 'Full site: home, collection and product page' } }
       ],
       links: []
     },
@@ -1219,12 +1202,7 @@ window.PORTFOLIO = {
         }
       ],
       gallery: [
-        { src: 'assets/monserrat-1.webp', kind: 'shot', cap: { es: 'Home: portada y por qué elegirnos', en: 'Home: hero and why choose us' } },
-        { src: 'assets/monserrat-2.webp', kind: 'shot', cap: { es: 'Colecciones', en: 'Collections' } },
-        { src: 'assets/monserrat-3.webp', kind: 'shot', cap: { es: 'Reseñas, fotos de clientes y footer', en: 'Reviews, customer photos and footer' } },
-        { src: 'assets/monserrat-4.webp', kind: 'shot', cap: { es: 'Versión mobile', en: 'Mobile version' } },
-        { src: 'assets/monserrat-5.webp', kind: 'shot', cap: { es: 'Página de colección', en: 'Collection page' } },
-        { src: 'assets/monserrat-6.webp', kind: 'shot', cap: { es: 'Ficha de producto con variantes', en: 'Product page with variants' } }
+        { src: 'assets/monserrat-full.webp', kind: 'page', cap: { es: 'Sitio completo: home, colección y ficha de producto', en: 'Full site: home, collection and product page' } }
       ],
       links: []
     },
