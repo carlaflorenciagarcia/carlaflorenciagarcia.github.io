@@ -26,7 +26,7 @@ window.PORTFOLIO = {
     profileTitle: { es: 'En este perfil', en: 'In this profile' },
     profileProjects: { es: 'Proyectos destacados', en: 'Featured projects' },
     toTop: { es: 'Volver arriba', en: 'Back to top' },
-    lensLabel: { es: '¿Qué perfil estás buscando?', en: 'What are you hiring for?' },
+    lensLabel: { es: '¿Qué perfil querés ver?', en: 'Which profile do you want to see?' },
     seeWork: { es: 'Ver proyectos', en: 'See my work' },
     cv: { es: 'Descargar CV', en: 'Download CV' },
     cvShort: { es: 'CV', en: 'CV' },

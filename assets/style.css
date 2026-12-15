@@ -810,5 +810,6 @@ body.is-locked .to-top { display: none; }
 
 /* Mismo aire arriba y abajo del selector de perfil */
 .hero { padding-bottom: 0; }
-.pf-cards { margin-top: clamp(44px, 6vw, 72px); }
+.pf-title { margin-top: clamp(44px, 6vw, 72px); font: 500 1.05rem var(--font-display); color: var(--ink-2); letter-spacing: .005em; }
+.pf-cards { margin-top: 14px; }
 .work { padding-top: clamp(44px, 6vw, 72px); }
