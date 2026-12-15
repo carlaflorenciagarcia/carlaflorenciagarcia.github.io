@@ -104,7 +104,7 @@ window.PORTFOLIO = {
       },
       stats: [
         { n: '+9', l: { es: 'años de experiencia en diseño', en: 'years of design experience' } },
-        { n: '709', l: { es: 'visitantes en la primera semana de Creativos Argentina, mi producto', en: 'visitors in the first week of Creativos Argentina, my own product' } },
+        { n: '6.500', l: { es: 'visitas en menos de un mes en Creativos Argentina, mi producto', en: 'visits in under a month on Creativos Argentina, my own product' } },
         { n: '20%', l: { es: 'de los usuarios Premium de Bilog pasó al nuevo plan Lite', en: 'of Bilog\'s Premium users moved to the new Lite plan' } }
       ],
       cv: 'product',
@@ -142,16 +142,16 @@ window.PORTFOLIO = {
         en: 'I design digital products <span class="hl">that solve real problems.</span>'
       },
       lede: {
-        es: 'Product Designer con foco en UX Research y Product Discovery. Diseñé un CRM interno y un nuevo plan para un SaaS odontológico, y creé Creativos Argentina, mi propio producto, de la idea al lanzamiento.',
-        en: 'Product Designer focused on UX Research and Product Discovery. I designed an internal CRM and a new pricing plan for a dental SaaS, and built Creativos Argentina, my own product, from idea to launch.'
+        es: 'Product Designer con foco en UX Research y Product Discovery: entrevistas, encuestas, análisis de datos, mapas de empatía, user flows, arquitectura de información y pruebas de usabilidad. Diseñé un CRM interno y un nuevo plan para un SaaS odontológico, y creé Creativos Argentina, mi propio producto, de la idea al lanzamiento.',
+        en: 'Product Designer focused on UX Research and Product Discovery: interviews, surveys, data analysis, empathy maps, user flows, information architecture and usability testing. I designed an internal CRM and a new pricing plan for a dental SaaS, and built Creativos Argentina, my own product, from idea to launch.'
       },
       stats: [
         { n: '20%', l: { es: 'de los usuarios Premium de Bilog pasó al nuevo plan Lite', en: 'of Bilog\'s Premium users moved to the new Lite plan' } },
         { n: '−10%', l: { es: 'en la tasa de abandono después del lanzamiento de Lite', en: 'churn rate after the Lite plan launched' } },
-        { n: '709', l: { es: 'visitantes en la primera semana de Creativos Argentina', en: 'visitors in the first week of Creativos Argentina' } }
+        { n: '6.500', l: { es: 'visitas en menos de un mes en Creativos Argentina', en: 'visits in under a month on Creativos Argentina' } }
       ],
       cv: 'product',
-      order: ['creativos-argentina', 'crm-interno', 'plan-lite', 'femitaxi', 'bds', 'cielo-de-roma'],
+      order: ['plan-lite', 'crm-interno', 'creativos-argentina', 'femitaxi', 'bds', 'cielo-de-roma'],
       process: [
         { t: { es: 'Entender', en: 'Understand' }, d: { es: 'Entrevistas, benchmarking y análisis de lo que ya existe, antes de abrir Figma.', en: 'Interviews, benchmarking and a look at what exists, before opening Figma.' } },
         { t: { es: 'Definir', en: 'Define' }, d: { es: 'Insight, personas y alcance del MVP: qué entra primero y por qué.', en: 'Insight, personas and MVP scope: what goes first and why.' } },
@@ -346,10 +346,7 @@ window.PORTFOLIO = {
         tools: { es: 'Claude Code · HTML, CSS y JavaScript · GitHub Pages', en: 'Claude Code · HTML, CSS and JavaScript · GitHub Pages' }
       },
       numbers: [
-        { i: 'users', n: '709', l: { es: 'visitantes únicos en la primera semana', en: 'unique visitors in the first week' } },
-        { i: 'eye', n: '2.730', l: { es: 'páginas vistas en esa semana', en: 'page views that week' } },
-        { i: 'clock', n: '3 min 33 s', l: { es: 'de visita promedio, con 28% de rebote', en: 'average visit, with a 28% bounce rate' } },
-        { i: 'heart', n: '+600', l: { es: 'seguidores en Instagram en menos de una semana', en: 'Instagram followers in under a week' } }
+        { i: 'users', n: '6.500', l: { es: 'visitas en menos de un mes desde el lanzamiento', en: 'visits in under a month since launch' } }
       ],
       sections: [
         {
@@ -420,8 +417,8 @@ window.PORTFOLIO = {
         {
           h: { es: 'Resultado', en: 'Outcome' },
           p: {
-            es: ['Lo lancé en noviembre de 2026. En su primera semana tuvo <b>709 visitantes únicos y 2.730 páginas vistas</b>, con visitas de 3 minutos y medio en promedio y <b>un rebote de solo 28%</b>: la gente entra y se queda buscando.', 'El 57% del tráfico llegó desde Instagram, donde la comunidad <b>sumó más de 600 seguidores en menos de una semana</b>, y el 33% desde LinkedIn. Es la prueba de cómo trabajo: <b>detectar un problema real, diseñar una solución simple y llevarla a producción</b>.'],
-            en: ['I launched it in November 2026. In its first week it had <b>709 unique visitors and 2,730 page views</b>, with three-and-a-half-minute visits on average and <b>just a 28% bounce rate</b>: people come in and keep searching.', '57% of traffic came from Instagram, where the community <b>grew past 600 followers in under a week</b>, and 33% from LinkedIn. It sums up how I work: <b>spot a real problem, design a simple solution and ship it</b>.']
+            es: ['Lo lancé en noviembre de 2026 y en <b>menos de un mes superó las 6.500 visitas</b>: la gente entra y se queda buscando vacantes.', 'Es la prueba de cómo trabajo: <b>detectar un problema real, diseñar una solución simple y llevarla a producción</b>.'],
+            en: ['I launched it in November 2026 and in <b>under a month it passed 6,500 visits</b>: people come in and keep searching for roles.', 'It sums up how I work: <b>spot a real problem, design a simple solution and ship it</b>.']
           }
         },
         {
@@ -458,7 +455,7 @@ window.PORTFOLIO = {
       },
       tags: { es: ['UX Research', 'Product Discovery', 'Arquitectura de información', 'MVP', 'Agile'], en: ['UX Research', 'Product Discovery', 'Information architecture', 'MVP', 'Agile'] },
       meta: {
-        role: { es: 'Product Designer: research, discovery, arquitectura de información y diseño de interacción', en: 'Product Designer: research, discovery, information architecture and interaction design' },
+        role: { es: 'Product Designer: user research (entrevistas, encuestas y análisis de datos), mapas de empatía, user flows, arquitectura de información, diseño de interacción y pruebas de usabilidad', en: 'Product Designer: user research (interviews, surveys and data analysis), empathy maps, user flows, information architecture, interaction design and usability testing' },
         team: { es: 'Desarrollo y stakeholders de ventas, administración y capacitación', en: 'Engineering plus sales, admin and training stakeholders' },
         tools: { es: 'Figma', en: 'Figma' }
       },
@@ -560,7 +557,7 @@ window.PORTFOLIO = {
       },
       tags: { es: ['Product Strategy', 'User Research', 'Segmentación', 'Priorización'], en: ['Product strategy', 'User research', 'Segmentation', 'Prioritization'] },
       meta: {
-        role: { es: 'Product Designer: discovery, segmentación, priorización de funcionalidades y piezas de lanzamiento', en: 'Product Designer: discovery, segmentation, feature prioritization and launch assets' },
+        role: { es: 'Product Designer: user research (entrevistas, encuestas y análisis de datos), mapas de empatía, user flows, segmentación, priorización de funcionalidades y piezas de lanzamiento', en: 'Product Designer: user research (interviews, surveys and data analysis), empathy maps, user flows, segmentation, feature prioritization and launch assets' },
         team: { es: '2 diseñadoras (yo en desktop y Livist Lara en mobile), 3 desarrolladores y 2 stakeholders, junto a ventas y soporte', en: '2 designers (me on desktop, Livist Lara on mobile), 3 developers and 2 stakeholders, with sales and support' },
         tools: { es: 'Figma y Excel · Febrero a abril de 2026', en: 'Figma and Excel · February to April 2026' }
       },
@@ -654,7 +651,7 @@ window.PORTFOLIO = {
       },
       tags: { es: ['Planificación', 'ClickUp', 'Automatizaciones', 'QA', 'SOP'], en: ['Planning', 'ClickUp', 'Automations', 'QA', 'SOP'] },
       meta: {
-        role: { es: 'Project manager y diseñadora, de punta a punta', en: 'Project manager and designer, end to end' },
+        role: { es: 'Project manager y diseñadora', en: 'Project manager and designer' },
         team: { es: 'Yo, más un asistente de IA', en: 'Me, plus an AI assistant' },
         tools: { es: 'GoHighLevel, ClickUp, Google Drive y Docs, diagrams.net, Figma, Loom, Claude', en: 'GoHighLevel, ClickUp, Google Drive and Docs, diagrams.net, Figma, Loom, Claude' }
       },

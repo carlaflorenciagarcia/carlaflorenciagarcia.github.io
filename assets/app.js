@@ -218,7 +218,7 @@
     const subject = state.lang === 'es' ? 'Contacto desde tu portfolio' : 'Hello from your portfolio';
     $('.js-mail').href = `mailto:${P.email}?subject=${encodeURIComponent(subject)}`;
     $('.js-linkedin').href = P.linkedin;
-    $('.js-behance').href = P.behance;
+    const bh = $('.js-behance'); if (bh) bh.href = P.behance;
   }
 
   function renderAll() {
