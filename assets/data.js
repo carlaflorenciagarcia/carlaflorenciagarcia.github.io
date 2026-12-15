@@ -108,7 +108,7 @@ window.PORTFOLIO = {
         { n: '20%', l: { es: 'de los usuarios Premium de Bilog pasó al nuevo plan Lite', en: 'of Bilog\'s Premium users moved to the new Lite plan' } }
       ],
       cv: 'product',
-      order: ['creativos-argentina', 'crm-interno', 'plan-lite', 'rhp-funnel', 'take-action', 'global-ace', 'social-media', 'femitaxi', 'bds', 'florentina', 'monserrat', 'cielo-de-roma'],
+      order: ['creativos-argentina', 'crm-interno', 'plan-lite', 'rhp-funnel', 'take-action', 'global-ace', 'social-media', 'femitaxi', 'bds', 'florentina', 'monserrat', 'cielo-de-roma', 'dorka', 'don-juan'],
       process: [
         { t: { es: 'Investigar', en: 'Research' }, d: { es: 'Entrevistas, benchmarking y datos para entender el problema real.', en: 'Interviews, benchmarking and data to understand the real problem.' } },
         { t: { es: 'Definir', en: 'Define' }, d: { es: 'Insight, alcance y prioridades: qué resolvemos primero y por qué.', en: 'Insight, scope and priorities: what we solve first and why.' } },
@@ -194,7 +194,7 @@ window.PORTFOLIO = {
         { n: '2', l: { es: 'años como cofundadora de Cherry Digital', en: 'years as co-founder of Cherry Digital' } }
       ],
       cv: 'graphic',
-      order: ['take-action', 'social-media', 'global-ace', 'florentina', 'monserrat', 'creativos-argentina'],
+      order: ['dorka', 'don-juan', 'take-action', 'social-media', 'global-ace', 'florentina', 'monserrat', 'creativos-argentina'],
       process: [
         { t: { es: 'Brief', en: 'Brief' }, d: { es: 'Escuchar a la marca y a su público: qué tiene que comunicar y a quién.', en: 'Listen to the brand and its audience: what it must say, and to whom.' } },
         { t: { es: 'Concepto', en: 'Concept' }, d: { es: 'Una idea simple y fuerte que ordene todas las decisiones visuales.', en: 'One simple, strong idea that drives every visual decision.' } },
@@ -325,6 +325,121 @@ window.PORTFOLIO = {
 
   /* ---------- proyectos ---------- */
   projects: [
+    /* ======================= DORKA ======================= */
+    {
+      slug: 'dorka',
+      galleryLayout: 'stack',
+      title: { es: 'Dorka · Identidad de marca', en: 'Dorka · Brand identity' },
+      kind: { es: 'Branding · Medicina estética', en: 'Branding · Aesthetic medicine' },
+      year: '2024',
+      views: ['graphic'],
+      cover: 'assets/dorka-cover.webp',
+      tint: '#E9D3CF',
+      summary: {
+        es: 'Identidad completa para una profesional de la medicina estética en España que abría su clínica: feminidad, calma y belleza en una marca con ilustración floral y rosas pálidos.',
+        en: 'A complete identity for an aesthetic medicine professional in Spain opening her clinic: femininity, calm and beauty in a brand built on floral illustration and pale pinks.'
+      },
+      tags: { es: ['Branding', 'Manual de marca', 'Redes sociales', 'Merch'], en: ['Branding', 'Brand guidelines', 'Social media', 'Merch'] },
+      meta: {
+        role: { es: 'Identidad de marca, manual, aplicaciones, redes sociales y merch', en: 'Brand identity, guidelines, applications, social media and merch' },
+        team: { es: 'Diseño en solitario, junto a una copywriter para el discurso de marca', en: 'Design on my own, with a copywriter for the brand voice' },
+        clients: { es: 'Profesional de la medicina estética (España), cliente de Cherry Digital', en: 'Aesthetic medicine professional (Spain), a Cherry Digital client' },
+        tools: { es: 'Photoshop e Illustrator', en: 'Photoshop and Illustrator' }
+      },
+      sections: [
+        {
+          h: { es: 'Entender a la marca antes de dibujarla', en: 'Understand the brand before drawing it' },
+          p: {
+            es: ['Era una clienta de Cherry Digital, mi agencia de marketing y diseño, y mi primer proyecto en el rubro estético. Hice una <b>entrevista, armé el brief y analicé a la competencia y al público</b> antes de abrir Illustrator.'],
+            en: ['She was a client of Cherry Digital, my marketing and design agency, and my first project in the aesthetics field. I ran an <b>interview, wrote the brief and analyzed the competition and the audience</b> before opening Illustrator.']
+          }
+        },
+        {
+          h: { es: 'Feminidad, calma y belleza', en: 'Femininity, calm and beauty' },
+          p: {
+            es: ['La marca tenía que transmitir <b>feminidad, calma y belleza</b>. La clienta quería una paleta de rosas pálidos, así que le presenté dos propuestas y eligió la que ves acá. El discurso de marca lo trabajé junto a una copywriter, para que la palabra y la imagen hablaran con la misma voz.'],
+            en: ['The brand had to convey <b>femininity, calm and beauty</b>. The client wanted a palette of pale pinks, so I presented two proposals and she chose the one you see here. I developed the brand voice together with a copywriter, so words and visuals speak in the same voice.']
+          }
+        },
+        {
+          h: { es: 'Un sistema completo', en: 'A complete system' },
+          p: {
+            es: ['Logotipo principal y secundario, submarca, isotipo, paleta, tres tipografías y un set de ilustraciones de línea con motivos florales como activos de marca, todo reunido en un manual. Después lo llevé a las piezas: <b>historias destacadas, papelería, tote bag</b>, además de cartelería y credenciales.'],
+            en: ['Primary and secondary logotype, sub-brand, symbol, palette, three typefaces and a set of floral line illustrations as brand assets, all gathered in a brand guide. Then I took it to the applications: <b>highlight covers, stationery, a tote bag</b>, plus signage and badges.']
+          }
+        },
+        {
+          h: { es: 'Resultado', en: 'Outcome' },
+          p: {
+            es: ['La clínica abrió y <b>hoy siguen usando la imagen de marca</b>. Todos los comentarios fueron positivos. Fue mi primer trabajo en el mundo de la estética y me resultó muy interesante entrar en un rubro nuevo.'],
+            en: ['The clinic opened and <b>they still use the brand today</b>. All the feedback was positive. It was my first project in the aesthetics world and I found it fascinating to step into a new field.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/dorka-1.webp', kind: 'shot', cap: { es: 'Logotipos, submarca e isotipo', en: 'Logotypes, sub-brand and symbol' } },
+        { src: 'assets/dorka-2.webp', kind: 'shot', cap: { es: 'Paleta de colores y activos de marca', en: 'Color palette and brand assets' } },
+        { src: 'assets/dorka-3.webp', kind: 'shot', cap: { es: 'Tipografías', en: 'Typography' } },
+        { src: 'assets/dorka-4.webp', kind: 'shot', cap: { es: 'Aplicaciones: cartelería y papelería', en: 'Applications: signage and stationery' } },
+        { src: 'assets/dorka-5.webp', kind: 'shot', cap: { es: 'Aplicaciones: credenciales y tote bag', en: 'Applications: badges and tote bag' } }
+      ],
+      links: []
+    },
+
+    /* ======================= DON JUAN ======================= */
+    {
+      slug: 'don-juan',
+      galleryLayout: 'stack',
+      title: { es: 'Don Juan Mex Grill · Rebranding', en: 'Don Juan Mex Grill · Rebranding' },
+      kind: { es: 'Rebranding · Identidad visual', en: 'Rebranding · Visual identity' },
+      year: '2023',
+      views: ['graphic'],
+      cover: 'assets/donjuan-cover.webp',
+      tint: '#F3E3C3',
+      summary: {
+        es: 'Rebranding de un restaurante mexicano de Estados Unidos con más de diez años: tradición con un estilo más moderno, colores y patrones propios de lo mexicano.',
+        en: 'Rebranding for a US Mexican restaurant with over ten years in business: tradition with a more modern style, and colors and patterns drawn from Mexican culture.'
+      },
+      tags: { es: ['Rebranding', 'Identidad visual', 'Redes sociales'], en: ['Rebranding', 'Visual identity', 'Social media'] },
+      meta: {
+        role: { es: 'Rediseño de la identidad visual, como diseñadora en 3 Lopez Media', en: 'Visual identity redesign, as a designer at 3 Lopez Media' },
+        team: { es: 'Diseño en solitario', en: 'Solo design' },
+        clients: { es: 'Don Juan Mex Grill (Estados Unidos)', en: 'Don Juan Mex Grill (United States)' },
+        tools: { es: 'Figma e Illustrator', en: 'Figma and Illustrator' }
+      },
+      sections: [
+        {
+          h: { es: 'Una marca que había quedado vieja', en: 'A brand that had aged' },
+          p: {
+            es: ['Don Juan es un cliente de Estados Unidos con <b>más de diez años</b> en el rubro. Su marca había quedado obsoleta y querían algo más moderno, sin perder lo que los hacía reconocibles.'],
+            en: ['Don Juan is a US client with <b>more than ten years</b> in business. Its brand had become outdated and they wanted something more modern, without losing what made them recognizable.']
+          }
+        },
+        {
+          h: { es: 'Tradición, pero moderna', en: 'Tradition, made modern' },
+          p: {
+            es: ['El concepto fue <b>transmitir tradición con un estilo más moderno</b>. La paleta de amarillo, naranja y verde profundo se apoya en lo mexicano, y los íconos de línea (tacos, cóctel, cactus) le dan un sistema simple y reconocible.'],
+            en: ['The concept was to <b>convey tradition in a more modern style</b>. The yellow, orange and deep green palette draws on Mexican culture, and the line icons (tacos, cocktail, cactus) give it a simple, recognizable system.']
+          }
+        },
+        {
+          h: { es: 'El sistema', en: 'The system' },
+          p: {
+            es: ['Logotipo, paleta, tipografías (Nunito y Olea Script), íconos y patrones, llevados a un feed de Instagram y a los destacados. Lo diseñé yo sola, con Figma e Illustrator, como diseñadora de 3 Lopez Media.'],
+            en: ['Logo, palette, typefaces (Nunito and Olea Script), icons and patterns, applied to an Instagram feed and highlight covers. I designed it on my own, with Figma and Illustrator, as a designer at 3 Lopez Media.']
+          }
+        }
+      ],
+      gallery: [
+        { src: 'assets/donjuan-1.webp', kind: 'shot', cap: { es: 'Logotipo, paleta y tipografías', en: 'Logo, palette and typefaces' } },
+        { src: 'assets/donjuan-2.webp', kind: 'shot', cap: { es: 'Íconos y patrones', en: 'Icons and patterns' } },
+        { src: 'assets/donjuan-3.webp', kind: 'shot', cap: { es: 'Aplicación de la marca', en: 'Brand in use' } },
+        { src: 'assets/donjuan-4.webp', kind: 'shot', cap: { es: 'Feed de Instagram', en: 'Instagram feed' } },
+        { src: 'assets/donjuan-5.webp', kind: 'shot', cap: { es: 'Destacados y publicación', en: 'Highlights and post' } }
+      ],
+      links: []
+    },
+
     /* ======================= CREATIVOS ARGENTINA ======================= */
     {
       slug: 'creativos-argentina',
